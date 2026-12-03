@@ -5,6 +5,7 @@ import { OFFERINGS } from '../config/site';
 import CateringStats from './CateringStats';
 import { anyVisibleLocationHasFlag, getLocationLabel, getOrderingLocations, getUpcomingLocations } from '../data/locations';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { PAGE_META } from '../config/pageMeta';
 
 // The three things 5Spice does, each linking to its page. Market and Kitchen
 // copy is shared with the coming-soon page (OFFERINGS in config/site.js).
@@ -32,10 +33,7 @@ const LaunchLanding = () => {
     const upcomingLocations = getUpcomingLocations();
     const upcomingMarket = upcomingLocations.find((location) => location.flags.hasMarket);
 
-    useDocumentHead({
-        title: '5Spice Market & Kitchen | Halal Grocery & Authentic Bangladeshi Cuisine in DFW',
-        description: 'Authentic halal Bangladeshi cuisine and catering from 5Spice Kitchen, opening soon in Murphy, TX. 5Spice Market & Kitchen, a premium halal grocery and restaurant, is coming to Plano in early 2027.',
-    });
+    useDocumentHead(PAGE_META.home);
 
     return (
         <div className="relative overflow-hidden bg-ink-900 text-brand-cream">

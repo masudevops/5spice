@@ -2,6 +2,7 @@ import { ShieldCheck } from 'lucide-react';
 import NotFound from './NotFound';
 import CateringContactButtons from '../components/CateringContactButtons';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { cateringMenuMeta } from '../config/pageMeta';
 import { getCateringMenu } from '../data/menus';
 
 const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -43,10 +44,7 @@ const CateringMenu = () => {
 
     useDocumentHead(
         menu
-            ? {
-                title: 'Catering Menu & Prices | Halal Bangladeshi Catering in DFW | 5Spice',
-                description: `${menu.halalStatement} Browse the 5Spice catering menu${menu.showPrices ? ' and tray prices' : ''}: Bangladeshi favorites for weddings, family celebrations, and corporate events.`,
-            }
+            ? cateringMenuMeta(menu)
             : { title: 'Menu Not Found | 5Spice', noindex: true }
     );
 

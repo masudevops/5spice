@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import NotFound from './NotFound';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { locationMeta } from '../config/pageMeta';
 import { getLocationLabel, getVisibleLocationBySlug, hasPublicMenu } from '../data/locations';
 import { summarizeHours } from '../utils/hours';
 import { toTelHref } from '../utils/phone';
@@ -95,13 +96,7 @@ const LocationDetail = () => {
 
     useDocumentHead(
         location
-            ? {
-                title: location.flags.hasMarket
-                    ? `${getLocationLabel(location)} | Halal Grocery & Bangladeshi Restaurant in ${location.address.city}, TX`
-                    : `${getLocationLabel(location)} | Halal Bangladeshi Restaurant & Catering in ${location.address.city}, TX`,
-                description: location.status === 'open' ? location.description : `${location.description} ${location.openingText}.`,
-                jsonLd: buildJsonLd(location),
-            }
+            ? { ...locationMeta(location), jsonLd: buildJsonLd(location) }
             : { title: 'Location Not Found | 5Spice', noindex: true }
     );
 

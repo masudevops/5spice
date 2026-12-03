@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Coffee, CookingPot, HandHeart, Soup, Utensils } f
 import { MENU_HIGHLIGHTS } from '../config/site';
 import { useSelectedLocation } from '../hooks/useSelectedLocation';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { PAGE_META } from '../config/pageMeta';
 import { getVisibleLocations, hasPublicMenu } from '../data/locations';
 
 const icons = [CookingPot, Soup, Coffee];
@@ -13,10 +14,7 @@ const Kitchen = () => {
     // The selected location's restaurant menu, or the first one that's public.
     const menuLocation = hasPublicMenu(selectedLocation) ? selectedLocation : getVisibleLocations().find(hasPublicMenu);
 
-    useDocumentHead({
-        title: 'Halal Bangladeshi Kitchen & Catering in Murphy, TX | 5Spice Kitchen',
-        description: 'Authentic halal Bangladeshi cuisine alongside Indian and Pakistani favorites from 5Spice Kitchen, opening soon in Murphy, TX. Catering available for your events.',
-    });
+    useDocumentHead(PAGE_META.kitchen);
 
     return (
         <div className="min-h-screen bg-ink-900 text-brand-cream">

@@ -3,6 +3,7 @@ import { ShoppingBag } from 'lucide-react';
 import NotFound from './NotFound';
 import MenuView from '../components/MenuView';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { locationMenuMeta } from '../config/pageMeta';
 import { useSelectedLocation } from '../hooks/useSelectedLocation';
 import { getVisibleLocationBySlug, hasPublicMenu, takesRestaurantOrders } from '../data/locations';
 import { getMenuByLocationSlug, getWeeklySpecialsCategory } from '../data/menus';
@@ -23,10 +24,7 @@ const LocationMenu = () => {
 
     useDocumentHead(
         location && menu
-            ? {
-                title: `${location.displayName} Menu | Halal Bangladeshi Cuisine in ${location.address.city}, TX`,
-                description: `${menu.halalStatement} Browse the full ${location.displayName} menu of Bangladeshi cuisine and South Asian favorites.`,
-            }
+            ? locationMenuMeta(location, restaurantMenu)
             : { title: 'Menu Not Found | 5Spice', noindex: true }
     );
 

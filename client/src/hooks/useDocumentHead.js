@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { DEFAULT_SHARE_IMAGE, SITE_URL } from '../config/pageMeta';
 
 const setMetaTag = (attr, key, content) => {
     if (!content) return;
@@ -25,11 +26,23 @@ const setRobotsTag = (noindex) => {
     el.setAttribute('content', 'noindex, nofollow');
 };
 
+const setCanonical = (href) => {
+    let el = document.head.querySelector('link[rel="canonical"]');
+    if (!el) {
+        el = document.createElement('link');
+        el.setAttribute('rel', 'canonical');
+        document.head.appendChild(el);
+    }
+    el.setAttribute('href', href);
+};
+
 // Sets per-page title/description/JSON-LD at runtime, restoring the
-// previous values on unmount. This is a CSR SPA (no SSR/SSG), so this is
-// enough for crawlers that execute JS (Google) but NOT for crawlers that
-// don't (Facebook/Instagram link previews) — see CLAUDE.md follow-up notes.
-export const useDocumentHead = ({ title, description, jsonLd, noindex = false } = {}) => {
+// previous values on unmount. Link-preview bots don't run JavaScript, so the
+// build also writes each public page's title, description, and preview image
+// into that page's own HTML (config/pageMeta.js, vite.config.js).
+// path and image (from config/pageMeta.js) keep og:url, og:image, and the
+// canonical link right as visitors move between pages.
+export const useDocumentHead = ({ title, description, path, image, jsonLd, noindex = false } = {}) => {
     const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : null;
 
     useEffect(() => {
@@ -44,6 +57,15 @@ export const useDocumentHead = ({ title, description, jsonLd, noindex = false } 
             setMetaTag('property', 'og:description', description);
             setMetaTag('property', 'twitter:description', description);
         }
+        if (path) {
+            const url = `${SITE_URL}${path}`;
+            setCanonical(url);
+            setMetaTag('property', 'og:url', url);
+            setMetaTag('property', 'twitter:url', url);
+        }
+        const imageUrl = `${SITE_URL}${image ?? DEFAULT_SHARE_IMAGE}`;
+        setMetaTag('property', 'og:image', imageUrl);
+        setMetaTag('property', 'twitter:image', imageUrl);
         setRobotsTag(noindex);
 
         let script;
@@ -59,5 +81,5 @@ export const useDocumentHead = ({ title, description, jsonLd, noindex = false } 
             setRobotsTag(false);
             if (script) script.remove();
         };
-    }, [title, description, jsonLdString, noindex]);
+    }, [title, description, path, image, jsonLdString, noindex]);
 };

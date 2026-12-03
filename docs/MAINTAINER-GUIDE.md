@@ -256,9 +256,14 @@ exact location.
 | Contact | `/contact` | `client/src/pages/Contact.jsx` |
 | Navbar / Footer | every page | `client/src/components/Navbar.jsx`, `Footer.jsx` |
 
-Each page sets its own Google title and description in a `useDocumentHead({...})`
-block near the top of the file. Default social-share text is in
-`client/index.html`.
+Each page's title, description, and link-preview image are in
+`client/src/config/pageMeta.js` (one entry per page). The build writes them
+into each page's own HTML, so a shared link (iMessage, WhatsApp, Facebook)
+shows that page, not the homepage. Preview photos are 1200×630 JPGs in
+`client/public/og/` (5Spice's own photos only); pages without one show the
+logo (`og-preview.png`). The homepage's share text is in `client/index.html`.
+Shared-link previews are cached: after a change, use Facebook's Sharing
+Debugger to refresh, or share the link with `?v=2` added.
 
 **Brand rules for any copy:** always "5Spice" (one word). Lead with
 Bangladeshi identity. Don't add "In Sha Allah" to site copy (owners,
