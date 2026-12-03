@@ -5,7 +5,7 @@ import MenuView from '../components/MenuView';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { useSelectedLocation } from '../hooks/useSelectedLocation';
 import { getVisibleLocationBySlug, hasPublicMenu, takesRestaurantOrders } from '../data/locations';
-import { getMenuByLocationSlug } from '../data/menus';
+import { getMenuByLocationSlug, getWeeklySpecialsCategory } from '../data/menus';
 
 const RESTAURANT_ORDER_KEYS = ['toast', 'uberEats', 'doorDash'];
 
@@ -16,7 +16,10 @@ const LocationMenu = () => {
     const { selectLocation } = useSelectedLocation();
 
     const location = getVisibleLocationBySlug(slug);
-    const menu = hasPublicMenu(location) ? getMenuByLocationSlug(slug) : null;
+    const restaurantMenu = hasPublicMenu(location) ? getMenuByLocationSlug(slug) : null;
+    // Weekly specials (one per day) lead the menu where a location has them.
+    const specials = restaurantMenu ? getWeeklySpecialsCategory(slug) : null;
+    const menu = specials?.items.length ? { ...restaurantMenu, categories: [specials, ...restaurantMenu.categories] } : restaurantMenu;
 
     useDocumentHead(
         location && menu

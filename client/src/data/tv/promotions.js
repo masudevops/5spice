@@ -33,77 +33,38 @@
 //                    subhead, points, showGuestCount (the confirmed catering
 //                    guest total, config/site.js).
 //   'brand'          the 5Spice brand slide (logo, cuisine, halal).
+//   'weekly-overview', 'weekly-special'   TV 5's weekly specials, built by a
+//                    campaign with `weeklySpecials: true` (see below).
 export const PROMO_CAMPAIGNS = {
-    // TV 4: signature dishes. Chicken Roast and Tehari use 5Spice's own
-    // photos; the rest use stock photos (previews only) until real ones.
+    // TV 4: signature dishes (owner-approved names, 2026-12-02). A dish
+    // that's only a weekly special also says when ("Every Friday", or
+    // "Today's Special" on its day). Chicken Roast and Tehari use 5Spice's own
+    // photos; the rest stock photos until real ones.
     'signature-dishes': {
         enabled: true,
         slides: [
-            { id: 'kacchi', template: 'dish-showcase', dishId: 'beef-kachchi', eyebrow: 'Our Signature', duration: 10 },
-            { id: 'chicken-roast', template: 'dish-showcase', dishId: 'chicken-roast', eyebrow: 'Our Signature', duration: 10 },
             { id: 'tehari', template: 'dish-showcase', dishId: 'beef-tehari', eyebrow: 'Our Signature', duration: 10 },
+            { id: 'chicken-roast', template: 'dish-showcase', dishId: 'chicken-roast', eyebrow: 'Our Signature', duration: 10 },
             { id: 'kala-bhuna', template: 'dish-showcase', dishId: 'beef-kala-bhuna', eyebrow: 'Our Signature', duration: 10 },
+            { id: 'kacchi', template: 'dish-showcase', dishId: 'mutton-kachchi', eyebrow: 'Our Signature', duration: 10 },
+            { id: 'haji', template: 'dish-showcase', dishId: 'mutton-haji-biryani', eyebrow: 'Our Signature', duration: 10 },
+            { id: 'morog-pulao', template: 'dish-showcase', dishId: 'morog-polao', eyebrow: 'Our Signature', duration: 10 },
             { id: 'fuchka', template: 'dish-showcase', dishId: 'fuchka', eyebrow: 'Our Signature', duration: 10 },
             { id: 'chai', template: 'dish-showcase', dishId: 'special-chai', eyebrow: 'Our Signature', duration: 10 },
         ],
     },
 
-    // TV 5: meal specials. Every meal shows all day so guests learn about all
-    // of them: the one being served leads (first, longer, "Now serving"),
-    // the others follow labeled with their hours ("Today · 5–9 PM").
-    // `servingHours` (Chicago time) is when the meal is served, not when its
-    // slides show; `label` names it on the "Today's Specials" slide.
-    // Hours, dishes, and wording approved by the owner for the live TVs
-    // (2026-11-19). Change them here when the menu or hours change.
-    breakfast: {
+    // TV 5: weekly and daily specials. The days, dishes, Rainy Day Special,
+    // and sold-out / not-available changes are in menus/murphy-specials.js;
+    // the loop is built from them (tv/weekly.js): the weekly overview, today's
+    // special, the next day's special, back to the overview, and so on.
+    // `durations` are seconds per slide.
+    'weekly-specials': {
         enabled: true,
-        label: 'Breakfast',
-        servingHours: { startTime: '07:00', endTime: '11:00' },
-        slides: [
-            { id: 'breakfast', template: 'special', mediaKey: 'breakfast', badge: 'Breakfast Special', headline: 'Breakfast Favorites', tagline: 'A warm Bangladeshi start to the day.', dishIds: ['paratha-roti', 'dim-bhaji', 'dal-gosht'], duration: 15 },
-        ],
-    },
-    lunch: {
-        enabled: true,
-        label: 'Lunch',
-        servingHours: { startTime: '11:00', endTime: '15:00' },
-        slides: [
-            { id: 'lunch', template: 'special', mediaKey: 'lunch', badge: 'Lunch Special', headline: 'Lunch Favorites', tagline: 'Fresh. Flavorful. Authentic.', dishIds: ['beef-tehari', 'chicken-biryani', 'morog-polao'], duration: 15 },
-        ],
-    },
-    dinner: {
-        enabled: true,
-        label: 'Dinner',
-        servingHours: { startTime: '17:00', endTime: '21:00' },
-        slides: [
-            { id: 'dinner', template: 'special', mediaKey: 'dinner', badge: 'Dinner Special', headline: 'Dinner Favorites', tagline: 'Slow-cooked curries, made the traditional way.', dishIds: ['chicken-roast', 'beef-kala-bhuna', 'mutton-bhuna'], duration: 15 },
-        ],
-    },
-    // One slide with every meal side by side and its hours, the one being
-    // served highlighted. `meals` lists meal campaigns; switched-off ones
-    // are left out.
-    'todays-specials': {
-        enabled: true,
-        slides: [
-            { id: 'todays-specials', template: 'meals-summary', meals: ['breakfast', 'lunch', 'dinner'], duration: 10 },
-        ],
-    },
-    // TV 5 on the live TVs until real specials are in: dishes and prices
-    // straight from the menu, no specials, offers, or hours claimed.
-    'menu-highlights': {
-        enabled: true,
-        slides: [
-            { id: 'menu-breakfast', template: 'special', mediaKey: 'breakfast', badge: 'From Our Menu', headline: 'Breakfast', dishIds: ['paratha-roti', 'dim-bhaji', 'dal-gosht'], duration: 12 },
-            { id: 'menu-biriyani', template: 'special', mediaKey: 'lunch', badge: 'From Our Menu', headline: 'Biriyani & Rice', dishIds: ['chicken-biryani', 'morog-polao', 'beef-tehari'], duration: 12 },
-            { id: 'menu-curries', template: 'special', mediaKey: 'dinner', badge: 'From Our Menu', headline: 'Curries', dishIds: ['chicken-roast', 'beef-kala-bhuna', 'mutton-bhuna'], duration: 12 },
-        ],
-    },
-    'special-offers': {
-        enabled: true,
-        schedule: { startDate: '2026-11-01', endDate: '2026-12-31' },
-        slides: [
-            { id: 'mutton-kachchi', template: 'special', dishId: 'mutton-kachchi', badge: 'Limited Time', tagline: 'Tender mutton and fragrant rice, slow-cooked together.', duration: 10 },
-        ],
+        weeklySpecials: true,
+        title: 'Weekly Specials',
+        subtitle: 'A Different Taste of Home, Every Day.',
+        durations: { overview: 20, today: 15, upcoming: 10 },
     },
     // Switched off: shows how a seasonal campaign waits for its flag.
     seasonal: {

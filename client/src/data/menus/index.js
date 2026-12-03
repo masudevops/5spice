@@ -2,14 +2,22 @@ import { SHARED_ITEMS } from './shared-items.js';
 import { planoMenu } from './plano.js';
 import { murphyMenu } from './murphy.js';
 import { cateringMenu } from './catering.js';
+import { murphySpecials } from './murphy-specials.js';
 
 const MENUS_BY_SLUG = {
     plano: planoMenu,
     murphy: murphyMenu,
 };
 
-const resolveItems = ({ itemIds = [], items = [] }) => [
-    ...itemIds.map((id) => SHARED_ITEMS[id]).filter(Boolean),
+const SPECIALS_BY_SLUG = {
+    murphy: murphySpecials,
+};
+
+// A shared dish with a location's own overrides (name, …) applied.
+const sharedItem = (id, overrides = {}) => (SHARED_ITEMS[id] ? { ...SHARED_ITEMS[id], ...overrides[id] } : null);
+
+const resolveItems = ({ itemIds = [], items = [] }, overrides) => [
+    ...itemIds.map((id) => sharedItem(id, overrides)).filter(Boolean),
     ...items,
 ];
 
@@ -21,8 +29,8 @@ const resolveMenu = (menu) => ({
     halalStatement: menu.halalStatement,
     categories: menu.categories.map((category) => {
         const groups = category.groups
-            ? category.groups.map((group) => ({ name: group.name, items: resolveItems(group) }))
-            : [{ name: null, items: resolveItems(category) }];
+            ? category.groups.map((group) => ({ name: group.name, items: resolveItems(group, menu.itemOverrides) }))
+            : [{ name: null, items: resolveItems(category, menu.itemOverrides) }];
         return {
             name: category.name,
             groups,
@@ -43,10 +51,46 @@ export const hasPublicCateringMenu = () => Boolean(cateringMenu.published);
 
 // The catering menu (separate from the restaurant menus), or null when it's
 // not published.
-// One dish (name, description, price, tags) by id, or null. The TV menu
-// boards read dishes only through this, so it's the one place to switch them
-// to Toast POS data later.
-export const getMenuItem = (id) => SHARED_ITEMS[id] ?? null;
+// One dish (name, description, price, tags) by id, or null, with the
+// location's own names when a location is given. The TV screens read dishes
+// only through this, so it's the one place to switch them to Toast POS data
+// later.
+export const getMenuItem = (id, locationSlug) => sharedItem(id, MENUS_BY_SLUG[locationSlug]?.itemOverrides);
+
+export const WEEK_DAYS = [
+    { key: 'mon', name: 'Monday' },
+    { key: 'tue', name: 'Tuesday' },
+    { key: 'wed', name: 'Wednesday' },
+    { key: 'thu', name: 'Thursday' },
+    { key: 'fri', name: 'Friday' },
+    { key: 'sat', name: 'Saturday' },
+    { key: 'sun', name: 'Sunday' },
+];
+
+// A location's weekly specials with dishes resolved, or null (see
+// murphy-specials.js): { week: { mon: { title, dishes, mediaKey }, … },
+// rainyDay: { …, dishes }, changes: [{ …, replaceDishes }] }.
+export const getWeeklySpecials = (slug) => {
+    const specials = SPECIALS_BY_SLUG[slug];
+    if (!specials) return null;
+    const dishes = (ids = []) => ids.map((id) => getMenuItem(id, slug)).filter(Boolean);
+    return {
+        week: Object.fromEntries(Object.entries(specials.week).map(([day, entry]) => [day, { ...entry, dishes: dishes(entry.dishIds) }])),
+        rainyDay: specials.rainyDay ? { ...specials.rainyDay, dishes: dishes(specials.rainyDay.dishIds) } : null,
+        changes: (specials.changes ?? []).map((change) => ({ ...change, replaceDishes: change.replaceDishIds ? dishes(change.replaceDishIds) : null })),
+    };
+};
+
+// The weekly specials as a menu category for the website menu: one group per
+// day (Monday, Tuesday, …), each dish at its own price.
+export const getWeeklySpecialsCategory = (slug) => {
+    const specials = getWeeklySpecials(slug);
+    if (!specials) return null;
+    const groups = WEEK_DAYS
+        .filter((day) => specials.week[day.key]?.dishes.length)
+        .map((day) => ({ name: day.name, items: specials.week[day.key].dishes }));
+    return { name: 'Weekly Specials', groups, items: groups.flatMap((group) => group.items) };
+};
 
 // Restaurant prices never show on the catering menu: catering is priced by
 // quote (catering-specific prices can be added here later).

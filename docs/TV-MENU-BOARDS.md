@@ -5,11 +5,11 @@ website:
 
 | TV | Address | Type | Shows |
 |---|---|---|---|
-| TV 1 | https://5spicemarket.com/tv/murphy/1 | Menu | Biriyani & Rice |
-| TV 2 | https://5spicemarket.com/tv/murphy/2 | Menu | Curries, Kebabs & Sides |
-| TV 3 | https://5spicemarket.com/tv/murphy/3 | Menu | Breakfast, Snacks, Sweets & Drinks |
-| TV 4 | https://5spicemarket.com/tv/murphy/4 | Promo | Signature dishes (photos, videos) |
-| TV 5 | https://5spicemarket.com/tv/murphy/5 | Promo | Breakfast, lunch, dinner specials and offers |
+| TV 1 | https://5spicemarket.com/tv/murphy/1 | Menu | Rice, Biriyani & Curries |
+| TV 2 | https://5spicemarket.com/tv/murphy/2 | Menu | Breakfast & Traditional Bharta |
+| TV 3 | https://5spicemarket.com/tv/murphy/3 | Menu | Street Food, Desserts & Drinks |
+| TV 4 | https://5spicemarket.com/tv/murphy/4 | Promo | Signature dishes (photos, videos), with their day |
+| TV 5 | https://5spicemarket.com/tv/murphy/5 | Promo | Weekly & daily specials |
 | TV 6 | https://5spicemarket.com/tv/murphy/6 | Promo | Catering, community, branding |
 
 These pages aren't linked from the website, aren't in the sitemap, and tell
@@ -27,7 +27,8 @@ location's own (5Spice Kitchen for Murphy, `client/src/data/locations/murphy.js`
 |---|---|
 | What each TV shows (type, title, sections, campaigns) | `client/src/data/tv/murphy.js` |
 | Which dishes are on the restaurant menu (TVs 1–3) | `client/src/data/menus/murphy.js` (catering: `catering.js`, never on TVs 1–3) |
-| Dish names, descriptions, prices | `client/src/data/menus/shared-items.js` (same data as the website menu) |
+| Dish names, descriptions, prices | `client/src/data/menus/shared-items.js` (same data as the website menu); Murphy-only names (the signature names, Plain Rice, …) in `itemOverrides` in `menus/murphy.js` |
+| Weekly specials, Rainy Day Special, sold out / not available | `client/src/data/menus/murphy-specials.js` (also on the website menu) |
 | Which menu dishes show a description | `murphyDescribedDishes` in `client/src/data/tv/murphy.js` |
 | Promotions: slides, on/off, schedules | `client/src/data/tv/promotions.js` |
 | Photos and videos (yours, and temporary stock photos) | `client/src/data/tv/media.js` (+ the file in `client/public/tv-media/`) |
@@ -51,9 +52,10 @@ be large.
   (`client/src/data/menus/murphy.js`), never the catering menu
   (`catering.js`), so catering-only dishes can't appear on them, even when
   listed by `itemIds`.
-- **Text size adapts.** Each board starts with its text up to 1.5× the base
+- **Text size adapts.** Each board starts with its text up to 2× the base
   sizes below and steps down only until everything fits, never below the
-  base. A TV with fewer dishes gets bigger text and more space, not more
+  base. Above 1.25× it also steps down until every dish name fits on one
+  line. A TV with fewer dishes gets bigger text and more space, not more
   crowding. Anything that still doesn't fit at the base size is left out
   whole (never cut in half): move a section to the other column or another
   TV rather than making the text smaller.
@@ -65,7 +67,8 @@ be large.
 
 **Readability:** base (smallest) sizes are dish names 46px (about 0.8 in tall
 on a 55" TV), prices 42px gold, section headings 44px, descriptions 28px; a
-shorter menu gets up to 1.5× that (names about 1.2 in) for 10–15 ft. Text is
+shorter menu gets up to 2× that (names about 1.6 in) for 10–15 ft. Since
+the 2026-12-02 menu, TVs 1–3 run at about 1.3–1.7× (names 60–78px). Text is
 white, gold, or cream at 86%, all at least 8:1 contrast on the dark
 background.
 
@@ -81,20 +84,32 @@ A slideshow of **slides**, grouped into **campaigns**.
   so every TV has its own content. Live slides play in order, each for its
   `duration` in seconds, then repeat. Schedules are re-checked every 30
   seconds.
-- **Meal specials (TV 5) show all day.** Each meal campaign has
-  `servingHours` (when the meal is served, e.g. `{ startTime: '11:00',
-  endTime: '15:00' }`), separate from when its slides show, so a lunch guest
-  still learns about dinner. The loop puts the meal being served first (full
-  `duration`, "Now serving · until 3 PM"), then a "Today's Specials" slide
-  with every meal and its hours, then meals still to come today ("Today ·
-  5–9 PM", 8 s), meals already over for today (just their hours, "Served
-  7–11 AM"), and offers.
-  Switching a meal off (`enabled: false`) removes it everywhere, including
-  the summary.
-- With none of its campaigns live, a TV plays its `fallback` campaigns
-  (TV 5: `menu-highlights`, Breakfast / Biriyani & Rice / Curries with dishes
-  and prices straight from the menu, no specials or hours claimed; it plays
-  only if every meal campaign is switched off), and
+- **Weekly specials (TV 5).** Built from `menus/murphy-specials.js` and
+  the day in Chicago, so it changes by itself at midnight:
+  1. **Weekly overview** (20 s): all seven days, Monday to Sunday, today
+     highlighted in green. Sold-out or not-available days say so, and the
+     Rainy Day Special shows under today when it's on.
+  2. **Today's special** (15 s): "Today's Special", with each dish and its
+     price (dishes are sold separately). The Rainy Day Special follows when
+     it's on.
+  3. **The next day's special** (10 s): "Saturday Special · Coming
+     Saturday", never worded as if it's available today.
+
+  Then back to the overview, today's special, and the day after, through
+  the week, so today's special plays most often. Durations are in the
+  `weekly-specials` campaign (`promotions.js`). A day whose special is sold
+  out or not available leaves the rotation but stays on the overview.
+  - **Rainy Day Special:** add the date to `rainyDay.dates`, e.g.
+    `['2026-12-05']`. It switches itself off after that day; on Thursdays
+    (already Bhuna Khichuri) nothing extra shows.
+  - **Sold out / not available / a different special:** add an entry to
+    `changes` for the date (or a `startDate`–`endDate` range). The regular
+    week stays as it is. Examples are in the file.
+  - Changes go live when merged to `main` (TVs reload within about
+    5 minutes of the deploy).
+- **Signature dishes (TV 4)** that are only a weekly special say when:
+  "Every Wednesday", or "Today's Special" on their day.
+- With none of its campaigns live, a TV plays its `fallback` campaigns, and
   with nothing live at all a 5Spice brand slide, never a blank screen.
 - Slides crossfade (1.2 s). No other animation.
 - **Templates** (`client/src/components/tv/templates/`) all share one frame
@@ -103,11 +118,12 @@ A slideshow of **slides**, grouped into **campaigns**.
   "100% Zabiha Halal" bottom left.
   - `dish-showcase` (TV 4, TV 6 community): a label and a dish's name (or a
     title), optional tagline. No price.
-  - `special` (TV 5): a gold badge (Lunch Special, Limited Time…), the
+  - `weekly-overview`, `weekly-special` (TV 5): the weekly specials above.
+  - `special` (not on a TV today): a gold badge (Lunch Special, Limited Time…), the
     serving status for a meal, headline, up to three dishes with their menu
     prices, and optionally (`showEndDate: true`, off today) "Through <end
     date>" from the campaign's schedule.
-  - `meals-summary` (TV 5): "Today's Specials", every meal side by side
+  - `meals-summary` (not on a TV today): "Today's Specials", every meal side by side
     with its hours and dishes, the one being served highlighted.
   - `catering` (TV 6): headline, check-marked points, the catering email and
     web address, and the confirmed guest count from `config/site.js`.
@@ -117,11 +133,17 @@ A slideshow of **slides**, grouped into **campaigns**.
 - **Sample content:** a campaign with `sample: true` is an example for
   reviewing a design. It shows only on previews, tagged "Sample content" on
   screen, never on the live TVs. Today only the switched-off seasonal example
-  is a sample. TV 5's breakfast, lunch, dinner, Today's Specials, and
-  Limited Time offer are live (owner-approved 2026-11-19); the offer ends on
-  its `endDate` (2026-12-31).
-- **Checking schedules:** add `?at=2026-11-19T08:00` to a preview address to
-  see what a promo TV shows at that time.
+  is a sample. (TV 5's breakfast / lunch / dinner specials and the Mutton
+  Kachchi offer were replaced by the weekly specials on 2026-12-02.)
+- **Checking a preview** (PR preview links and this computer; the live TVs
+  ignore these):
+  - `?at=2026-12-11T12:00` shows what a promo TV shows at that time (e.g.
+    Friday's specials).
+  - `?slide=<id>` holds one slide: `weekly-overview`, `special-mon` …
+    `special-sun`, `rainy-day`, or a TV 4 slide (`kacchi`, `haji`, …).
+  - `?rainy=1` turns the Rainy Day Special on.
+  - `?preview=0` shows exactly what the live TVs show (no sample content or
+    unapproved stock photos).
 
 ## Media
 
@@ -133,7 +155,8 @@ Each slide finds its photo or video by key (its `mediaKey`, else its dish id):
 - `STOCK_MEDIA`: temporary stock photos (Pexels, Unsplash, CC0) until
   5Spice's own replace them. Shown on the live TVs too (owner's decision,
   2026-11-19); previews tag them "Stock photo". Files in
-  `client/public/tv-media/stock/`.
+  `client/public/tv-media/stock/`. A new, not-yet-approved stock photo gets
+  `stock('file.jpg', { previewOnly: true })`: previews only until approved.
 - No entry: a plain dark background behind the text.
 
 **Replacing a stock photo with your own photo or video:**
@@ -150,14 +173,14 @@ the food right of center and a dark fill on the left under the text.
 
 | Key (slide) | File | Source | License |
 |---|---|---|---|
-| `beef-kachchi` (TV 4 Kacchi) | `kacchi-biriyani.jpg` | pexels.com/photo/29260500 (Ratul CR) | Pexels |
+| `beef-kachchi` (not shown since 2026-12-02) | `kacchi-biriyani.jpg` | pexels.com/photo/29260500 (Ratul CR) | Pexels |
 | `beef-kala-bhuna` (TV 4) | `beef-kala-bhuna.jpg` | unsplash.com/photos/7-TOCB28rms (Daily Slowdown) | Unsplash |
 | `fuchka` (TV 4) | `fuchka.jpg` | pexels.com/photo/34356404 (Fahim Shizan) | Pexels |
 | `special-chai` (TV 4 Royal Bengal Chai) | `royal-bengal-chai.jpg` | wordpress.org/photos/photo/2566aeb20b (ritika000) | CC0 |
-| `breakfast` (TV 5) | `breakfast-paratha-chai.jpg` | pexels.com/photo/39901231 (jahratreza) | Pexels |
-| `lunch` (TV 5) | `lunch-biriyani.jpg` | pexels.com/photo/9609863 (Prabal) | Pexels |
-| `dinner` (TV 5) | `dinner-curry.jpg` | unsplash.com/photos/eEWlcfydzQ4 (Sanket Shah) | Unsplash |
-| `mutton-kachchi` (TV 5 offer) | `mutton-kacchi.jpg` | wordpress.org/photos/photo/816692d387 (Shariful Islam) | CC0 |
+| `breakfast` (not shown since 2026-12-02) | `breakfast-paratha-chai.jpg` | pexels.com/photo/39901231 (jahratreza) | Pexels |
+| `lunch` (not shown since 2026-12-02) | `lunch-biriyani.jpg` | pexels.com/photo/9609863 (Prabal) | Pexels |
+| `dinner` (not shown since 2026-12-02) | `dinner-curry.jpg` | unsplash.com/photos/eEWlcfydzQ4 (Sanket Shah) | Unsplash |
+| `mutton-kachchi` (TV 4 and TV 5 Friday: Dhakai Kacchi) | `mutton-kacchi.jpg` | wordpress.org/photos/photo/816692d387 (Shariful Islam) | CC0 |
 | `catering-trays` (TV 6) | `catering-chafing-dishes.jpg` | pexels.com/photo/18749077 (micklatter) | Pexels |
 | `catering-buffet` (TV 6) | `catering-buffet.jpg` | pexels.com/photo/12253094 (stewphotography) | Pexels |
 | `community` (TV 6) | `community-event-buffet.jpg` | pexels.com/photo/39388375 (sejio402) | Pexels |
@@ -169,9 +192,18 @@ Photos with people in them (the chafing-dish line on
 TV 6) carry no model release.
 
 **5Spice's own photos in use** (`TV_MEDIA`, shown everywhere including live
-TVs): `chicken-roast` → `tv-media/chicken-roast.jpg`, `beef-tehari` →
-`tv-media/beef-tehari.jpg` (restaurant photos, 2026-11-19, prepared at
-1920×1080). Phone photos work: shoot in landscape, close up, in soft
+TVs): `chicken-roast` → `tv-media/chicken-roast.jpg` (TV 4, TV 5
+Wednesday), `beef-tehari` → `tv-media/beef-tehari.jpg` (restaurant
+photos, 2026-11-19, prepared at 1920×1080).
+
+**Weekly-special photos** (`TV_MEDIA`, provided 2026-12-02): Shorshe
+Ilish (`shorshe-ilish.jpg`, Monday), Chicken Makbus (`chicken-makbus.jpg`,
+Tuesday), Bhuna Khichuri (`bhuna-khichuri.jpg`, Thursday and Rainy Day),
+Old Dhaka Haji Biriyani (`haji-biriyani.jpg`, Saturday), Shahi Morog Pulao
+(`morog-pulao.jpg`, Sunday). The originals were small (335–701 px wide), so
+each is a 1920×1080 frame with the photo at full height on the right,
+fading into the background on the left (not stretched to fill the screen,
+which would blur it). Replace with larger photos when you have them. Phone photos work: shoot in landscape, close up, in soft
 daylight, without flash or glare.
 
 Shoot or pick media as one campaign: same warm, natural light, similar color

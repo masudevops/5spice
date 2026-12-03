@@ -130,19 +130,19 @@ export const MARKET_DEPARTMENTS = [
 
 export const MENU_HIGHLIGHTS = [
     {
-        category: 'Biriyani & Rice',
-        title: 'Kacchi, Tehari & Polao',
-        text: 'Slow-cooked biriyani, kacchi, tehari, and polao with chicken, beef, or mutton.',
+        category: 'Rice & Biriyani',
+        title: 'Biriyani, Tehari & Pulao',
+        text: 'Chicken Biriyani and Nawabi Beef Tehari every day, plus weekly specials like Dhakai Kacchi Biriyani and Old Dhaka Haji Biriyani.',
     },
     {
-        category: 'Curries & Specialties',
-        title: 'Bhuna, Korma & Chicken Roast',
-        text: 'Home-style chicken, beef, and mutton curries, from kala bhuna to Royal Bengal Chicken Roast.',
+        category: 'Curries & Bharta',
+        title: 'Curries & Traditional Bharta',
+        text: 'Home-style chicken, beef, and fish curries, traditional bharta, and weekly specials like Bengali Wedding Chicken Roast.',
     },
     {
-        category: 'Snacks, Breakfast & Drinks',
-        title: 'Street Snacks & Teatime Favorites',
-        text: 'Fuchka, piaju, puri, and samusa, paratha breakfasts, and chai, borhani, or lassi.',
+        category: 'Street Food, Breakfast & Drinks',
+        title: 'Street Food & Teatime Favorites',
+        text: 'Fuchka, chotpoti, jhal muri, and haleem, porota breakfasts, and Royal Bengal Chai, borhani, or lassi.',
     },
 ];
 

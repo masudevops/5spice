@@ -1,5 +1,5 @@
 import { getLocationBySlug } from '../locations/index.js';
-import { getMenuByLocationSlug, getMenuItem } from '../menus/index.js';
+import { getMenuByLocationSlug, getMenuItem, getWeeklySpecials } from '../menus/index.js';
 import { STOCK_MEDIA, TV_MEDIA } from './media.js';
 import { murphyDescribedDishes, murphyTvScreens } from './murphy.js';
 import { PROMO_CAMPAIGNS } from './promotions.js';
@@ -14,7 +14,8 @@ const TV_BY_LOCATION = {
 //   promo     campaigns, fallback: [{ enabled, schedule, slides: [{ ..., dish, dishes, media }] }]
 // Unknown dish ids are skipped so a typo can't break a board. `preview`
 // (layout previews only) includes `sample` campaigns; the live TVs don't.
-// STOCK_MEDIA photos show everywhere until 5Spice's own replace them.
+// STOCK_MEDIA photos show everywhere until 5Spice's own replace them, except
+// ones marked `previewOnly` (not yet approved), which only previews show.
 export const getTvScreen = (locationSlug, screenNumber, { preview = false } = {}) => {
     const location = getLocationBySlug(locationSlug);
     const tv = TV_BY_LOCATION[locationSlug];
@@ -22,17 +23,18 @@ export const getTvScreen = (locationSlug, screenNumber, { preview = false } = {}
     if (!location || !screen) return null;
 
     const described = new Set(tv.describedDishes);
-    const dish = (id) => getMenuItem(id);
+    const dish = (id) => getMenuItem(id, locationSlug);
     const dishes = (ids) => ids
         .map(dish)
         .filter(Boolean)
         .map((item) => ({ ...item, showDescription: described.has(item.id) }));
     const base = { location, type: screen.type, title: screen.title, preview };
 
+    // Restaurant menu only: catering-only dishes never reach a TV menu board.
+    const menu = getMenuByLocationSlug(locationSlug);
+    const onMenu = new Set(menu?.categories.flatMap((category) => category.items.map((item) => item.id)));
+
     if (screen.type === 'menu') {
-        // Restaurant menu only: catering-only dishes never reach a menu TV.
-        const menu = getMenuByLocationSlug(locationSlug);
-        const onMenu = new Set(menu?.categories.flatMap((category) => category.items.map((item) => item.id)));
         const sectionIds = (section) => {
             if (section.itemIds) return section.itemIds.filter((id) => onMenu.has(id));
             const category = menu?.categories.find((entry) => entry.name === section.category);
@@ -49,9 +51,20 @@ export const getTvScreen = (locationSlug, screenNumber, { preview = false } = {}
     }
 
     if (screen.type === 'promo') {
-        const media = (slide) => {
-            const key = slide.mediaKey ?? slide.dishId;
-            return slide.media ?? TV_MEDIA[key] ?? STOCK_MEDIA[key] ?? null;
+        const mediaFor = (key) => {
+            const found = TV_MEDIA[key] ?? STOCK_MEDIA[key] ?? null;
+            return found?.previewOnly && !preview ? null : found;
+        };
+        const media = (slide) => slide.media ?? mediaFor(slide.mediaKey ?? slide.dishId);
+        // Weekly specials (TV 5's loop, TV 4's "Every Wednesday" lines).
+        const specials = getWeeklySpecials(locationSlug);
+        const specialsMedia = () => {
+            const keys = [
+                ...Object.values(specials?.week ?? {}).map((day) => day.mediaKey),
+                specials?.rainyDay?.mediaKey,
+                ...(specials?.changes ?? []).map((change) => change.mediaKey),
+            ].filter(Boolean);
+            return Object.fromEntries(keys.map((key) => [key, mediaFor(key)]));
         };
         // Meals for a 'meals-summary' slide: each meal campaign's label, hours,
         // headline, and dishes (from its first slide).
@@ -74,7 +87,8 @@ export const getTvScreen = (locationSlug, screenNumber, { preview = false } = {}
             .filter((campaign) => campaign && (preview || !campaign.sample))
             .map((campaign) => ({
                 ...campaign,
-                slides: campaign.slides
+                ...(campaign.weeklySpecials ? { specials, media: specialsMedia() } : {}),
+                slides: (campaign.slides ?? [])
                     .filter((slide) => preview || !slide.sample)
                     .map((slide) => ({
                         ...slide,
@@ -85,6 +99,7 @@ export const getTvScreen = (locationSlug, screenNumber, { preview = false } = {}
                         dishes: slide.dishIds ? dishes(slide.dishIds) : [],
                         endDate: slide.schedule?.endDate ?? campaign.schedule?.endDate ?? null,
                         media: media(slide),
+                        weekly: slide.dishId && specials ? { specials, regularIds: onMenu } : null,
                     })),
             }));
         return { ...base, campaigns: campaigns(screen.campaigns), fallback: campaigns(screen.fallback) };

@@ -5,11 +5,18 @@ import Price from './Price';
 // MAX_SCALE allows and steps down only until everything fits, never below
 // MIN_SCALE. Scale 1 = dish names 46px (about 0.8 in tall on a 55" TV),
 // prices 42px, headings 44px, descriptions 28px; spacing grows with it.
-// A short menu gets bigger text, never a crowded one.
+// A short menu gets bigger text, never a crowded one: up to 2× (dish names
+// 92px, about 1.6 in) for reading from 10–15 ft.
 const BASE_NAME_PX = 46;
 const MIN_SCALE = 1;
-const MAX_SCALE = 1.5;
+const MAX_SCALE = 2;
 const SCALE_STEP = 0.05;
+// Above this size, the text also steps down until every dish name fits on
+// one line (a name broken over two lines is harder to read across the room).
+const ONE_LINE_SCALE = 1.25;
+
+const nameWraps = (board) => [...board.querySelectorAll('[data-dish-name]')]
+    .some((name) => name.offsetHeight > parseFloat(window.getComputedStyle(name).fontSize) * 1.6);
 
 const fitsIn = (column) => {
     const last = column.lastElementChild;
@@ -44,7 +51,7 @@ const MenuColumn = ({ sections }) => (
             ...section.items.map((item) => (
                 <div key={item.id} className="py-[0.13em]">
                     <div className="flex items-baseline justify-between gap-8">
-                        <p className="font-serif text-[1em] font-bold leading-[1.1] text-white">{item.name}</p>
+                        <p data-dish-name className="font-serif text-[1em] font-bold leading-[1.1] text-white">{item.name}</p>
                         <Price price={item.price} className="text-[0.913em]" />
                     </div>
                     {item.showDescription && item.description && (
@@ -70,7 +77,8 @@ const ListMenuBoard = ({ screen }) => {
             const allFit = () => columns.every(fitsIn);
             let scale = MAX_SCALE;
             board.style.fontSize = `${BASE_NAME_PX * scale}px`;
-            while (scale > MIN_SCALE && !allFit()) {
+            const tooBig = () => !allFit() || (scale > ONE_LINE_SCALE && nameWraps(board));
+            while (scale > MIN_SCALE && tooBig()) {
                 scale = Math.max(MIN_SCALE, Math.round((scale - SCALE_STEP) * 100) / 100);
                 board.style.fontSize = `${BASE_NAME_PX * scale}px`;
             }
