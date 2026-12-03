@@ -4,8 +4,8 @@
 // later. Per CLAUDE.md:
 // - never invent prices: leave `price: null` ("Price TBD" on the page) until
 //   the kitchen confirms them. Murphy restaurant prices confirmed by the
-//   owner 2026-11-19. These are restaurant prices: the catering menu doesn't
-//   show them (catering is priced by quote).
+//   owner 2026-11-19. These are restaurant prices only: the catering menu
+//   has its own dishes and prices (catering.js).
 // - descriptions: the owners wrote Royal Bengal Chicken Roast and 5Spice
 //   Special Nawabi Beef Tehari; the rest are general descriptions of each dish the
 //   owners asked for (2026-11-03). Keep them factual: no awards, secret

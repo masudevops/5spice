@@ -24,9 +24,11 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 
 **Murphy rule (resolved 2026-10-13):** the owners confirmed written landlord approval for the "5Spice Kitchen" name, so Murphy is publicly visible. For any future location, keep it `hidden` until the owners say it can be announced, and never flip it live on your own.
 
-**Menus:** the Murphy menu is public since 2026-11-02 (`flags.menuPublished: true`); its restaurant prices were confirmed by the owner on 2026-11-19 (they never show on the catering menu, which is priced by quote). Plano's stays hidden (`menuPublished: false` hides the menu page and "View Menu" links). Only turn a menu on when the owners say so.
+**Menus:** the Murphy menu is public since 2026-11-02 (`flags.menuPublished: true`); its restaurant prices were confirmed by the owner on 2026-11-19 (they never show on the catering menu, which has its own dishes and tray prices, published 2026-12-03). Plano's stays hidden (`menuPublished: false` hides the menu page and "View Menu" links). Only turn a menu on when the owners say so.
 
 **Catering email:** catering requests go to catering@5spicemarket.com.
+
+**Catering menu & ordering:** `/catering/menu` lists catering's own dishes and public tray prices (`client/src/data/menus/catering.js`, fully separate from the restaurant menu, weekly specials, and TVs; `showPrices: false` hides prices). The website takes no orders or inquiry forms: customers call or email (Call to Order shows once `CATERING_PHONE` is set in `config/site.js`; Email Us; Request a Custom Quote opens a prefilled email). Don't add carts, quantity pickers, calculators, forms, or checkout.
 
 ---
 

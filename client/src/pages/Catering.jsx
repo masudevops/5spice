@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { BookOpen, BriefcaseBusiness, CalendarClock, CheckCircle, Clock, Facebook, Mail, MapPin, Navigation, Phone, Users } from 'lucide-react';
 import { CATERING_EMAIL, PHONE_TO_BE_UPDATED } from '../config/site';
 import { getCateringOpenLocations, getVisibleLocations } from '../data/locations';
-import { hasPublicCateringMenu } from '../data/menus';
+import { getCateringMenu } from '../data/menus';
+import CateringContactButtons from '../components/CateringContactButtons';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import CateringMetrics from '../components/CateringMetrics';
 import { getCateringMetrics } from '../utils/cateringStats';
@@ -16,6 +17,17 @@ const cateringHighlights = [
     'Customized Menus & Catering Packages',
 ];
 
+// Custom catering packages: occasions only. No package prices, discounts,
+// minimum orders, or delivery promises (not approved by the owners).
+const customPackageOccasions = [
+    'Weddings & Receptions',
+    'Family Celebrations',
+    'Corporate Events',
+    'Community Gatherings',
+    'Religious & Cultural Events',
+    'Private Parties',
+];
+
 const corporateHighlights = [
     { icon: Users, text: 'Group lunches and team meetings' },
     { icon: BriefcaseBusiness, text: 'Corporate events and office celebrations' },
@@ -23,29 +35,11 @@ const corporateHighlights = [
     { icon: CalendarClock, text: 'Pickup or delivery options confirmed with your quote' },
 ];
 
-// Prefilled email so customers send everything needed for a quote in one message.
-const quoteEmailBody = `Hello 5Spice Catering team,
-
-I'd like a catering quote. Here are my event details:
-
-Name:
-Phone number:
-Event date and time:
-Event location (city):
-Number of guests:
-Type of event:
-Preferred dishes:
-Pickup or delivery:
-Anything else we should know:
-
-Thank you!`;
-
-const quoteMailto = `mailto:${CATERING_EMAIL}?subject=${encodeURIComponent('5Spice Catering Quote Request')}&body=${encodeURIComponent(quoteEmailBody)}`;
-
 const Catering = () => {
     const cateringLocations = getCateringOpenLocations();
     // The catering menu (separate from the restaurant menus) to browse while planning.
-    const showCateringMenu = hasPublicCateringMenu();
+    const cateringMenu = getCateringMenu();
+    const showCateringMenu = Boolean(cateringMenu);
     const cateringMetrics = getCateringMetrics();
     const upcomingLocations = getVisibleLocations().filter(
         (location) => location.status === 'coming-soon' && location.services?.catering !== 'open'
@@ -100,24 +94,41 @@ const Catering = () => {
                     <div className="border border-brand-gold-deep/25 bg-ink-850 p-7">
                         <h2 className="font-serif text-3xl font-semibold text-brand-gold">Let's Plan Your Next Event!</h2>
                         <p className="mt-4 leading-7 text-white/62">
-                            Share your event date, location, guest count, and preferred dishes, and we'll put together a personalized quote for you.
+                            Call or email our catering team to place an order, confirm availability, or request a custom quote. Share your event date, location, guest count, and preferred dishes.
                         </p>
-                        <div className="mt-7 flex flex-wrap gap-3">
-                            <a href={quoteMailto} className="inline-flex items-center gap-3 bg-brand-green px-6 py-4 font-bold uppercase tracking-[0.16em] text-ink-900 transition-colors hover:bg-brand-green-light">
-                                <Mail size={19} aria-hidden="true" /> Email Catering Request
-                            </a>
-                            {showCateringMenu && (
-                                <Link to="/catering/menu" className="inline-flex items-center gap-3 border border-brand-gold-deep/45 px-6 py-4 font-bold uppercase tracking-[0.16em] text-brand-gold transition-colors hover:border-brand-gold hover:text-white">
-                                    <BookOpen size={19} aria-hidden="true" /> View Catering Menu
-                                </Link>
-                            )}
-                        </div>
+                        <CateringContactButtons className="mt-7" />
                         {showCateringMenu && (
-                            <p className="mt-4 text-sm text-white/55">Browse the menu to pick the dishes you'd like in your quote.</p>
+                            <Link to="/catering/menu" className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold uppercase tracking-[0.16em] text-brand-gold underline decoration-brand-gold-deep/40 underline-offset-4 transition-colors hover:text-white">
+                                <BookOpen size={19} aria-hidden="true" /> {cateringMenu.showPrices ? 'View Menu & Prices' : 'View Catering Menu'}
+                            </Link>
                         )}
                         <p className="mt-4 text-sm text-white/55">
                             Or write to <a href={`mailto:${CATERING_EMAIL}`} className="text-brand-gold underline decoration-brand-gold-deep/40 underline-offset-4 hover:text-white">{CATERING_EMAIL}</a>
                         </p>
+                    </div>
+                </div>
+
+                <div className="mx-auto mt-8 max-w-7xl border border-brand-gold-deep/25 bg-ink-800 p-7 md:p-10">
+                    <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+                        <div>
+                            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-gold/80">Custom Catering Packages</p>
+                            <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-white">Planning Something Special?</h2>
+                            <p className="mt-4 leading-7 text-white/62">
+                                From intimate family gatherings to grand celebrations, we'll help create a catering menu tailored to your occasion, preferences, and budget. Call or email us to talk through your event and receive a customized quote.
+                            </p>
+                            <CateringContactButtons className="mt-7" />
+                        </div>
+                        <div>
+                            <h3 className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-cream/60">Suitable for</h3>
+                            <ul className="mt-4 grid gap-x-6 sm:grid-cols-2">
+                                {customPackageOccasions.map((occasion) => (
+                                    <li key={occasion} className="flex gap-3 border-b border-brand-gold-deep/15 py-3 text-white/75">
+                                        <CheckCircle className="mt-0.5 shrink-0 text-brand-gold" size={19} aria-hidden="true" />
+                                        <span>{occasion}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </div>
                 </div>
 

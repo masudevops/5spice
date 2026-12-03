@@ -37,12 +37,24 @@ file, save, and the site picks it up on the next build/dev reload.
 
 ## Edit the catering menu
 
-The catering menu (`/catering/menu`) is separate from the restaurant menus, so
-catering and day-to-day dishes can differ. Edit `menus/catering.js`: it works
-the same way as a location menu (categories of dish ids from
-`menus/shared-items.js`, plus optional catering-only `items`). It's linked
-from the Catering page only, and never from the restaurant menus (and vice
-versa). Set `published: false` in that file to hide it.
+The catering menu (`/catering/menu`) is completely separate from the
+restaurant menus, weekly specials, and TVs: its dishes, names, and prices
+live only in `menus/catering.js` (not `shared-items.js`). Each dish has a
+`name`, a `price`, and an optional `note` (e.g. "Full tray: 15 lbs"):
+
+```js
+{ id: 'chicken-tehari', name: 'Chicken Tehari', price: { fullTray: 175, halfTray: 110 } },
+{ id: 'samosa', name: 'Samosa', price: { each: 2, unit: 'piece' } },
+```
+
+- `showPrices: false` hides every price and tells guests to contact the
+  catering team for pricing. `priceNote` is the disclaimer under the menu.
+- `published: false` hides the catering menu page and its links.
+- The catering phone for "Call to Order" is `CATERING_PHONE` in
+  `src/config/site.js` (leave `''` until the official number is confirmed).
+
+It's linked from the Catering page only, and never from the restaurant menus
+(and vice versa).
 
 ## Publish or hide a menu
 

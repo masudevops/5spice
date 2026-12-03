@@ -27,6 +27,30 @@ export const SOCIAL_LINKS = {
 // Dedicated inbox for catering requests (Catering page, location pages).
 export const CATERING_EMAIL = 'catering@5spicemarket.com';
 
+// Catering phone for "Call to Order" (Catering page and catering menu), e.g.
+// '(972) 555-0123'. Leave '' until the official number is confirmed: the
+// call button stays hidden and guests are offered email instead.
+export const CATERING_PHONE = '';
+
+// Prefilled email so customers send everything needed for a quote in one message.
+const quoteEmailBody = `Hello 5Spice Catering team,
+
+I'd like a catering quote. Here are my event details:
+
+Name:
+Phone number:
+Event date and time:
+Event location (city):
+Number of guests:
+Type of event:
+Preferred dishes:
+Pickup or delivery:
+Anything else we should know:
+
+Thank you!`;
+
+export const CATERING_QUOTE_MAILTO = `mailto:${CATERING_EMAIL}?subject=${encodeURIComponent('5Spice Catering Quote Request')}&body=${encodeURIComponent(quoteEmailBody)}`;
+
 // Brand-wide catering milestones for the homepage "Every Gathering Matters"
 // section. One total for all 5Spice kitchens combined.
 // Enter verified running totals only (never estimates). The site rounds down
