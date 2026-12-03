@@ -1,8 +1,11 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import process from 'node:process'
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { DEFAULT_SHARE_IMAGE, SITE_URL } from './src/config/pageMeta.js'
+import { getPublicPages } from './scripts/public-pages.js'
 
 const srcDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'src')
 
@@ -30,7 +33,56 @@ const bengaliFontSubset = () => ({
   },
 })
 
+const escapeHtml = (value) =>
+  value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+
+// Puts one page's title, description, URL, and preview image into a copy of
+// the built index.html.
+const withPageHead = (html, page) => {
+  const url = `${SITE_URL}${page.path}`
+  const image = `${SITE_URL}${page.image ?? DEFAULT_SHARE_IMAGE}`
+  const setMeta = (out, key, value) => {
+    const pattern = new RegExp(`(<meta\\s+(?:name|property)="${key}"\\s+content=")[^"]*(")`)
+    if (!pattern.test(out)) throw new Error(`index.html has no <meta> for ${key}`)
+    return out.replace(pattern, (_, start, end) => `${start}${escapeHtml(value)}${end}`)
+  }
+  let out = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(page.title)}</title>`)
+  out = setMeta(out, 'description', page.description)
+  for (const prefix of ['og', 'twitter']) {
+    out = setMeta(out, `${prefix}:url`, url)
+    out = setMeta(out, `${prefix}:title`, page.title)
+    out = setMeta(out, `${prefix}:description`, page.description)
+    out = setMeta(out, `${prefix}:image`, image)
+  }
+  return out.replace('</head>', `  <link rel="canonical" href="${url}" />\n</head>`)
+}
+
+// Link previews (iMessage, WhatsApp, Facebook, Slack) don't run JavaScript,
+// so on a plain SPA every shared link shows the homepage. After the build,
+// this writes dist/<page>/index.html for each public page (scripts/
+// public-pages.js) with that page's own head; the app itself is the same.
+// Azure Static Web Apps serves that file for /catering etc.; everything else
+// still falls back to index.html. Skipped in coming-soon mode, where only the
+// landing page is public.
+const linkPreviewPages = (siteMode) => ({
+  name: 'link-preview-pages',
+  apply: 'build',
+  writeBundle(options) {
+    if (siteMode === 'coming_soon') return
+    const html = readFileSync(path.join(options.dir, 'index.html'), 'utf8')
+    for (const page of getPublicPages()) {
+      if (page.path === '/') continue
+      const dir = path.join(options.dir, page.path)
+      mkdirSync(dir, { recursive: true })
+      writeFileSync(path.join(dir, 'index.html'), withPageHead(html, page))
+    }
+  },
+})
+
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), bengaliFontSubset()],
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  return {
+    plugins: [react(), bengaliFontSubset(), linkPreviewPages(env.VITE_APP_SITE_MODE)],
+  }
 })

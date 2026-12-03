@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { SOCIAL_LINKS } from '../config/site';
 import { getLocationLabel, getVisibleLocations } from '../data/locations';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { PAGE_META } from '../config/pageMeta';
 
 // Never show made-up deals: if the file is missing or empty, the page shows
 // the "deals start at opening" message instead.
@@ -16,10 +17,7 @@ const Sales = () => {
     const upcomingDealLocations = dealLocations.filter((location) => location.status !== 'open');
     const hasDeals = weeklyDeals.deals?.length > 0;
 
-    useDocumentHead({
-        title: 'Weekly Deals | 5Spice Market & Kitchen – Plano',
-        description: 'Weekly halal grocery deals from 5Spice Market & Kitchen in Plano, TX begin when the market opens in early 2027.',
-    });
+    useDocumentHead(PAGE_META.sales);
 
     useEffect(() => {
         // Edit public/weekly-deals.json to publish current specials.

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, HandHeart, Leaf, ShieldCheck } from 'lucide-react';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { PAGE_META } from '../config/pageMeta';
 
 const values = [
     { title: 'Halal, always', text: 'Everything we serve and sell is halal, so every family can eat and shop with confidence.', icon: ShieldCheck },
@@ -10,10 +11,7 @@ const values = [
 ];
 
 const About = () => {
-    useDocumentHead({
-        title: 'Our Story | 5Spice Market & Kitchen',
-        description: 'The story behind 5Spice, named after পাঁচফোড়ন (panch phoron), the Bengali five-spice blend. Halal Bangladeshi catering in Murphy, with a halal market coming to Plano.',
-    });
+    useDocumentHead(PAGE_META.about);
 
     return (
         <div className="min-h-screen bg-ink-900 text-brand-cream">

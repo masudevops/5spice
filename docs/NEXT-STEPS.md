@@ -76,9 +76,11 @@ These block accurate content. Nothing on the site is invented in the meantime.
   `@playwright/test` isn't installed and the existing specs in `client/e2e`
   are out of date. Add the package as a dev dependency and rewrite a small set
   of tests covering each route, location status, links, and both site modes.
-- [ ] **Social share preview** (Dev). Check that `og-preview.png` and the page
-  titles and descriptions look right when links are shared on Facebook and
-  WhatsApp.
+- [ ] **Social share preview** (Dev). Each page now has its own title,
+  description, and preview image in shared links (2026-12-03,
+  `config/pageMeta.js`). Check them on Facebook (Sharing Debugger) and
+  WhatsApp after launch, and add photos for more pages as 5Spice's own
+  photos come in.
 
 ## 3a. In-store TV screens (Murphy)
 

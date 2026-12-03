@@ -4,6 +4,7 @@ import { ArrowRight, Facebook, HandHeart, Instagram, Mail, MapPin, Phone } from 
 import { CATERING_EMAIL, PHONE_TO_BE_UPDATED, SOCIAL_LINKS } from '../config/site';
 import { getLocationLabel, getVisibleLocations } from '../data/locations';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { PAGE_META } from '../config/pageMeta';
 import { toTelHref } from '../utils/phone';
 
 const cardClass = 'flex flex-col border border-brand-gold-deep/25 bg-ink-800 p-7';
@@ -17,10 +18,7 @@ const Contact = () => {
     const locationFacebooks = locations.filter((location) => location.socialLinks?.facebook);
     const quoteMailto = `mailto:${CATERING_EMAIL}?subject=${encodeURIComponent('5Spice Catering Quote Request')}`;
 
-    useDocumentHead({
-        title: 'Contact 5Spice | Murphy & Plano, TX',
-        description: 'Contact 5Spice Kitchen in Murphy, TX, ask about catering, or get updates on 5Spice Market & Kitchen, opening in Plano in early 2027.',
-    });
+    useDocumentHead(PAGE_META.contact);
 
     return (
         <div className="min-h-screen bg-ink-900 text-brand-cream">

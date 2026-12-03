@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink, HandHeart, Mail, MapPin, Navigation, PackageC
 import { CONTACT, ORDER_PLATFORMS } from '../config/site';
 import { useSelectedLocation } from '../hooks/useSelectedLocation';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { PAGE_META } from '../config/pageMeta';
 import { getLocationLabel, takesRestaurantOrders } from '../data/locations';
 import LocationSwitcher from '../components/LocationSwitcher';
 import { toTelHref } from '../utils/phone';
@@ -22,10 +23,7 @@ const Pickup = () => {
     const takingOrders = takesRestaurantOrders(selectedLocation);
     const cateringNow = selectedLocation?.services?.catering === 'open';
 
-    useDocumentHead({
-        title: 'Order Online | 5Spice Kitchen – Murphy & 5Spice Market – Plano',
-        description: 'Ordering options for 5Spice. 5Spice Kitchen in Murphy, TX is opening soon, and Plano ordering begins when it opens in early 2027. Catering is available for your events.',
-    });
+    useDocumentHead(PAGE_META.pickup);
 
     // Only platforms with a real, configured storefront link are shown.
     const orderGroups = selectedLocation

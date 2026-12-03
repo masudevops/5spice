@@ -99,7 +99,7 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 
 > **Claude: on your first session, inspect the repo and fill in this section, then keep it current.**
 
-- Framework / version: **React 19.2 + Vite 7** (client-side rendered SPA only — no SSR/SSG). There is no backend (an unused legacy Express `server/` was removed on 2026-10-23; it's in git history if phase 2 needs a starting point).
+- Framework / version: **React 19.2 + Vite 7** (client-side rendered SPA — no SSR/SSG; the build only copies `index.html` per public page with that page's meta tags for link previews). There is no backend (an unused legacy Express `server/` was removed on 2026-10-23; it's in git history if phase 2 needs a starting point).
 - Language: JavaScript (JSX). No TypeScript (no `.ts`/`.tsx` files; `@types/react` is dev-only tooling).
 - Styling approach: Tailwind CSS 3.4 (utility classes) + brand color tokens as CSS custom properties in `src/index.css` (`--color-gold`, `--color-green`, `--color-ink-900`, …), exposed in `tailwind.config.js` as `brand-*` / `ink-*`. Some hand-written CSS in `index.css`.
 - Package manager: npm, in `client/` (its own `package.json` and lockfile).
@@ -111,7 +111,7 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
   - In-store TV screens: `/tv/:slug/:screen` (e.g. `/tv/murphy/1`) render outside the site layout, are unlisted and `noindex`. Murphy: TVs 1–3 text-only menus, TVs 4–6 promo slideshows (campaigns with on/off flags and America/Chicago schedules; TV 5 shows the weekly specials from `data/menus/murphy-specials.js`). Config in `client/src/data/tv/` (screens, promotions, media kept apart from menu data); see `docs/TV-MENU-BOARDS.md`. Never invent promotions, discounts, or prices for them.
   - `client/src/components/` — Navbar, Footer, Layout, and the two landing variants (`ComingSoonLanding`, `LaunchLanding`) selected by `SITE_MODE`.
   - `client/src/config/site.js` — site-wide constants (contact info, social links, catering email, order platform labels, page copy lists, `CATERING_STATS`). Per-location facts live in `client/src/data/locations/`.
-  - `client/src/hooks/` — small hooks (`useDocumentHead` for per-page title/description/JSON-LD, `useSelectedLocation`).
+  - `client/src/hooks/` — small hooks (`useDocumentHead` for per-page title/description/canonical/preview image/JSON-LD, from `config/pageMeta.js`; `useSelectedLocation`).
   - `client/public/` — static assets served as-is, including `weekly-deals.json` (fetched client-side by the Sales page).
 - Routing: `react-router-dom` v7, client-side only (`BrowserRouter`), rewritten to `index.html` for all paths via `client/public/staticwebapp.config.json` (Azure; `client/vercel.json` does the same on Vercel until it's removed).
 - Site mode switch: `VITE_APP_SITE_MODE` (`coming_soon` | `live`; anything else, or unset, means `live`) in `client/.env` controls whether Nav/Footer/full site render at all (`coming_soon` shows only the stealth landing page).
@@ -136,6 +136,7 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 - Unique title and meta description per page. Location pages include "Halal Bangladeshi" plus the city name.
 - JSON-LD per visible location: `Restaurant` (plus `GroceryStore` for market locations) with address, geo, hours, menu URL, and `servesCuisine` = ["Bangladeshi", "Indian", "Pakistani", "Halal"].
 - Keep the sitemap in sync with visible routes. Hidden locations are excluded.
+- Page titles, descriptions, and link-preview images live in `client/src/config/pageMeta.js`. Link-preview bots don't run JavaScript, so after each build `vite.config.js` writes `dist/<page>/index.html` for every public page (`client/scripts/public-pages.js`, which also feeds the sitemap) with that page's head. A new public page needs an entry in both files.
 
 ---
 

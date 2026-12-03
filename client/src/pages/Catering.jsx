@@ -6,6 +6,7 @@ import { getCateringOpenLocations, getVisibleLocations } from '../data/locations
 import { getCateringMenu } from '../data/menus';
 import CateringContactButtons from '../components/CateringContactButtons';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { PAGE_META } from '../config/pageMeta';
 import CateringMetrics from '../components/CateringMetrics';
 import { getCateringMetrics } from '../utils/cateringStats';
 import { toTelHref } from '../utils/phone';
@@ -45,10 +46,7 @@ const Catering = () => {
         (location) => location.status === 'coming-soon' && location.services?.catering !== 'open'
     );
 
-    useDocumentHead({
-        title: 'Halal Bangladeshi Catering in Murphy & Plano, TX | 5Spice Kitchen',
-        description: 'Authentic halal Bangladeshi and South Asian catering for weddings, family celebrations, corporate events, and community gatherings in Murphy, Plano, and across DFW.',
-    });
+    useDocumentHead(PAGE_META.catering);
 
     return (
         <div className="min-h-screen bg-ink-900 text-brand-cream">

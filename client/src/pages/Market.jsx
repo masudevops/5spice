@@ -3,6 +3,7 @@ import { ArrowRight, CalendarDays, Candy, Fish, Instagram, Leaf, MapPin, Package
 import { MARKET_DEPARTMENTS, SOCIAL_LINKS } from '../config/site';
 import { getLocationLabel, getVisibleLocations } from '../data/locations';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { PAGE_META } from '../config/pageMeta';
 
 const icons = [ShoppingBasket, Fish, Leaf, PackageSearch, Snowflake, Candy];
 
@@ -12,10 +13,7 @@ const Market = () => {
     const marketLocations = getVisibleLocations().filter((location) => location.flags.hasMarket);
     const upcomingMarkets = marketLocations.filter((location) => location.status !== 'open');
 
-    useDocumentHead({
-        title: 'Halal Grocery Market in Plano, TX | 5Spice Market & Kitchen',
-        description: 'Zabiha halal meat, fresh seafood, farm-fresh produce, and specialty South Asian groceries. 5Spice Market & Kitchen opens at 245 Shiloh Rd, Plano in early 2027.',
-    });
+    useDocumentHead(PAGE_META.market);
 
     return (
         <div className="min-h-screen bg-ink-900 text-brand-cream">

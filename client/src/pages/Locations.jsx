@@ -1,16 +1,14 @@
 import { MapPinned } from 'lucide-react';
 import LocationCard from '../components/LocationCard';
 import { useDocumentHead } from '../hooks/useDocumentHead';
+import { PAGE_META } from '../config/pageMeta';
 import { anyVisibleLocationHasFlag, getVisibleLocations } from '../data/locations';
 
 const Locations = () => {
     const visibleLocations = getVisibleLocations();
     const hasAnyMarket = anyVisibleLocationHasFlag('hasMarket');
 
-    useDocumentHead({
-        title: '5Spice Locations | Halal Bangladeshi Restaurants & Market in Texas',
-        description: '5Spice Kitchen, serving halal Bangladeshi cuisine, is opening soon in Murphy, TX. 5Spice Market & Kitchen, a halal grocery and restaurant, opens in Plano in early 2027.',
-    });
+    useDocumentHead(PAGE_META.locations);
 
     return (
         <div className="min-h-screen bg-ink-900 text-brand-cream">
