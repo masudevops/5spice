@@ -4,7 +4,7 @@ import Price from './Price';
 // Text size adapts to how many dishes a TV has: it starts as large as
 // MAX_SCALE allows and steps down only until everything fits, never below
 // MIN_SCALE. Scale 1 = dish names 46px (about 0.8 in tall on a 55" TV),
-// prices 42px, category headings 60px; spacing grows with it. Names and
+// prices 42px, category headings 44px; spacing grows with it. Names and
 // prices only: dish descriptions are on the website menu.
 // A short menu gets bigger text, never a crowded one: up to 2× (dish names
 // 92px, about 1.6 in) for reading from 10–15 ft.
@@ -45,7 +45,7 @@ const MenuColumn = ({ sections }) => (
             <h2
                 key={`heading-${section.title}`}
                 data-heading
-                className={`flex items-center gap-5 pb-[0.12em] font-serif text-[1.3em] font-bold leading-tight text-brand-gold after:h-px after:flex-1 after:bg-brand-gold-deep/45 ${index > 0 ? 'mt-[0.5em]' : ''}`}
+                className={`flex items-center gap-5 pb-[0.18em] font-serif text-[0.957em] font-semibold leading-tight text-brand-gold after:h-px after:flex-1 after:bg-brand-gold-deep/45 ${index > 0 ? 'mt-[0.45em]' : ''}`}
             >
                 {section.title}
             </h2>,

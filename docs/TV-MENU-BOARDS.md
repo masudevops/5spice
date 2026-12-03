@@ -63,8 +63,11 @@ are on the website menu) and no photos, so the type can be large.
   confirmed 2026-11-19), the same as the website's Murphy menu. A dish with
   no price shows none. The catering menu never shows these prices.
 
+**Header bar** (TVs 1–3): logo 108px tall, screen title 72px, "100% Zabiha
+Halal" 36px, so they read from across the room.
+
 **Readability:** base (smallest) sizes are dish names 46px (about 0.8 in tall
-on a 55" TV), prices 42px gold, category headings 60px; a
+on a 55" TV), prices 42px gold, category headings 44px; a
 shorter menu gets up to 2× that (names about 1.6 in) for 10–15 ft. Since
 the 2026-12-02 menu, TVs 1–3 run well above the base sizes. Text is
 white, gold, or cream at 86%, all at least 8:1 contrast on the dark

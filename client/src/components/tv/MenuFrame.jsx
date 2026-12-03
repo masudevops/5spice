@@ -6,13 +6,13 @@ import { SOCIAL_LINKS } from '../../config/site';
 // surround, so no box edge shows; the artwork itself is untouched.)
 const MenuFrame = ({ screen, logo, children }) => (
     <>
-        <header className="flex h-[96px] shrink-0 items-center gap-10 border-b border-brand-gold-deep/30 px-16">
-            <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="mix-blend-lighten h-[80px] w-auto" />
-            <span className="h-[60px] w-px bg-brand-gold-deep/60" aria-hidden="true" />
-            {screen && <h1 className="flex-1 font-serif text-[58px] font-bold leading-tight text-white">{screen.title}</h1>}
+        <header className="flex h-[136px] shrink-0 items-center gap-8 border-b border-brand-gold-deep/30 px-16">
+            <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="mix-blend-lighten h-[108px] w-auto" />
+            <span className="h-[84px] w-px bg-brand-gold-deep/60" aria-hidden="true" />
+            {screen && <h1 className="flex-1 whitespace-nowrap font-serif text-[72px] font-bold leading-tight text-white">{screen.title}</h1>}
             {screen?.location.halal && (
-                <p className="ml-auto flex items-center gap-3 text-[28px] font-semibold text-brand-cream/92">
-                    <span className="h-3 w-3 rounded-full bg-brand-green" aria-hidden="true" />
+                <p className="ml-auto flex shrink-0 items-center gap-3 text-[36px] font-semibold text-brand-cream/92">
+                    <span className="h-4 w-4 rounded-full bg-brand-green" aria-hidden="true" />
                     100% Zabiha Halal
                 </p>
             )}
