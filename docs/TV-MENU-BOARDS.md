@@ -27,9 +27,8 @@ location's own (5Spice Kitchen for Murphy, `client/src/data/locations/murphy.js`
 |---|---|
 | What each TV shows (type, title, sections, campaigns) | `client/src/data/tv/murphy.js` |
 | Which dishes are on the restaurant menu (TVs 1–3) | `client/src/data/menus/murphy.js` (catering: `catering.js`, never on TVs 1–3) |
-| Dish names, descriptions, prices | `client/src/data/menus/shared-items.js` (same data as the website menu); Murphy-only names (the signature names, Plain Rice, …) in `itemOverrides` in `menus/murphy.js` |
+| Dish names and prices | `client/src/data/menus/shared-items.js` (same data as the website menu, which also shows descriptions); Murphy-only names (the signature names, Plain Rice, …) in `itemOverrides` in `menus/murphy.js` |
 | Weekly specials, Rainy Day Special, sold out / not available | `client/src/data/menus/murphy-specials.js` (also on the website menu) |
-| Which menu dishes show a description | `murphyDescribedDishes` in `client/src/data/tv/murphy.js` |
 | Promotions: slides, on/off, schedules | `client/src/data/tv/promotions.js` |
 | Photos and videos (yours, and temporary stock photos) | `client/src/data/tv/media.js` (+ the file in `client/public/tv-media/`) |
 
@@ -40,9 +39,8 @@ reload waits for the next slide change, so it never cuts a video off
 
 ## Menu TVs (1–3)
 
-Text only: categories, dish names, prices, and a short description for dishes
-whose name alone may not tell guests what they are. No photos, so the type can
-be large.
+Text only: category headings, dish names, and prices. No descriptions (those
+are on the website menu) and no photos, so the type can be large.
 
 - Two columns. Each column is a list of sections; a section is a part of the
   Murphy menu (`{ category: 'Biriyani & Rice Dishes', group: 'Chicken' }`), so
@@ -66,9 +64,9 @@ be large.
   no price shows none. The catering menu never shows these prices.
 
 **Readability:** base (smallest) sizes are dish names 46px (about 0.8 in tall
-on a 55" TV), prices 42px gold, section headings 44px, descriptions 28px; a
+on a 55" TV), prices 42px gold, category headings 60px; a
 shorter menu gets up to 2× that (names about 1.6 in) for 10–15 ft. Since
-the 2026-12-02 menu, TVs 1–3 run at about 1.3–1.7× (names 60–78px). Text is
+the 2026-12-02 menu, TVs 1–3 run well above the base sizes. Text is
 white, gold, or cream at 86%, all at least 8:1 contrast on the dark
 background.
 
@@ -173,13 +171,9 @@ the food right of center and a dark fill on the left under the text.
 
 | Key (slide) | File | Source | License |
 |---|---|---|---|
-| `beef-kachchi` (not shown since 2026-12-02) | `kacchi-biriyani.jpg` | pexels.com/photo/29260500 (Ratul CR) | Pexels |
 | `beef-kala-bhuna` (TV 4) | `beef-kala-bhuna.jpg` | unsplash.com/photos/7-TOCB28rms (Daily Slowdown) | Unsplash |
 | `fuchka` (TV 4) | `fuchka.jpg` | pexels.com/photo/34356404 (Fahim Shizan) | Pexels |
 | `special-chai` (TV 4 Royal Bengal Chai) | `royal-bengal-chai.jpg` | wordpress.org/photos/photo/2566aeb20b (ritika000) | CC0 |
-| `breakfast` (not shown since 2026-12-02) | `breakfast-paratha-chai.jpg` | pexels.com/photo/39901231 (jahratreza) | Pexels |
-| `lunch` (not shown since 2026-12-02) | `lunch-biriyani.jpg` | pexels.com/photo/9609863 (Prabal) | Pexels |
-| `dinner` (not shown since 2026-12-02) | `dinner-curry.jpg` | unsplash.com/photos/eEWlcfydzQ4 (Sanket Shah) | Unsplash |
 | `mutton-kachchi` (TV 4 and TV 5 Friday: Dhakai Kacchi) | `mutton-kacchi.jpg` | wordpress.org/photos/photo/816692d387 (Shariful Islam) | CC0 |
 | `catering-trays` (TV 6) | `catering-chafing-dishes.jpg` | pexels.com/photo/18749077 (micklatter) | Pexels |
 | `catering-buffet` (TV 6) | `catering-buffet.jpg` | pexels.com/photo/12253094 (stewphotography) | Pexels |
@@ -261,7 +255,7 @@ which shrinks the board, and the blacks looked gray-blue (TV picture mode).
 
 - [ ] The right screen shows for that TV, filling the screen with no address
       bar or mouse pointer.
-- [ ] From where guests order (10–15 ft), dish names, prices, and descriptions
+- [ ] From where guests order (10–15 ft), dish names, prices, and category headings
       are readable.
 - [ ] Blacks look black, not gray or blue.
 - [ ] Promo TV: slides change, videos play smoothly and silently.

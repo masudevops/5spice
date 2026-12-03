@@ -19,17 +19,10 @@
 //               `campaigns` is live (e.g. outside every meal window).
 //               With nothing live at all, a 5Spice brand slide shows.
 //
-// Dish names, descriptions, and prices come from menus/shared-items.js.
+// Dish names and prices come from menus/shared-items.js. Menu boards show
+// names and prices only; descriptions are on the website menu.
 // Prices stay hidden until a dish has one. Menu TVs list only dishes on the
 // restaurant menu (menus/murphy.js), never catering-only ones (catering.js).
-// Dishes that show their description on menu boards: ones whose name alone
-// may not tell guests what they are. The rest stay name-only so the text can
-// be large.
-export const murphyDescribedDishes = [
-    'beef-tehari', 'dal-gosht', 'beef-paya', 'shutki-bharta', 'begun-bharta',
-    'fuchka', 'chotpoti', 'mughlai-porota', 'haleem', 'jhal-muri', 'borhani',
-];
-
 export const murphyTvScreens = {
     1: {
         type: 'menu',

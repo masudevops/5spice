@@ -56,10 +56,4 @@ export const STOCK_MEDIA = {
     'catering-trays': stock('catering-chafing-dishes.jpg'), // pexels.com/photo/18749077, micklatter, Pexels License
     'catering-buffet': stock('catering-buffet.jpg'), // pexels.com/photo/12253094, stewphotography, Pexels License
     community: stock('community-event-buffet.jpg'), // pexels.com/photo/39388375, sejio402, Pexels License
-    // Not shown since the 2026-12-02 menu update (beef kacchi and TV 5's
-    // breakfast / lunch / dinner slides were removed); kept for reuse.
-    'beef-kachchi': stock('kacchi-biriyani.jpg'), // pexels.com/photo/29260500, Ratul CR, Pexels License
-    breakfast: stock('breakfast-paratha-chai.jpg'), // pexels.com/photo/39901231, jahratreza, Pexels License
-    lunch: stock('lunch-biriyani.jpg'), // pexels.com/photo/9609863, Prabal, Pexels License
-    dinner: stock('dinner-curry.jpg'), // unsplash.com/photos/eEWlcfydzQ4, Sanket Shah, Unsplash License
 };

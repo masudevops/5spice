@@ -4,7 +4,8 @@ import Price from './Price';
 // Text size adapts to how many dishes a TV has: it starts as large as
 // MAX_SCALE allows and steps down only until everything fits, never below
 // MIN_SCALE. Scale 1 = dish names 46px (about 0.8 in tall on a 55" TV),
-// prices 42px, headings 44px, descriptions 28px; spacing grows with it.
+// prices 42px, category headings 60px; spacing grows with it. Names and
+// prices only: dish descriptions are on the website menu.
 // A short menu gets bigger text, never a crowded one: up to 2× (dish names
 // 92px, about 1.6 in) for reading from 10–15 ft.
 const BASE_NAME_PX = 46;
@@ -44,7 +45,7 @@ const MenuColumn = ({ sections }) => (
             <h2
                 key={`heading-${section.title}`}
                 data-heading
-                className={`flex items-center gap-5 pb-[0.18em] font-serif text-[0.957em] font-semibold leading-tight text-brand-gold after:h-px after:flex-1 after:bg-brand-gold-deep/45 ${index > 0 ? 'mt-[0.45em]' : ''}`}
+                className={`flex items-center gap-5 pb-[0.12em] font-serif text-[1.3em] font-bold leading-tight text-brand-gold after:h-px after:flex-1 after:bg-brand-gold-deep/45 ${index > 0 ? 'mt-[0.5em]' : ''}`}
             >
                 {section.title}
             </h2>,
@@ -54,9 +55,6 @@ const MenuColumn = ({ sections }) => (
                         <p data-dish-name className="font-serif text-[1em] font-bold leading-[1.1] text-white">{item.name}</p>
                         <Price price={item.price} className="text-[0.913em]" />
                     </div>
-                    {item.showDescription && item.description && (
-                        <p className="mt-[0.1em] text-[0.609em] leading-snug text-brand-cream/86">{item.description}</p>
-                    )}
                 </div>
             )),
         ])}

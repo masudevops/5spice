@@ -1,11 +1,11 @@
 import { getLocationBySlug } from '../locations/index.js';
 import { getMenuByLocationSlug, getMenuItem, getWeeklySpecials } from '../menus/index.js';
 import { STOCK_MEDIA, TV_MEDIA } from './media.js';
-import { murphyDescribedDishes, murphyTvScreens } from './murphy.js';
+import { murphyTvScreens } from './murphy.js';
 import { PROMO_CAMPAIGNS } from './promotions.js';
 
 const TV_BY_LOCATION = {
-    murphy: { screens: murphyTvScreens, describedDishes: murphyDescribedDishes },
+    murphy: { screens: murphyTvScreens },
 };
 
 // A TV screen ready to render, or null if it isn't set up. Always has
@@ -22,12 +22,8 @@ export const getTvScreen = (locationSlug, screenNumber, { preview = false } = {}
     const screen = tv?.screens[screenNumber];
     if (!location || !screen) return null;
 
-    const described = new Set(tv.describedDishes);
     const dish = (id) => getMenuItem(id, locationSlug);
-    const dishes = (ids) => ids
-        .map(dish)
-        .filter(Boolean)
-        .map((item) => ({ ...item, showDescription: described.has(item.id) }));
+    const dishes = (ids) => ids.map(dish).filter(Boolean);
     const base = { location, type: screen.type, title: screen.title, preview };
 
     // Restaurant menu only: catering-only dishes never reach a TV menu board.
