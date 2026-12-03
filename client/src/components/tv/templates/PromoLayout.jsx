@@ -16,7 +16,7 @@ const PromoLayout = ({ media, logo, location, children }) => (
             {location.halal && (
                 <p className="flex items-center gap-3 text-[28px] font-semibold text-brand-cream/92">
                     <span className="h-3 w-3 rounded-full bg-brand-green" aria-hidden="true" />
-                    Zabiha Halal
+                    100% Zabiha Halal
                 </p>
             )}
         </div>

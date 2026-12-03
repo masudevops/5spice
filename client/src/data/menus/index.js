@@ -49,8 +49,6 @@ export const getMenuByLocationSlug = (slug) => {
 // The catering menu is public when it's published (see catering.js).
 export const hasPublicCateringMenu = () => Boolean(cateringMenu.published);
 
-// The catering menu (separate from the restaurant menus), or null when it's
-// not published.
 // One dish (name, description, price, tags) by id, or null, with the
 // location's own names when a location is given. The TV screens read dishes
 // only through this, so it's the one place to switch them to Toast POS data
@@ -92,15 +90,19 @@ export const getWeeklySpecialsCategory = (slug) => {
     return { name: 'Weekly Specials', groups, items: groups.flatMap((group) => group.items) };
 };
 
-// Restaurant prices never show on the catering menu: catering is priced by
-// quote (catering-specific prices can be added here later).
-const withoutPrices = (menu) => ({
-    ...menu,
-    categories: menu.categories.map((category) => ({
-        ...category,
-        groups: category.groups.map((group) => ({ ...group, items: group.items.map((item) => ({ ...item, price: null })) })),
-        items: category.items.map((item) => ({ ...item, price: null })),
-    })),
-});
-
-export const getCateringMenu = () => (hasPublicCateringMenu() ? withoutPrices(resolveMenu(cateringMenu)) : null);
+// The catering menu: its own dishes and prices (catering.js), never the
+// restaurant's. `showPrices` false hides every price.
+export const getCateringMenu = () => {
+    if (!hasPublicCateringMenu()) return null;
+    const showPrices = cateringMenu.showPrices !== false;
+    const { halalStatement, categories } = resolveMenu(cateringMenu);
+    return {
+        halalStatement,
+        showPrices,
+        priceNote: showPrices ? cateringMenu.priceNote : null,
+        categories: categories.map((category) => ({
+            ...category,
+            items: showPrices ? category.items : category.items.map((item) => ({ ...item, price: null })),
+        })),
+    };
+};

@@ -63,11 +63,12 @@ are on the website menu) and no photos, so the type can be large.
   confirmed 2026-11-19), the same as the website's Murphy menu. A dish with
   no price shows none. The catering menu never shows these prices.
 
-**Header bar** (TVs 1–3): logo 108px tall, screen title 72px, "Zabiha Halal"
-36px, so they read from across the room.
+**Header bar** (TVs 1–3): logo 108px tall and screen title 72px, so they
+read from across the room. The halal note sits in the footer, not the
+header, to keep the top for the menu (owner, 2026-12-03).
 
-Every TV says "Zabiha Halal" (not "100% Zabiha Halal": zabiha halal already
-means fully halal; owner, 2026-12-03).
+Every TV says "100% Zabiha Halal" (owner, 2026-12-03), the same wording as
+the website.
 
 **Readability:** base (smallest) sizes are dish names 46px (about 0.8 in tall
 on a 55" TV), prices 42px gold, category headings 44px; a
@@ -119,7 +120,7 @@ A slideshow of **slides**, grouped into **campaigns**.
 - **Templates** (`client/src/components/tv/templates/`) all share one frame
   (`PromoLayout`): the photo or video fills the screen, a dark overlay on the
   left keeps text readable on any image, the Kitchen logo top left and
-  "Zabiha Halal" bottom left.
+  "100% Zabiha Halal" bottom left.
   - `dish-showcase` (TV 4, TV 6 community): a label and a dish's name (or a
     title), optional tagline. No price.
   - `weekly-overview`, `weekly-special` (TV 5): the weekly specials above.
