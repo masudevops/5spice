@@ -71,9 +71,10 @@ text-only menus; TVs 4–6 are promo slideshows.
 
 - What each TV shows (menu sections or promo campaigns): `tv/murphy.js`
 - Promotions (slides, on/off, schedules in Chicago time): `tv/promotions.js`
-- Photos and videos: `tv/media.js` (`TV_MEDIA` for 5Spice's own, `STOCK_MEDIA` for temporary stock photos shown on previews only), with the file in `client/public/tv-media/`
+- Photos and videos: `tv/media.js` (`TV_MEDIA` for 5Spice's own, `STOCK_MEDIA` for temporary stock photos; ones marked `previewOnly` show on previews only), with the file in `client/public/tv-media/`
 - TVs 1–3 list only the restaurant menu (`menus/murphy.js`), never catering-only dishes (`menus/catering.js`).
-- Names, descriptions, and prices come from the menu (`menus/shared-items.js`), so the website and TVs always match.
+- Names and prices come from the menu (`menus/shared-items.js`, with Murphy's own names in `itemOverrides` in `menus/murphy.js`), so the website and TVs always match. Descriptions show on the website menu only.
+- Weekly specials (one per day), the Rainy Day Special, and sold-out / not-available days: `menus/murphy-specials.js`. They show on the website's Murphy menu and on TVs 4 and 5.
 
 Details, media rules, Fire TV setup, and a test checklist: `docs/TV-MENU-BOARDS.md`.
 

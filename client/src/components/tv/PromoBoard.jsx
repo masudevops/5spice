@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { chicagoNow, isLive, isScheduled, servingStatus } from '../../data/tv/schedule';
+import { weeklySlides } from '../../data/tv/weekly';
 import { SLIDE_CHANGE_EVENT } from '../../hooks/useTvDisplay';
 import BrandSlide from './templates/BrandSlide';
 import { TEMPLATES } from './templates';
@@ -22,9 +23,10 @@ const loopRank = (slide, now) => {
     return slide.template === 'meals-summary' ? 1 : 4;
 };
 
-const liveSlides = (campaigns, now) => campaigns
+// A weekly-specials campaign builds its slides from the day (tv/weekly.js).
+const liveSlides = (campaigns, now, options) => campaigns
     .filter((campaign) => isLive(campaign, now))
-    .flatMap((campaign) => campaign.slides)
+    .flatMap((campaign) => (campaign.weeklySpecials ? weeklySlides(campaign, now, options) : campaign.slides))
     .filter((slide) => isLive(slide, now) && TEMPLATES[slide.template] && (slide.dishId ? slide.dish : true))
     .map((slide, order) => ({ slide, order, rank: loopRank(slide, now) }))
     .sort((a, b) => a.rank - b.rank || a.order - b.order)
@@ -62,9 +64,11 @@ const Slide = ({ slide, logo, screen, now }) => {
 // each for its `duration`, then repeats, crossfading between slides (a meal
 // special being served leads; see loopRank). With
 // none live it plays the screen's `fallback` campaigns, and with nothing at
-// all a brand slide. `at` (previews only, e.g. '2026-11-19T08:00') pretends
-// it's another time, to check schedules.
-const PromoBoard = ({ screen, logo, at }) => {
+// all a brand slide. Previews only: `at` (e.g. '2026-11-19T08:00') pretends
+// it's another time, to check schedules; `only` shows just the slide with
+// that id (e.g. 'weekly-overview'); `forceRainy` turns the Rainy Day Special
+// on.
+const PromoBoard = ({ screen, logo, at, only, forceRainy = false }) => {
     const clock = () => chicagoNow(at ? new Date(at) : undefined);
     const [now, setNow] = useState(clock);
     const [index, setIndex] = useState(0);
@@ -76,8 +80,9 @@ const PromoBoard = ({ screen, logo, at }) => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [at]);
 
-    const primary = liveSlides(screen.campaigns, now);
-    const slides = primary.length ? primary : liveSlides(screen.fallback, now);
+    const primary = liveSlides(screen.campaigns, now, { forceRainy });
+    const all = primary.length ? primary : liveSlides(screen.fallback, now, { forceRainy });
+    const slides = only ? all.filter((entry) => entry.id === only).slice(0, 1) : all;
     const position = slides.length ? index % slides.length : 0;
     const slide = slides[position];
     const seconds = slide ? slideSeconds(slide, now) : DEFAULT_SLIDE_SECONDS;

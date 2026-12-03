@@ -3,6 +3,8 @@ import Catering from './Catering';
 import DishShowcase from './DishShowcase';
 import MealsSummary from './MealsSummary';
 import Special from './Special';
+import WeeklyOverview from './WeeklyOverview';
+import WeeklySpecial from './WeeklySpecial';
 
 // Promo slide templates by name (the `template` field in promotions.js).
 // Add a template by building its component here (most use PromoLayout, so
@@ -13,4 +15,6 @@ export const TEMPLATES = {
     'meals-summary': MealsSummary,
     catering: Catering,
     brand: BrandSlide,
+    'weekly-overview': WeeklyOverview,
+    'weekly-special': WeeklySpecial,
 };

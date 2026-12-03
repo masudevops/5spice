@@ -20,6 +20,14 @@
 export const TV_MEDIA = {
     'chicken-roast': { type: 'image', src: '/tv-media/chicken-roast.jpg' },
     'beef-tehari': { type: 'image', src: '/tv-media/beef-tehari.jpg' },
+    // Weekly specials (TV 4, TV 5), photos provided by the IT & Systems lead
+    // 2026-12-02. Small originals, so each is prepared as a 1920×1080 frame
+    // with the photo on the right fading into the dark background.
+    'shorshe-ilish': { type: 'image', src: '/tv-media/shorshe-ilish.jpg' },
+    'chicken-makbus': { type: 'image', src: '/tv-media/chicken-makbus.jpg' },
+    'bhuna-khichuri': { type: 'image', src: '/tv-media/bhuna-khichuri.jpg' },
+    'mutton-haji-biryani': { type: 'image', src: '/tv-media/haji-biriyani.jpg' },
+    'morog-polao': { type: 'image', src: '/tv-media/morog-pulao.jpg' },
 };
 
 // STOCK PHOTOS: temporary, NOT photos of 5Spice's dishes. They show on the
@@ -32,19 +40,18 @@ export const TV_MEDIA = {
 // required. To replace
 // one with your own photo or video, see docs/TV-MENU-BOARDS.md, then delete
 // its line here and its file.
-export const stock = (file) => ({ type: 'image', src: `/tv-media/stock/${file}`, stock: true });
+// A new stock photo the owners haven't approved yet gets
+// stock('file.jpg', { previewOnly: true }): it shows on previews only, and the
+// live TVs show the plain dark background until it's approved (then remove
+// the option).
+export const stock = (file, { previewOnly = false } = {}) => ({ type: 'image', src: `/tv-media/stock/${file}`, stock: true, previewOnly });
 
 export const STOCK_MEDIA = {
-    // TV 4 (signature dishes)
-    'beef-kachchi': stock('kacchi-biriyani.jpg'), // pexels.com/photo/29260500, Ratul CR, Pexels License
+    // TV 4 (signature dishes) and TV 5 (Thursday and Friday specials)
+    'mutton-kachchi': stock('mutton-kacchi.jpg'), // wordpress.org/photos/photo/816692d387, Shariful Islam, CC0
     'beef-kala-bhuna': stock('beef-kala-bhuna.jpg'), // unsplash.com/photos/7-TOCB28rms, Daily Slowdown, Unsplash License
     fuchka: stock('fuchka.jpg'), // pexels.com/photo/34356404, Fahim Shizan, Pexels License
     'special-chai': stock('royal-bengal-chai.jpg'), // wordpress.org/photos/photo/2566aeb20b, ritika000, CC0
-    // TV 5 (meal specials)
-    breakfast: stock('breakfast-paratha-chai.jpg'), // pexels.com/photo/39901231, jahratreza, Pexels License
-    lunch: stock('lunch-biriyani.jpg'), // pexels.com/photo/9609863, Prabal, Pexels License
-    dinner: stock('dinner-curry.jpg'), // unsplash.com/photos/eEWlcfydzQ4, Sanket Shah, Unsplash License
-    'mutton-kachchi': stock('mutton-kacchi.jpg'), // wordpress.org/photos/photo/816692d387, Shariful Islam, CC0
     // TV 6 (catering and community)
     'catering-trays': stock('catering-chafing-dishes.jpg'), // pexels.com/photo/18749077, micklatter, Pexels License
     'catering-buffet': stock('catering-buffet.jpg'), // pexels.com/photo/12253094, stewphotography, Pexels License

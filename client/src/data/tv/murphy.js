@@ -19,59 +19,35 @@
 //               `campaigns` is live (e.g. outside every meal window).
 //               With nothing live at all, a 5Spice brand slide shows.
 //
-// Dish names, descriptions, and prices come from menus/shared-items.js.
+// Dish names and prices come from menus/shared-items.js. Menu boards show
+// names and prices only; descriptions are on the website menu.
 // Prices stay hidden until a dish has one. Menu TVs list only dishes on the
 // restaurant menu (menus/murphy.js), never catering-only ones (catering.js).
-// Dishes that show their description on menu boards: ones whose name alone
-// may not tell guests what they are. The rest stay name-only so the text can
-// be large.
-export const murphyDescribedDishes = [
-    'beef-tehari', 'morog-polao', 'mutton-haji-biryani', 'bhuna-khichuri', 'plain-polao',
-    'beef-kala-bhuna', 'dal', 'fuchka', 'piaju', 'puri',
-    'dim-bhaji', 'aloo-bhaji', 'dal-gosht', 'jarda', 'borhani', 'special-chai',
-];
-
 export const murphyTvScreens = {
     1: {
         type: 'menu',
-        title: 'Biriyani & Rice',
+        title: 'Rice, Biriyani & Curries',
         columns: [
-            [
-                { category: 'Biriyani & Rice Dishes', group: 'Chicken' },
-                { category: 'Biriyani & Rice Dishes', group: 'Beef' },
-            ],
-            [
-                { category: 'Biriyani & Rice Dishes', group: 'Mutton' },
-                { category: 'Biriyani & Rice Dishes', group: 'Other Rice Dishes', title: 'Rice' },
-            ],
+            [{ category: 'Rice & Biriyani' }],
+            [{ category: 'Curries' }],
         ],
     },
     2: {
         type: 'menu',
-        title: 'Curries, Kebabs & Sides',
+        title: 'Breakfast & Bhartas',
         columns: [
-            [
-                { category: 'Chicken Curries & Specialties', title: 'Chicken' },
-                { category: 'Beef Curries & Specialties', title: 'Beef' },
-            ],
-            [
-                { category: 'Mutton Curries & Specialties', title: 'Mutton' },
-                { category: 'Kebabs' },
-                { category: 'Vegetables & Sides' },
-            ],
+            [{ category: 'Breakfast' }],
+            [{ category: 'Traditional Bharta' }],
         ],
     },
     3: {
         type: 'menu',
-        title: 'Breakfast, Snacks, Sweets & Drinks',
+        title: 'Street Food, Desserts & Drinks',
         columns: [
+            [{ category: 'Street Food & Snacks' }],
             [
-                { category: 'Breakfast' },
                 { category: 'Desserts' },
-            ],
-            [
-                { category: 'Snacks' },
-                { category: 'Drinks' },
+                { category: 'Drinks & Beverages' },
             ],
         ],
     },
@@ -82,15 +58,13 @@ export const murphyTvScreens = {
     },
     5: {
         type: 'promo',
-        title: 'Meal Specials',
-        campaigns: ['breakfast', 'lunch', 'dinner', 'todays-specials', 'special-offers', 'seasonal'],
-        // Plays when no special is live (on the live TVs: until the owners'
-        // specials replace the samples).
-        fallback: ['menu-highlights'],
+        title: 'Weekly & Daily Specials',
+        // The day's specials from menus/murphy-specials.js (see promotions.js).
+        campaigns: ['weekly-specials'],
     },
     6: {
         type: 'promo',
-        title: 'Catering & Community',
+        title: 'Catering, Community & Promotions',
         campaigns: ['catering', 'community', 'brand'],
     },
 };
