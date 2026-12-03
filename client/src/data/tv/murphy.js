@@ -34,7 +34,7 @@ export const murphyTvScreens = {
     },
     2: {
         type: 'menu',
-        title: 'Breakfast & Traditional Bharta',
+        title: 'Breakfast & Bhartas',
         columns: [
             [{ category: 'Breakfast' }],
             [{ category: 'Traditional Bharta' }],

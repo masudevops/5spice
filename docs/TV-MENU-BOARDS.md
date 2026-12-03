@@ -6,7 +6,7 @@ website:
 | TV | Address | Type | Shows |
 |---|---|---|---|
 | TV 1 | https://5spicemarket.com/tv/murphy/1 | Menu | Rice, Biriyani & Curries |
-| TV 2 | https://5spicemarket.com/tv/murphy/2 | Menu | Breakfast & Traditional Bharta |
+| TV 2 | https://5spicemarket.com/tv/murphy/2 | Menu | Breakfast & Bhartas |
 | TV 3 | https://5spicemarket.com/tv/murphy/3 | Menu | Street Food, Desserts & Drinks |
 | TV 4 | https://5spicemarket.com/tv/murphy/4 | Promo | Signature dishes (photos, videos), with their day |
 | TV 5 | https://5spicemarket.com/tv/murphy/5 | Promo | Weekly & daily specials |
@@ -63,8 +63,11 @@ are on the website menu) and no photos, so the type can be large.
   confirmed 2026-11-19), the same as the website's Murphy menu. A dish with
   no price shows none. The catering menu never shows these prices.
 
-**Header bar** (TVs 1–3): logo 108px tall, screen title 72px, "100% Zabiha
-Halal" 36px, so they read from across the room.
+**Header bar** (TVs 1–3): logo 108px tall, screen title 72px, "Zabiha Halal"
+36px, so they read from across the room.
+
+Every TV says "Zabiha Halal" (not "100% Zabiha Halal": zabiha halal already
+means fully halal; owner, 2026-12-03).
 
 **Readability:** base (smallest) sizes are dish names 46px (about 0.8 in tall
 on a 55" TV), prices 42px gold, category headings 44px; a
@@ -116,7 +119,7 @@ A slideshow of **slides**, grouped into **campaigns**.
 - **Templates** (`client/src/components/tv/templates/`) all share one frame
   (`PromoLayout`): the photo or video fills the screen, a dark overlay on the
   left keeps text readable on any image, the Kitchen logo top left and
-  "100% Zabiha Halal" bottom left.
+  "Zabiha Halal" bottom left.
   - `dish-showcase` (TV 4, TV 6 community): a label and a dish's name (or a
     title), optional tagline. No price.
   - `weekly-overview`, `weekly-special` (TV 5): the weekly specials above.

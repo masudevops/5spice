@@ -13,7 +13,7 @@ const MenuFrame = ({ screen, logo, children }) => (
             {screen?.location.halal && (
                 <p className="ml-auto flex shrink-0 items-center gap-3 text-[36px] font-semibold text-brand-cream/92">
                     <span className="h-4 w-4 rounded-full bg-brand-green" aria-hidden="true" />
-                    100% Zabiha Halal
+                    Zabiha Halal
                 </p>
             )}
         </header>
