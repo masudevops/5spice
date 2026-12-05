@@ -54,10 +54,8 @@ These block accurate content. Nothing on the site is invented in the meantime.
   still lists them, so Google can index pages that aren't ready. Plan: redirect
   every route to the landing page in that mode, and generate a sitemap with the
   homepage only.
-- [ ] **Remove Vercel** (Dev, around 2026-10-31). Azure has been serving the
-  site since 2026-10-24; Vercel is the fallback until then. Remove the domain
-  and disconnect Git in the Vercel project, later delete it, then remove
-  `client/vercel.json` (see `DEPLOYMENT.md`).
+- [x] **Remove Vercel** (2026-12-05). Project deleted and `client/vercel.json`
+  removed; Azure is the only host.
 - [ ] **One main address** (Dev, optional). Both `5spicemarket.com` and
   `www.5spicemarket.com` serve the site. Consider redirecting `www` to the root
   domain, which the sitemap already uses.

@@ -14,7 +14,7 @@ then switch, keeping the old host as a fallback for a few days.
 | `setup-azure.sh` | Creates the resource group and Static Web App, then connects GitHub Actions. Safe to re-run. |
 | `add-custom-domain.sh` | Connects `www.5spicemarket.com` and `5spicemarket.com`, showing the exact DNS records to add. |
 | `../.github/workflows/azure-static-web-apps.yml` | Builds and deploys on every push to `main`; PRs get preview URLs. Stays off until setup has run. |
-| `../client/public/staticwebapp.config.json` | Azure's routing rules, so `/catering` and refreshes work (replaces `vercel.json` on Azure). |
+| `../client/public/staticwebapp.config.json` | Azure's routing rules, so `/catering` and refreshes work. |
 
 **Cost:** the Free plan is $0/month. It includes a custom domain (2 per app),
 free SSL, and 100 GB of traffic a month. To move to Standard later, run
@@ -103,9 +103,8 @@ Azure issues SSL certificates automatically. Allow up to an hour.
 
 ## 5. After the switch
 
-- Keep the Vercel project for about a week as a fallback. Pointing DNS back to
-  Vercel undoes the move.
-- Then disconnect or delete the Vercel project so `main` deploys only to Azure.
+- The old Vercel project was deleted on 2026-12-05; `main` deploys only to
+  Azure.
 - **Analytics:** Cloudflare Web Analytics (see `DEPLOYMENT.md`).
 - Update Google Search Console if the main address changes (e.g. to `www`).
 

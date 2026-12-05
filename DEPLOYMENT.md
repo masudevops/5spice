@@ -64,16 +64,8 @@ page speed) are in Cloudflare → **Analytics & Logs → Web analytics** →
 - Azure's own metrics (portal → Static Web App → Metrics) count requests, not
   visitors.
 
-## Vercel (old host, fallback until about 2026-10-31)
+## Vercel (old host, removed)
 
-Vercel served the site until 2026-10-24 and is kept for a week as a fallback.
-It still builds every push to `main`, but no domain points to it.
-
-- **Fallback:** in Cloudflare, replace the `@` CNAME with `A @ 216.198.79.1`.
-  Vercel serves the site again within about 5 minutes.
-- **Remove after the fallback week:**
-  1. Vercel → Project → **Settings → Domains**: remove `5spicemarket.com`.
-  2. **Settings → Git**: disconnect the repo, so `main` deploys only to Azure.
-  3. Later, delete the project, then remove `client/vercel.json`.
-- Past Vercel Web Analytics numbers stay in the Vercel project until it's
-  deleted. Visitor counts since 2026-10-25 are in Cloudflare (see above).
+Vercel served the site until 2026-10-24. Azure is the only host: the Vercel
+project was deleted on 2026-12-05 (its Web Analytics history went with it;
+visitor counts since 2026-10-25 are in Cloudflare, see above).
