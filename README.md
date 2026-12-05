@@ -75,7 +75,6 @@ client/
 │   ├── hooks/              # Page titles/SEO, selected location
 │   ├── pages/              # One component per route
 │   └── utils/              # Phone links, hours, milestone rounding
-├── vercel.json             # Old Vercel routing; remove with the Vercel project
 └── .env.example            # Documents every environment variable
 infra/                      # Azure Static Web Apps setup scripts (see infra/README.md)
 .github/workflows/          # Azure deploy workflow (runs on every push to main and on PRs)
@@ -92,7 +91,7 @@ not writing new pages. See `client/src/data/README.md`.
 
 Merging to `main` deploys to Azure through GitHub Actions, and pull requests
 get preview URLs. See [`DEPLOYMENT.md`](DEPLOYMENT.md) for the Azure resources,
-DNS, and the Vercel fallback.
+and DNS.
 
 ## Working agreement
 
