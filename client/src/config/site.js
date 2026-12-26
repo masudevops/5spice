@@ -57,10 +57,10 @@ export const CATERING_QUOTE_MAILTO = `mailto:${CATERING_EMAIL}?subject=${encodeU
 // to a milestone (e.g. 1640 → "1,600+") and hides any metric that is null or
 // below its minimum. `asOf` is for your records only; it isn't shown.
 export const CATERING_STATS = {
-    // Owners confirmed 1,600+ guests on 2026-11-17.
-    guestsServed: 1600,
+    // Owners confirmed 2,000+ guests on 2026-12-26 (1,600+ on 2026-11-17).
+    guestsServed: 2000,
     eventsCompleted: null,
-    asOf: '2026-11-17',
+    asOf: '2026-12-26',
 };
 
 // Shown wherever a location's phone number would appear while it has none.
