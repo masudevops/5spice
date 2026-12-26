@@ -12,8 +12,8 @@ This is the public website for **5Spice**, live at https://5spicemarket.com.
 
 | Location | Type | Address | Status |
 |---|---|---|---|
-| 5Spice Market & Kitchen – Plano | Halal grocery + restaurant | 245 Shiloh Rd, Plano, TX 75074 | Pre-launch, "Opening Early 2027" |
-| 5Spice Kitchen Murphy | Restaurant only | 222 E FM 544, Suite 200, Murphy, TX 75094 | Catering available now; dine-in & take-out coming soon. Phone: to be updated (customers email or message on Facebook meanwhile). Facebook: facebook.com/5SpiceKitchenMurphy |
+| 5Spice Market & Kitchen – Plano | Halal grocery + restaurant | 245 Shiloh Rd, Plano, TX 75074 | Pre-launch, "Opening Mid 2027" (moved from Early 2027 on 2026-12-25) |
+| 5Spice Kitchen Murphy | Restaurant only | 222 E FM 544, Suite 200, Murphy, TX 75094 | Open: Soft Opening Dec 28–31, Grand Opening Jan 2, 2027 (12 PM – 9 PM, closed Jan 1); dine-in, take-out & catering on; regular hours from Jan 3 to be shared. Phone: to be updated (customers email or message on Facebook meanwhile). Facebook: facebook.com/5SpiceKitchenMurphy |
 
 More locations will be added over time, so the site must stay **data-driven**: adding a location means adding data, not writing new pages.
 
@@ -42,7 +42,7 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 - **Halal:** everything served and sold is halal. State it at the brand or location level, not as a per-item tag.
 - **Name origin:** "5Spice" comes from পাঁচফোড়ন (panch phoron), the Bengali five-spice blend. Use this for About/story content.
 - **Logo:** a shopping cart holding an orange "5", with "SPICE" in green (red dot over the i) and "MARKET & KITCHEN" in white, on charcoal. The colors echo the Bangladeshi, Pakistani, and Indian flags. Files: `client/public/brand-logo-wide.png` and `brand-logo-square.png`. Use the provided logo assets only. Never redraw, recolor, or approximate the logo.
-- **Tone:** warm, proud of heritage, welcoming, modern. Don't put "In Sha Allah" (or similar phrases) in site copy: the owners decided on 2026-11-17 that it doesn't need to be on the website (e.g. write "Opening Early 2027").
+- **Tone:** warm, proud of heritage, welcoming, modern. Don't put "In Sha Allah" (or similar phrases) in site copy: the owners decided on 2026-11-17 that it doesn't need to be on the website (e.g. write "Opening Mid 2027").
 
 ---
 

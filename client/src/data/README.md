@@ -115,8 +115,8 @@ When deals are live, add entries like:
   appear once `dineIn` or `takeOut` is `'open'`; until then the main button
   offers catering.
 - `socialLinks`: optional location-specific pages, e.g. `facebook`.
-- `statusLabel`: short badge text (e.g. "Opening Soon", "Coming Early 2027").
-- `openingText`: longer line, e.g. "Opening Early 2027".
+- `statusLabel`: short badge text (e.g. "Opening Soon", "Coming Mid 2027").
+- `openingText`: longer line, e.g. "Opening Mid 2027".
 - `hours`: leave `[]` until hours are confirmed; the site shows `hoursNote`
   instead. Never put estimated hours here — they're published to Google.
 - The **first** location in `locations/index.js` is the site-wide default

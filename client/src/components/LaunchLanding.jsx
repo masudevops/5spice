@@ -3,9 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays, HandHeart, ShoppingBasket, Utensils } from 'lucide-react';
 import { OFFERINGS } from '../config/site';
 import CateringStats from './CateringStats';
+import OpeningCountdown from './OpeningCountdown';
 import { anyVisibleLocationHasFlag, getLocationLabel, getOrderingLocations, getUpcomingLocations } from '../data/locations';
 import { useDocumentHead } from '../hooks/useDocumentHead';
-import { PAGE_META } from '../config/pageMeta';
+import { getHomeMeta } from '../config/pageMeta';
+import { MURPHY_GRAND_OPENING } from '../data/campaigns';
+import { useCampaignPhase } from '../hooks/useCampaign';
 
 // The three things 5Spice does, each linking to its page. Market and Kitchen
 // copy is shared with the coming-soon page (OFFERINGS in config/site.js).
@@ -33,12 +36,17 @@ const LaunchLanding = () => {
     const upcomingLocations = getUpcomingLocations();
     const upcomingMarket = upcomingLocations.find((location) => location.flags.hasMarket);
 
-    useDocumentHead(PAGE_META.home);
+    // Grand Opening band above the hero; null (no band) once the campaign ends.
+    const openingPhase = useCampaignPhase(MURPHY_GRAND_OPENING);
+
+    useDocumentHead(getHomeMeta({ campaignActive: openingPhase !== null }));
 
     return (
         <div className="relative overflow-hidden bg-ink-900 text-brand-cream">
             <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_50%_0%,rgb(var(--color-gold-deep)/0.12),transparent_34%),linear-gradient(135deg,rgb(var(--color-ink-900))_0%,rgb(var(--color-ink-750))_56%,rgb(var(--color-ink-900))_100%)]" />
             <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.045] bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.75)_1px,transparent_0)] [background-size:22px_22px]" />
+
+            {openingPhase && <OpeningCountdown campaign={MURPHY_GRAND_OPENING} phase={openingPhase} />}
 
 
             <section className="relative z-10 px-5 py-9 sm:px-8 sm:py-12 md:py-16 lg:px-12">

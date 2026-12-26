@@ -9,8 +9,8 @@ export const plano = {
     type: 'market-and-kitchen',
     status: 'coming-soon',
     // Short badge text, and the longer line used across the site.
-    statusLabel: 'Coming Early 2027',
-    openingText: 'Opening Early 2027',
+    statusLabel: 'Coming Mid 2027',
+    openingText: 'Opening Mid 2027',
     cuisineTagline: 'Authentic Halal Bangladeshi Cuisine & South Asian Favorites',
     cuisines: ['Bangladeshi', 'Indian', 'Pakistani'],
     halal: true,

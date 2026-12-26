@@ -121,7 +121,7 @@ const ComingSoonLanding = () => {
                                 <CalendarDays className="text-brand-gold" size={24} aria-hidden="true" />
                                 <div className="text-left">
                                     <p className="text-[0.68rem] uppercase tracking-[0.28em] text-brand-gold-deep">Plano · Opening</p>
-                                    <p className="font-serif text-2xl font-semibold leading-none text-white">Early 2027</p>
+                                    <p className="font-serif text-2xl font-semibold leading-none text-white">Mid 2027</p>
                                 </div>
                             </div>
                         </div>

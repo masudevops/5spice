@@ -170,6 +170,7 @@ Tehari, the rest temporary stock photos, shown live by the owner's decision.
 - [x] Cloudflare Web Analytics replaces Vercel Web Analytics (2026-10-25).
 - [x] Murphy published: catering available now; dine-in and take-out coming soon.
 - [x] Plano shown as "Opening Early 2027" ("In Sha Allah" removed from site copy 2026-11-17).
+- [x] Plano moved to "Opening Mid 2027" across the site (2026-12-25).
 - [x] Menus hidden until final.
 - [x] Catering page refresh with a prefilled quote email.
 - [x] About page story section (পাঁচফোড়ন — The Aroma of Home).

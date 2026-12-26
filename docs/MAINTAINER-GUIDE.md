@@ -217,7 +217,7 @@ Files: `client/src/data/locations/murphy.js`, `client/src/data/locations/plano.j
 |---|---|
 | `status` | `'open'` (operating, even if only catering), `'coming-soon'`, or `'hidden'` |
 | `statusLabel` | Short badge text, e.g. "Catering Available Now" |
-| `openingText` | Longer status line, e.g. "Opening Early 2027" |
+| `openingText` | Longer status line, e.g. "Opening Mid 2027" |
 | `services` | `catering`, `dineIn`, `takeOut`: each `'open'` or `'coming-soon'` |
 | `hours` | Leave `[]` until confirmed; the site then shows `hoursNote` |
 | `phone`, `email`, `address` | Shown on location, Contact, Catering pages and in Google data |

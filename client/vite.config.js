@@ -36,16 +36,17 @@ const bengaliFontSubset = () => ({
 const escapeHtml = (value) =>
   value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
+const setMeta = (out, key, value) => {
+  const pattern = new RegExp(`(<meta\\s+(?:name|property)="${key}"\\s+content=")[^"]*(")`)
+  if (!pattern.test(out)) throw new Error(`index.html has no <meta> for ${key}`)
+  return out.replace(pattern, (_, start, end) => `${start}${escapeHtml(value)}${end}`)
+}
+
 // Puts one page's title, description, URL, and preview image into a copy of
 // the built index.html.
 const withPageHead = (html, page) => {
   const url = `${SITE_URL}${page.path}`
   const image = `${SITE_URL}${page.image ?? DEFAULT_SHARE_IMAGE}`
-  const setMeta = (out, key, value) => {
-    const pattern = new RegExp(`(<meta\\s+(?:name|property)="${key}"\\s+content=")[^"]*(")`)
-    if (!pattern.test(out)) throw new Error(`index.html has no <meta> for ${key}`)
-    return out.replace(pattern, (_, start, end) => `${start}${escapeHtml(value)}${end}`)
-  }
   let out = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(page.title)}</title>`)
   out = setMeta(out, 'description', page.description)
   for (const prefix of ['og', 'twitter']) {
@@ -70,6 +71,15 @@ const linkPreviewPages = (siteMode) => ({
   writeBundle(options) {
     if (siteMode === 'coming_soon') return
     const html = readFileSync(path.join(options.dir, 'index.html'), 'utf8')
+    // The homepage keeps its own head, but its description follows the
+    // opening campaign (PAGE_META.home), so a build after the campaign ends
+    // drops the promotion from link previews and search results.
+    const home = getPublicPages().find((page) => page.path === '/')
+    if (home) {
+      const homeHtml = ['description', 'og:description', 'twitter:description']
+        .reduce((out, key) => setMeta(out, key, home.description), html)
+      writeFileSync(path.join(options.dir, 'index.html'), homeHtml)
+    }
     for (const page of getPublicPages()) {
       if (page.path === '/') continue
       const dir = path.join(options.dir, page.path)
