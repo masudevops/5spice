@@ -7,25 +7,34 @@
 //   image   a 1200×630 photo in client/public/og/ (5Spice's own photos only);
 //           pages without one use the logo preview (og-preview.png)
 import { getLocationLabel } from '../data/locations/index.js';
+import { MURPHY_GRAND_OPENING } from '../data/campaigns.js';
+import { getCampaignPhase } from '../utils/campaign.js';
 
 export const SITE_URL = 'https://5spicemarket.com';
 export const DEFAULT_SHARE_IMAGE = '/og-preview.png';
 
+// Homepage: the opening campaign's description while its countdown band
+// shows (data/campaigns.js), the everyday one after. The homepage switches by
+// itself; the built HTML picks whichever applies at build time.
+export const getHomeMeta = ({ campaignActive }) => ({
+    path: '/',
+    title: '5Spice Market & Kitchen | Halal Grocery & Authentic Bangladeshi Cuisine in DFW',
+    description: campaignActive
+        ? MURPHY_GRAND_OPENING.seoDescription
+        : 'Authentic halal Bangladeshi cuisine and catering from 5Spice Kitchen in Murphy, TX. 5Spice Market & Kitchen, a premium halal grocery and restaurant, is coming to Plano in mid 2027.',
+});
+
 export const PAGE_META = {
-    home: {
-        path: '/',
-        title: '5Spice Market & Kitchen | Halal Grocery & Authentic Bangladeshi Cuisine in DFW',
-        description: 'Authentic halal Bangladeshi cuisine and catering from 5Spice Kitchen, opening soon in Murphy, TX. 5Spice Market & Kitchen, a premium halal grocery and restaurant, is coming to Plano in early 2027.',
-    },
+    home: getHomeMeta({ campaignActive: getCampaignPhase(MURPHY_GRAND_OPENING) !== null }),
     locations: {
         path: '/locations',
         title: '5Spice Locations | Halal Bangladeshi Restaurants & Market in Texas',
-        description: '5Spice Kitchen, serving halal Bangladeshi cuisine, is opening soon in Murphy, TX. 5Spice Market & Kitchen, a halal grocery and restaurant, opens in Plano in early 2027.',
+        description: '5Spice Kitchen serves halal Bangladeshi cuisine in Murphy, TX. 5Spice Market & Kitchen, a halal grocery and restaurant, opens in Plano in mid 2027.',
     },
     kitchen: {
         path: '/kitchen',
         title: 'Halal Bangladeshi Kitchen & Catering in Murphy, TX | 5Spice Kitchen',
-        description: 'Authentic halal Bangladeshi cuisine alongside Indian and Pakistani favorites from 5Spice Kitchen, opening soon in Murphy, TX. Catering available for your events.',
+        description: 'Authentic halal Bangladeshi cuisine alongside Indian and Pakistani favorites from 5Spice Kitchen in Murphy, TX. Dine-in, take-out, and catering available for your events.',
         image: '/og/kitchen.jpg', // Bengali Wedding Chicken Roast
     },
     catering: {
@@ -37,17 +46,17 @@ export const PAGE_META = {
     market: {
         path: '/market',
         title: 'Halal Grocery Market in Plano, TX | 5Spice Market & Kitchen',
-        description: 'Zabiha halal meat, fresh seafood, farm-fresh produce, and specialty South Asian groceries. 5Spice Market & Kitchen opens at 245 Shiloh Rd, Plano in early 2027.',
+        description: 'Zabiha halal meat, fresh seafood, farm-fresh produce, and specialty South Asian groceries. 5Spice Market & Kitchen opens at 245 Shiloh Rd, Plano in mid 2027.',
     },
     sales: {
         path: '/sales',
         title: 'Weekly Deals | 5Spice Market & Kitchen – Plano',
-        description: 'Weekly halal grocery deals from 5Spice Market & Kitchen in Plano, TX begin when the market opens in early 2027.',
+        description: 'Weekly halal grocery deals from 5Spice Market & Kitchen in Plano, TX begin when the market opens in mid 2027.',
     },
     pickup: {
         path: '/pickup',
         title: 'Order Online | 5Spice Kitchen – Murphy & 5Spice Market – Plano',
-        description: 'Ordering options for 5Spice. 5Spice Kitchen in Murphy, TX is opening soon, and Plano ordering begins when it opens in early 2027. Catering is available for your events.',
+        description: 'Ordering options for 5Spice. Dine-in and take-out at 5Spice Kitchen in Murphy, TX, and Plano ordering begins when it opens in mid 2027. Catering is available for your events.',
     },
     about: {
         path: '/about',
@@ -57,7 +66,7 @@ export const PAGE_META = {
     contact: {
         path: '/contact',
         title: 'Contact 5Spice | Murphy & Plano, TX',
-        description: 'Contact 5Spice Kitchen in Murphy, TX, ask about catering, or get updates on 5Spice Market & Kitchen, opening in Plano in early 2027.',
+        description: 'Contact 5Spice Kitchen in Murphy, TX, ask about catering, or get updates on 5Spice Market & Kitchen, opening in Plano in mid 2027.',
     },
 };
 

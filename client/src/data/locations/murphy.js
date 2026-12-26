@@ -2,8 +2,8 @@
 //
 // Landlord written approval for the "5Spice Kitchen" name was confirmed by
 // the owners on 2026-10-13, so this location is publicly visible.
-// Murphy is opening soon (owners, 2026-11-17). Catering stays on behind the
-// scenes (see `services`) so the Catering page keeps listing this location.
+// Murphy is open (owners, 2026-12-26): Soft Opening December 28–31, Grand
+// Opening January 2, with dine-in and take-out on from the start.
 
 export const murphy = {
     slug: 'murphy',
@@ -14,10 +14,12 @@ export const murphy = {
     // menu boards. brand-logo-kitchen-square.png is the original file; the
     // .webp is the same artwork with the empty black border trimmed.
     logo: { src: '/brand-logo-kitchen.webp', width: 1083, height: 406, alt: '5Spice Kitchen' },
-    status: 'coming-soon',
+    status: 'open',
     // Short badge text, and the longer line used in the location switcher.
-    statusLabel: 'Opening Soon',
-    openingText: 'Opening Soon',
+    // Opening schedule from the owners (2026-12-25); regular hours from
+    // January 3 to be shared, then update these, `hours`, and `hoursNote`.
+    statusLabel: 'Grand Opening Jan 2',
+    openingText: 'Soft Opening Dec 28 · Grand Opening Jan 2',
     cuisineTagline: 'Authentic Halal Bangladeshi Cuisine & South Asian Favorites',
     cuisines: ['Bangladeshi', 'Indian', 'Pakistani'],
     halal: true,
@@ -37,8 +39,9 @@ export const murphy = {
     // PLACEHOLDER: add real hours, e.g. { day: 'Monday', hours: '11:00 AM – 9:00 PM' }.
     // While empty, the site shows `hoursNote` instead of an hours table.
     hours: [],
-    hoursNote: 'Hours will be announced closer to opening. For catering, email us or message us on Facebook.',
-    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=222%20E%20FM%20544%2C%20Suite%20200%2C%20Murphy%2C%20TX%2075094',
+    hoursNote: 'Soft Opening December 28–31 and Grand Opening Saturday, January 2: 12 PM – 9 PM (closed January 1). Regular hours from January 3 will be announced soon. For catering, email us or message us on Facebook.',
+    // Google Business Profile.
+    googleMapsUrl: 'https://maps.app.goo.gl/XP23SAEyKX7frkTPA',
     // PLACEHOLDER: confirm exact coordinates for JSON-LD geo data.
     lat: null,
     lng: null,
@@ -56,8 +59,8 @@ export const murphy = {
     // dine-in or take-out 'open' (with status 'open') turns on ordering.
     services: {
         catering: 'open',
-        dineIn: 'coming-soon',
-        takeOut: 'coming-soon',
+        dineIn: 'open',
+        takeOut: 'open',
     },
     // PLACEHOLDER: add live storefront URLs as each partner integration goes live.
     orderingLinks: {
