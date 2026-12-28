@@ -11,7 +11,7 @@ website:
 | TV 4 | https://5spicemarket.com/tv/murphy/4 | Promo | Signature dishes (photos, videos), with their day |
 | TV 5 | https://5spicemarket.com/tv/murphy/5 | Promo | Weekly & daily specials |
 | TV 6 | https://5spicemarket.com/tv/murphy/6 | Promo | Catering, community, branding |
-| TV 7 | https://5spicemarket.com/tv/murphy/7 | Promo | Soft & Grand Opening celebration: 15% off, opening specials, free items. All text in `OPENING_CELEBRATION` (`promotions.js`); switch off with `enabled: false` on `opening-celebration` (TV 7 then shows the signature dishes) |
+| TV 7 | https://5spicemarket.com/tv/murphy/7 | Promo | Soft & Grand Opening celebration: 15% off, opening specials, free items, and a Google review QR (bottom right; `review` field, image `public/tv-media/google-review-qr.svg`, regenerate if the review link changes). All text in `OPENING_CELEBRATION` (`promotions.js`); switch off with `enabled: false` on `opening-celebration` (TV 7 then shows the signature dishes) |
 
 These pages aren't linked from the website, aren't in the sitemap, and tell
 search engines not to list them (`noindex`, plus `Disallow: /tv/` in

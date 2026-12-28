@@ -40,6 +40,8 @@
 //                    dishId is marked and shown as the photo), moreTitle +
 //                    moreDishIds (a second list), banner ({ lead, items, note }),
 //                    finePrint (lines above the banner). Prices from the menu.
+//                    review ({ url, qr, heading, text, cta }): optional Google
+//                    review QR panel, bottom right.
 //   'weekly-overview', 'weekly-special'   TV 5's weekly specials, built by a
 //                    campaign with `weeklySpecials: true` (see below).
 // TV 7: Soft & Grand Opening celebration (owners, 2026-12-27). Every word on
@@ -65,6 +67,16 @@ const OPENING_CELEBRATION = {
     // Free items on Dec 28 and Jan 2 only (owners, 2026-12-27).
     banner: { lead: 'Free', items: ['Chai', 'Appetizers', 'Desserts'], note: 'Dec 28 & Jan 2 Only' },
     finePrint: ['Free Gulab Jamun & Chai', 'Jan 2: Free Firni, plus Free Fuchka after 4 PM'],
+    // Google review QR, bottom right (owners, 2026-12-28). The QR image is a
+    // static SVG encoding `url` (5Spice Kitchen – Murphy's Google listing);
+    // regenerate it if the link changes.
+    review: {
+        url: 'https://g.page/r/CbsvjLDKpLSLEBM/review',
+        qr: '/tv-media/google-review-qr.svg',
+        heading: 'Enjoyed your experience?',
+        text: 'Share your feedback on Google!',
+        cta: 'Scan to leave a review.',
+    },
 };
 
 export const PROMO_CAMPAIGNS = {
