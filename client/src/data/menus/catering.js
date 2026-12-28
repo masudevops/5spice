@@ -15,7 +15,9 @@
 //   { each: 2, unit: 'piece' }          one price per piece, cup, …
 export const cateringMenu = {
     published: true,
-    showPrices: true,
+    // Off since 2026-12-27 (owners): the website shows dishes only and asks
+    // guests to contact the catering team for pricing. Prices stay here.
+    showPrices: false,
     halalStatement: 'Every dish on this menu is 100% zabiha halal.',
     priceNote: 'All prices are per tray unless otherwise specified. Prices are subject to change. Customized catering packages are available for large orders and special occasions. Please contact our catering team to confirm pricing and availability.',
     categories: [

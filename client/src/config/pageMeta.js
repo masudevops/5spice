@@ -73,7 +73,7 @@ export const PAGE_META = {
 // menu: getCateringMenu()
 export const cateringMenuMeta = (menu) => ({
     path: '/catering/menu',
-    title: 'Catering Menu & Prices | Halal Bangladeshi Catering in DFW | 5Spice',
+    title: `Catering Menu${menu.showPrices ? ' & Prices' : ''} | Halal Bangladeshi Catering in DFW | 5Spice`,
     description: `${menu.halalStatement} Browse the 5Spice catering menu${menu.showPrices ? ' and tray prices' : ''}: Bangladeshi favorites for weddings, family celebrations, and corporate events.`,
     image: PAGE_META.catering.image,
 });
