@@ -635,7 +635,7 @@ export const SHARED_ITEMS = {
     },
     'chicken-lollipop': {
         id: 'chicken-lollipop',
-        name: 'Chicken Lollipop (2 pcs)',
+        name: 'Chicken Lollipop',
         price: 4.99,
         dietary: [],
         aliases: ['lolipop', 'lollipop'],

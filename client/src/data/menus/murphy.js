@@ -26,7 +26,6 @@ export const murphyMenu = {
         'paratha-roti': { name: 'Porota / Roti' },
         'dim-bhaji': { name: 'Egg Omelette', aliases: ['dim bhaji', 'egg', 'omelet'] },
         firni: { name: 'Firni' },
-        piaju: { name: 'Piaju (3 pcs)' },
     },
     categories: [
         { name: 'Rice & Biriyani', itemIds: ['chicken-biryani', 'beef-tehari', 'basmati-rice', 'plain-polao'] },
