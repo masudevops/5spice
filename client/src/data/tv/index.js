@@ -93,6 +93,7 @@ export const getTvScreen = (locationSlug, screenNumber, { preview = false } = {}
                         sample: Boolean(campaign.sample || slide.sample),
                         dish: slide.dishId ? dish(slide.dishId) : null,
                         dishes: slide.dishIds ? dishes(slide.dishIds) : [],
+                        moreDishes: slide.moreDishIds ? dishes(slide.moreDishIds) : [],
                         endDate: slide.schedule?.endDate ?? campaign.schedule?.endDate ?? null,
                         media: media(slide),
                         weekly: slide.dishId && specials ? { specials, regularIds: onMenu } : null,

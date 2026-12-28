@@ -1,4 +1,5 @@
-// Restaurant menu for 5Spice Kitchen — Murphy (updated 2026-12-02).
+// Restaurant menu for 5Spice Kitchen — Murphy (updated 2026-12-02; final
+// opening prices and items from the owners' menu sheet, 2026-12-27).
 // Items referenced by id come from shared-items.js; add a `items: [...]`
 // array alongside `itemIds` on any category to include location-only dishes.
 // A category can be split into smaller headed groups (e.g. Chicken, Beef) with
@@ -14,11 +15,12 @@ export const murphyMenu = {
     // spelling. (Shahi Morog Pulao is named in shared-items.js: every menu
     // uses that name.)
     itemOverrides: {
-        'chicken-roast': { name: 'Bengali Wedding Chicken Roast', aliases: ['royal bengal chicken roast', 'roast'] },
+        // Sold per piece (owners, 2026-12-27); TV 4's slide keeps the plain name.
+        'chicken-roast': { name: 'Bengali Wedding Chicken Roast (1 pc)', aliases: ['royal bengal chicken roast', 'roast'] },
         'beef-kala-bhuna': { name: 'Chatgaiya Beef Kala Bhuna', aliases: ['chittagong', 'chatgaiyya', 'kala bhuna'] },
         'mutton-kachchi': { name: 'Dhakai Kacchi Biriyani', aliases: ['kachchi', 'kacchi', 'mutton', 'goat'] },
         'mutton-haji-biryani': { name: 'Old Dhaka Haji Biriyani', aliases: ['haji', 'mutton', 'goat'] },
-        'basmati-rice': { name: 'Plain Rice' },
+        'basmati-rice': { name: 'Plain Basmati Rice' },
         'plain-polao': { name: 'Plain Pulao', aliases: ['polao', 'pilaf'] },
         dal: { name: 'Plain Dal' },
         'paratha-roti': { name: 'Porota / Roti' },
@@ -30,8 +32,8 @@ export const murphyMenu = {
         { name: 'Curries', itemIds: ['chicken-curry', 'beef-curry', 'fish-curry', 'mixed-vegetables', 'dal', 'fish-fry'] },
         { name: 'Breakfast', itemIds: ['paratha-roti', 'dim-bhaji', 'aloo-bhaji', 'mixed-vegetables', 'dal-gosht', 'beef-paya', 'halwa'] },
         { name: 'Traditional Bharta', itemIds: ['aloo-bharta', 'dal-bharta', 'begun-bharta', 'shutki-bharta'] },
-        { name: 'Street Food & Snacks', itemIds: ['fuchka', 'chotpoti', 'mughlai-porota', 'haleem', 'shami-kabab', 'jhal-muri'] },
+        { name: 'Street Food & Snacks', itemIds: ['fuchka', 'samusa', 'chotpoti', 'mughlai-porota', 'haleem', 'piaju', 'chola', 'chicken-lollipop', 'shami-kabab', 'jhal-muri'] },
         { name: 'Desserts', itemIds: ['firni', 'rosh-malai', 'balushahi'] },
-        { name: 'Drinks & Beverages', itemIds: ['special-chai', 'mango-lassi', 'borhani', 'soda', 'water'] },
+        { name: 'Drinks & Beverages', itemIds: ['special-chai', 'mango-lassi', 'borhani', 'soda', 'bottled-soda-large', 'bottled-soda-small', 'water', 'sparkling-water'] },
     ],
 };
