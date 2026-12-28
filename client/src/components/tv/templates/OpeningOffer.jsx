@@ -7,9 +7,11 @@ const DOT_COLORS = ['bg-brand-gold', 'bg-brand-green', 'bg-brand-gold', 'bg-bran
 // large type (e.g. 15% OFF), a heading, dates and hours, a list of dishes
 // with their menu prices, and a full-width banner of free items. The slide's
 // dish fills the screen and is marked in the list; one slide per featured
-// dish makes the photo rotate. All wording comes from promotions.js.
+// dish makes the photo rotate. An optional Google review QR sits bottom
+// right, and the fine print and banner narrow to make room for it. All
+// wording comes from promotions.js.
 const OpeningOffer = ({ slide, logo, location }) => {
-    const { dish, dishes, moreDishes, media, eyebrow, headline, offer, offerWord, offerNote, offerWhen, dates, hours, listTitle, moreTitle, banner, finePrint } = slide;
+    const { dish, dishes, moreDishes, media, eyebrow, headline, offer, offerWord, offerNote, offerWhen, dates, hours, listTitle, moreTitle, banner, finePrint, review } = slide;
     const [offerValue, offerUnit] = offer?.match(/^(\d+)(\D*)$/)?.slice(1) ?? [offer, ''];
     return (
         <div className="relative h-full overflow-hidden">
@@ -98,7 +100,7 @@ const OpeningOffer = ({ slide, logo, location }) => {
             )}
 
             {finePrint?.length > 0 && (
-                <p className="absolute bottom-[202px] left-[58px] right-[58px] bg-ink-900/90 px-5 py-3 text-center text-[30px] font-semibold text-brand-cream">
+                <p className={`absolute bottom-[202px] left-[58px] bg-ink-900/90 px-5 py-3 text-center font-semibold text-brand-cream ${review ? 'right-[714px] text-[28px]' : 'right-[58px] text-[30px]'}`}>
                     {finePrint.map((line, index) => (
                         <span key={line}>
                             {index > 0 && <span className="mx-4 text-brand-gold">◆</span>}
@@ -108,10 +110,10 @@ const OpeningOffer = ({ slide, logo, location }) => {
                 </p>
             )}
             {banner && (
-                <div className="absolute bottom-[58px] left-[58px] right-[58px] flex flex-col items-center bg-brand-green px-10 pb-4 pt-5 text-ink-900">
+                <div className={`absolute bottom-[58px] left-[58px] flex flex-col items-center bg-brand-green pb-4 pt-5 text-ink-900 ${review ? 'right-[714px] px-6' : 'right-[58px] px-10'}`}>
                     <p className="flex items-center gap-8">
-                        {banner.lead && <span className="font-serif text-[66px] font-bold italic leading-none">{banner.lead}</span>}
-                        <span className="text-[60px] font-bold uppercase leading-none tracking-[0.08em]">
+                        {banner.lead && <span className={`font-serif font-bold italic leading-none ${review ? 'text-[56px]' : 'text-[66px]'}`}>{banner.lead}</span>}
+                        <span className={`font-bold uppercase leading-none tracking-[0.08em] ${review ? 'text-[50px]' : 'text-[60px]'}`}>
                             {banner.items.map((item, index) => (
                                 <span key={item}>
                                     {index > 0 && <span className="mx-[18px] opacity-55">•</span>}
@@ -121,6 +123,16 @@ const OpeningOffer = ({ slide, logo, location }) => {
                         </span>
                     </p>
                     {banner.note && <p className="mt-2 text-[34px] font-bold uppercase leading-none tracking-[0.18em]">{banner.note}</p>}
+                </div>
+            )}
+            {review && (
+                <div className="absolute bottom-[58px] right-[58px] flex h-[232px] w-[640px] items-center gap-6 border-t-4 border-brand-gold bg-ink-900/90 py-2 pl-7 pr-2">
+                    <div className="flex-1">
+                        <p className="font-serif text-[36px] font-semibold italic leading-tight text-brand-gold">{review.heading}</p>
+                        <p className="mt-2 text-[27px] font-bold leading-tight text-white [text-wrap:balance]">{review.text}</p>
+                        <p className="mt-3 text-[21px] font-bold uppercase tracking-[0.12em] text-brand-cream/90">{review.cta}</p>
+                    </div>
+                    <img src={review.qr} alt={`QR code: ${review.cta}`} width="212" height="212" className="h-[212px] w-[212px] shrink-0" />
                 </div>
             )}
         </div>
