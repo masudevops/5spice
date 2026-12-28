@@ -15,8 +15,7 @@ export const murphyMenu = {
     // spelling. (Shahi Morog Pulao is named in shared-items.js: every menu
     // uses that name.)
     itemOverrides: {
-        // Sold per piece (owners, 2026-12-27); TV 4's slide keeps the plain name.
-        'chicken-roast': { name: 'Bengali Wedding Chicken Roast (1 pc)', aliases: ['royal bengal chicken roast', 'roast'] },
+        'chicken-roast': { name: 'Bengali Wedding Chicken Roast', aliases: ['royal bengal chicken roast', 'roast'] },
         'beef-kala-bhuna': { name: 'Chatgaiya Beef Kala Bhuna', aliases: ['chittagong', 'chatgaiyya', 'kala bhuna'] },
         'mutton-kachchi': { name: 'Dhakai Kacchi Biriyani', aliases: ['kachchi', 'kacchi', 'mutton', 'goat'] },
         'mutton-haji-biryani': { name: 'Old Dhaka Haji Biriyani', aliases: ['haji', 'mutton', 'goat'] },

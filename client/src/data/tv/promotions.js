@@ -76,7 +76,7 @@ export const PROMO_CAMPAIGNS = {
         enabled: true,
         slides: [
             { id: 'tehari', template: 'dish-showcase', dishId: 'beef-tehari', eyebrow: 'Our Signature', duration: 10 },
-            { id: 'chicken-roast', template: 'dish-showcase', dishId: 'chicken-roast', title: 'Bengali Wedding Chicken Roast', eyebrow: 'Our Signature', duration: 10 },
+            { id: 'chicken-roast', template: 'dish-showcase', dishId: 'chicken-roast', eyebrow: 'Our Signature', duration: 10 },
             { id: 'kala-bhuna', template: 'dish-showcase', dishId: 'beef-kala-bhuna', eyebrow: 'Our Signature', duration: 10 },
             { id: 'kacchi', template: 'dish-showcase', dishId: 'mutton-kachchi', eyebrow: 'Our Signature', duration: 10 },
             { id: 'haji', template: 'dish-showcase', dishId: 'mutton-haji-biryani', eyebrow: 'Our Signature', duration: 10 },
