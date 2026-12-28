@@ -33,8 +33,40 @@
 //                    subhead, points, showGuestCount (the confirmed catering
 //                    guest total, config/site.js).
 //   'brand'          the 5Spice brand slide (logo, cuisine, halal).
+//   'opening-offer'  a celebration board (TV 7): eyebrow, headline, offer
+//                    ('15%'), offerWord, offerNote, offerWhen, dates
+//                    ([{ label, text }]),
+//                    hours, listTitle + dishIds (featured dishes; the slide's
+//                    dishId is marked and shown as the photo), moreTitle +
+//                    moreDishIds (a second list), banner ({ lead, items, note }),
+//                    finePrint (lines above the banner). Prices from the menu.
 //   'weekly-overview', 'weekly-special'   TV 5's weekly specials, built by a
 //                    campaign with `weeklySpecials: true` (see below).
+// TV 7: Soft & Grand Opening celebration (owners, 2026-12-27). Every word on
+// the board is here, so a future occasion is a copy of this with new text.
+const OPENING_CELEBRATION = {
+    template: 'opening-offer',
+    duration: 8,
+    eyebrow: 'Soft & Grand Opening',
+    headline: 'Celebration',
+    offer: '15%',
+    offerWord: 'OFF',
+    offerNote: 'All menu items',
+    offerWhen: 'Dec 28–31 & Jan 2',
+    dates: [
+        { label: 'Soft Opening', text: 'Dec 28–31' },
+        { label: 'Grand Opening', text: 'Sat, Jan 2' },
+    ],
+    hours: 'Open 12 PM – 9 PM',
+    listTitle: 'Opening Specials',
+    dishIds: ['beef-tehari', 'mutton-kachchi'],
+    moreTitle: 'Street Food & Chai',
+    moreDishIds: ['chotpoti', 'fuchka', 'chola', 'piaju', 'samusa', 'special-chai'],
+    // Free items on Dec 28 and Jan 2 only (owners, 2026-12-27).
+    banner: { lead: 'Free', items: ['Chai', 'Appetizers', 'Desserts'], note: 'Dec 28 & Jan 2 Only' },
+    finePrint: ['Free Gulab Jamun & Chai', 'Jan 2: Free Firni, plus Free Fuchka after 4 PM'],
+};
+
 export const PROMO_CAMPAIGNS = {
     // TV 4: signature dishes (owner-approved names, 2026-12-02). A dish
     // that's only a weekly special also says when ("Every Friday", or
@@ -44,7 +76,7 @@ export const PROMO_CAMPAIGNS = {
         enabled: true,
         slides: [
             { id: 'tehari', template: 'dish-showcase', dishId: 'beef-tehari', eyebrow: 'Our Signature', duration: 10 },
-            { id: 'chicken-roast', template: 'dish-showcase', dishId: 'chicken-roast', eyebrow: 'Our Signature', duration: 10 },
+            { id: 'chicken-roast', template: 'dish-showcase', dishId: 'chicken-roast', title: 'Bengali Wedding Chicken Roast', eyebrow: 'Our Signature', duration: 10 },
             { id: 'kala-bhuna', template: 'dish-showcase', dishId: 'beef-kala-bhuna', eyebrow: 'Our Signature', duration: 10 },
             { id: 'kacchi', template: 'dish-showcase', dishId: 'mutton-kachchi', eyebrow: 'Our Signature', duration: 10 },
             { id: 'haji', template: 'dish-showcase', dishId: 'mutton-haji-biryani', eyebrow: 'Our Signature', duration: 10 },
@@ -106,5 +138,12 @@ export const PROMO_CAMPAIGNS = {
     brand: {
         enabled: true,
         slides: [{ id: 'brand', template: 'brand', duration: 8 }],
+    },
+
+    // TV 7: no dates or timers. Set `enabled: false` when the celebration is
+    // over; TV 7 then plays the signature dishes (its fallback).
+    'opening-celebration': {
+        enabled: true,
+        slides: OPENING_CELEBRATION.dishIds.map((dishId) => ({ ...OPENING_CELEBRATION, id: `opening-${dishId}`, dishId })),
     },
 };

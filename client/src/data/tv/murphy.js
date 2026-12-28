@@ -45,9 +45,12 @@ export const murphyTvScreens = {
         title: 'Street Food, Desserts & Drinks',
         columns: [
             [{ category: 'Street Food & Snacks' }],
+            // Listed by name so everything fits at a readable size: Rosh Malai
+            // and Mango Lassi are on the website menu but not on this TV
+            // (owners, 2026-12-27). A new dessert or drink needs adding here.
             [
-                { category: 'Desserts' },
-                { category: 'Drinks & Beverages' },
+                { title: 'Desserts', itemIds: ['firni', 'balushahi'] },
+                { title: 'Drinks & Beverages', itemIds: ['special-chai', 'borhani', 'soda', 'bottled-soda-large', 'bottled-soda-small', 'water', 'sparkling-water'] },
             ],
         ],
     },
@@ -66,5 +69,11 @@ export const murphyTvScreens = {
         type: 'promo',
         title: 'Catering, Community & Promotions',
         campaigns: ['catering', 'community', 'brand'],
+    },
+    7: {
+        type: 'promo',
+        title: 'Soft & Grand Opening Celebration',
+        campaigns: ['opening-celebration'],
+        fallback: ['signature-dishes'],
     },
 };

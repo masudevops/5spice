@@ -1,0 +1,130 @@
+import Price from '../Price';
+import TvMedia from '../TvMedia';
+
+const DOT_COLORS = ['bg-brand-gold', 'bg-brand-green', 'bg-brand-gold', 'bg-brand-green', 'bg-brand-gold'];
+
+// Promo template 'opening-offer': a celebration board (TV 7). One offer in
+// large type (e.g. 15% OFF), a heading, dates and hours, a list of dishes
+// with their menu prices, and a full-width banner of free items. The slide's
+// dish fills the screen and is marked in the list; one slide per featured
+// dish makes the photo rotate. All wording comes from promotions.js.
+const OpeningOffer = ({ slide, logo, location }) => {
+    const { dish, dishes, moreDishes, media, eyebrow, headline, offer, offerWord, offerNote, offerWhen, dates, hours, listTitle, moreTitle, banner, finePrint } = slide;
+    const [offerValue, offerUnit] = offer?.match(/^(\d+)(\D*)$/)?.slice(1) ?? [offer, ''];
+    return (
+        <div className="relative h-full overflow-hidden">
+            <div className="absolute inset-0">
+                <TvMedia media={media} frameClassName="h-full" />
+            </div>
+            <div
+                className="absolute inset-0"
+                aria-hidden="true"
+                style={{ background: 'linear-gradient(90deg, rgb(var(--color-ink-900) / 0.97) 0%, rgb(var(--color-ink-900) / 0.9) 44%, rgb(var(--color-ink-900) / 0.5) 62%, rgb(var(--color-ink-900) / 0.15) 80%), linear-gradient(0deg, rgb(var(--color-ink-900) / 0.9) 0%, rgb(var(--color-ink-900) / 0) 26%)' }}
+            />
+            {/* Double gold frame: the "special edition" mark. */}
+            <div className="pointer-events-none absolute inset-[28px] border-2 border-brand-gold/45" aria-hidden="true">
+                <div className="absolute inset-[10px] border border-brand-gold/20" />
+            </div>
+
+            <div className="absolute left-20 right-20 top-16 flex items-center justify-between">
+                <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="mix-blend-lighten h-[84px] w-auto" />
+                {location.halal && (
+                    <p className="flex items-center gap-3 bg-ink-900/75 px-5 py-2 text-[28px] font-semibold text-brand-cream/95">
+                        <span className="h-3 w-3 rounded-full bg-brand-green" aria-hidden="true" />
+                        100% Zabiha Halal
+                    </p>
+                )}
+            </div>
+
+            <div className="absolute left-20 top-[196px] w-[900px]">
+                {eyebrow && <p className="font-serif text-[64px] font-semibold italic leading-none text-brand-gold">{eyebrow}</p>}
+                {headline && <h1 className="mt-2 font-serif text-[96px] font-bold leading-[1.02] text-white">{headline}</h1>}
+                <div className="mt-6 flex gap-3" aria-hidden="true">
+                    {DOT_COLORS.map((color, index) => <span key={index} className={`h-3 w-3 rounded-full ${color}`} />)}
+                </div>
+                {offer && (
+                    <div className="mt-7 flex items-center gap-9">
+                        <p className="flex items-start font-serif text-[250px] font-bold lining-nums leading-[0.78] tracking-[-4px] text-brand-gold">
+                            {offerValue}
+                            {offerUnit && <span className="ml-2 text-[134px] leading-none tracking-normal">{offerUnit}</span>}
+                        </p>
+                        <div className="flex flex-col gap-4">
+                            {offerWord && <p className="text-[116px] font-bold leading-[0.8] tracking-[6px] text-white">{offerWord}</p>}
+                            {offerNote && <p className="text-[34px] font-bold uppercase tracking-[0.16em] text-brand-cream">{offerNote}</p>}
+                            {offerWhen && <p className="-mt-2 text-[34px] font-bold tracking-[0.06em] text-brand-gold">{offerWhen}</p>}
+                        </div>
+                    </div>
+                )}
+                {dates?.length > 0 && (
+                    <p className="mt-7 text-[30px] font-semibold tracking-[0.06em] text-brand-cream/92">
+                        {dates.map((entry, index) => (
+                            <span key={entry.label}>
+                                {index > 0 && <span className="mx-3 text-brand-gold-deep">·</span>}
+                                <span className="font-bold text-brand-gold">{entry.label}</span> {entry.text}
+                            </span>
+                        ))}
+                    </p>
+                )}
+                {hours && <p className="mt-2 text-[28px] font-semibold uppercase tracking-[0.14em] text-brand-cream/92">{hours}</p>}
+            </div>
+
+            {(dishes.length > 0 || moreDishes.length > 0) && (
+                <div className="absolute right-20 top-[250px] w-[860px] border-t-4 border-brand-gold bg-ink-900/85 px-9 pb-6 pt-6">
+                    {listTitle && <p className="mb-2 font-serif text-[40px] italic leading-none text-brand-gold">{listTitle}</p>}
+                    <ul>
+                        {dishes.map((item) => (
+                            <li key={item.id} className={`flex items-baseline justify-between gap-5 border-l-[6px] py-2 pl-5 ${item.id === dish?.id ? 'border-brand-green' : 'border-transparent'}`}>
+                                <span className="font-serif text-[46px] font-bold leading-tight text-white">{item.name}</span>
+                                <Price price={item.price} className="text-[42px]" />
+                            </li>
+                        ))}
+                    </ul>
+                    {moreDishes.length > 0 && (
+                        <>
+                            {moreTitle && (
+                                <p className="mb-1 mt-4 border-t border-brand-gold-deep/45 pt-4 text-[24px] font-semibold uppercase tracking-[0.16em] text-brand-cream/80">{moreTitle}</p>
+                            )}
+                            <ul className="grid grid-cols-2 gap-x-10">
+                                {moreDishes.map((item) => (
+                                    <li key={item.id} className="flex items-baseline justify-between gap-4 py-2">
+                                        <span className="whitespace-nowrap text-[32px] font-semibold text-brand-cream">{item.name}</span>
+                                        <Price price={item.price} className="text-[30px]" />
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    )}
+                </div>
+            )}
+
+            {finePrint?.length > 0 && (
+                <p className="absolute bottom-[202px] left-[58px] right-[58px] bg-ink-900/90 px-5 py-3 text-center text-[30px] font-semibold text-brand-cream">
+                    {finePrint.map((line, index) => (
+                        <span key={line}>
+                            {index > 0 && <span className="mx-4 text-brand-gold">◆</span>}
+                            {line}
+                        </span>
+                    ))}
+                </p>
+            )}
+            {banner && (
+                <div className="absolute bottom-[58px] left-[58px] right-[58px] flex flex-col items-center bg-brand-green px-10 pb-4 pt-5 text-ink-900">
+                    <p className="flex items-center gap-8">
+                        {banner.lead && <span className="font-serif text-[66px] font-bold italic leading-none">{banner.lead}</span>}
+                        <span className="text-[60px] font-bold uppercase leading-none tracking-[0.08em]">
+                            {banner.items.map((item, index) => (
+                                <span key={item}>
+                                    {index > 0 && <span className="mx-[18px] opacity-55">•</span>}
+                                    {item}
+                                </span>
+                            ))}
+                        </span>
+                    </p>
+                    {banner.note && <p className="mt-2 text-[34px] font-bold uppercase leading-none tracking-[0.18em]">{banner.note}</p>}
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default OpeningOffer;

@@ -28,6 +28,9 @@ export const TV_MEDIA = {
     'bhuna-khichuri': { type: 'image', src: '/tv-media/bhuna-khichuri.jpg' },
     'mutton-haji-biryani': { type: 'image', src: '/tv-media/haji-biriyani.jpg' },
     'morog-polao': { type: 'image', src: '/tv-media/morog-pulao.jpg' },
+    // 5Spice's own Kacchi photo (2026-12-27), cropped to the rice (no tray).
+    // Replaces the stock photo on TVs 4, 5, and 7.
+    'mutton-kachchi': { type: 'image', src: '/tv-media/kacchi.jpg' },
 };
 
 // STOCK PHOTOS: temporary, NOT photos of 5Spice's dishes. They show on the

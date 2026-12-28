@@ -2,6 +2,7 @@ import BrandSlide from './BrandSlide';
 import Catering from './Catering';
 import DishShowcase from './DishShowcase';
 import MealsSummary from './MealsSummary';
+import OpeningOffer from './OpeningOffer';
 import Special from './Special';
 import WeeklyOverview from './WeeklyOverview';
 import WeeklySpecial from './WeeklySpecial';
@@ -17,4 +18,5 @@ export const TEMPLATES = {
     brand: BrandSlide,
     'weekly-overview': WeeklyOverview,
     'weekly-special': WeeklySpecial,
+    'opening-offer': OpeningOffer,
 };

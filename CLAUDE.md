@@ -28,7 +28,7 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 
 **Catering email:** catering requests go to catering@5spicemarket.com.
 
-**Catering menu & ordering:** `/catering/menu` lists catering's own dishes and public tray prices (`client/src/data/menus/catering.js`, fully separate from the restaurant menu, weekly specials, and TVs; `showPrices: false` hides prices). The website takes no orders or inquiry forms: customers call or email (Call to Order shows once `CATERING_PHONE` is set in `config/site.js`; Email Us; Request a Custom Quote opens a prefilled email). Don't add carts, quantity pickers, calculators, forms, or checkout.
+**Catering menu & ordering:** `/catering/menu` lists catering's own dishes; its tray prices are hidden on the website since 2026-12-27 (owners), `showPrices: false` (`client/src/data/menus/catering.js`, fully separate from the restaurant menu, weekly specials, and TVs; `showPrices: false` hides prices). The website takes no orders or inquiry forms: customers call or email (Call to Order shows once `CATERING_PHONE` is set in `config/site.js`; Email Us; Request a Custom Quote opens a prefilled email). Don't add carts, quantity pickers, calculators, forms, or checkout.
 
 ---
 
@@ -108,7 +108,7 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 - Lint / typecheck / test commands: `cd client && npm run lint` (ESLint flat config, `eslint.config.js`). No typecheck script (plain JS). `cd client && npm test` is meant to run Playwright e2e specs in `client/e2e`, but it's currently broken: `@playwright/test` isn't installed and the specs are stale (see `TESTING.md`).
 - Key folders and what they contain:
   - `client/src/pages/` — one component per route (Landing, Market, Kitchen, Sales, Catering, Pickup, About, Contact, Locations, LocationDetail, LocationMenu, CateringMenu, TvMenu, NotFound).
-  - In-store TV screens: `/tv/:slug/:screen` (e.g. `/tv/murphy/1`) render outside the site layout, are unlisted and `noindex`. Murphy: TVs 1–3 text-only menus, TVs 4–6 promo slideshows (campaigns with on/off flags and America/Chicago schedules; TV 5 shows the weekly specials from `data/menus/murphy-specials.js`). Config in `client/src/data/tv/` (screens, promotions, media kept apart from menu data); see `docs/TV-MENU-BOARDS.md`. Never invent promotions, discounts, or prices for them.
+  - In-store TV screens: `/tv/:slug/:screen` (e.g. `/tv/murphy/1`) render outside the site layout, are unlisted and `noindex`. Murphy: TVs 1–3 text-only menus, TVs 4–7 promo slideshows (TV 7: Soft & Grand Opening celebration, switched off by hand) (campaigns with on/off flags and America/Chicago schedules; TV 5 shows the weekly specials from `data/menus/murphy-specials.js`). Config in `client/src/data/tv/` (screens, promotions, media kept apart from menu data); see `docs/TV-MENU-BOARDS.md`. Never invent promotions, discounts, or prices for them.
   - `client/src/components/` — Navbar, Footer, Layout, and the two landing variants (`ComingSoonLanding`, `LaunchLanding`) selected by `SITE_MODE`.
   - `client/src/config/site.js` — site-wide constants (contact info, social links, catering email, order platform labels, page copy lists, `CATERING_STATS`). Per-location facts live in `client/src/data/locations/`.
   - `client/src/hooks/` — small hooks (`useDocumentHead` for per-page title/description/canonical/preview image/JSON-LD, from `config/pageMeta.js`; `useSelectedLocation`).
