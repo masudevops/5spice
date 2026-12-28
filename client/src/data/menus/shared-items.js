@@ -595,8 +595,8 @@ export const SHARED_ITEMS = {
         available: true,
         image: null,
     },
-    // Added from the owners' final menu (2026-12-27). No descriptions yet:
-    // the menu shows only the name and price until the kitchen writes them.
+    // Added from the owners' final menu (2026-12-27). Chola and Chicken
+    // Lollipop descriptions owner-approved 2026-12-28; the drinks have none.
     'sparkling-water': {
         id: 'sparkling-water',
         name: 'Sparkling Water',
@@ -627,6 +627,7 @@ export const SHARED_ITEMS = {
     chola: {
         id: 'chola',
         name: 'Chola',
+        description: 'Spiced chickpeas, a street-food favorite.',
         price: 5.99,
         dietary: [],
         aliases: ['chola muri', 'chana', 'chickpeas'],
@@ -636,6 +637,7 @@ export const SHARED_ITEMS = {
     'chicken-lollipop': {
         id: 'chicken-lollipop',
         name: 'Chicken Lollipop',
+        description: 'Chicken drumsticks, trimmed into lollipops and fried.',
         price: 4.99,
         dietary: [],
         aliases: ['lolipop', 'lollipop'],
