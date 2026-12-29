@@ -38,9 +38,10 @@ const OpeningOffer = ({ slide, logo, location }) => {
                 )}
             </div>
 
-            <div className="absolute left-20 top-[196px] w-[900px]">
-                {eyebrow && <p className="font-serif text-[64px] font-semibold italic leading-none text-brand-gold">{eyebrow}</p>}
-                {headline && <h1 className="mt-2 font-serif text-[96px] font-bold leading-[1.02] text-white">{headline}</h1>}
+            {/* Without an offer block, the heading sits lower and larger to fill the space. */}
+            <div className={`absolute left-20 w-[900px] ${offer ? 'top-[196px]' : 'top-[262px]'}`}>
+                {eyebrow && <p className={`font-serif font-semibold italic leading-none text-brand-gold ${offer ? 'text-[64px]' : 'text-[76px]'}`}>{eyebrow}</p>}
+                {headline && <h1 className={`mt-2 font-serif font-bold leading-[1.02] text-white ${offer ? 'text-[96px]' : 'text-[136px]'}`}>{headline}</h1>}
                 <div className="mt-6 flex gap-3" aria-hidden="true">
                     {DOT_COLORS.map((color, index) => <span key={index} className={`h-3 w-3 rounded-full ${color}`} />)}
                 </div>
@@ -58,16 +59,16 @@ const OpeningOffer = ({ slide, logo, location }) => {
                     </div>
                 )}
                 {dates?.length > 0 && (
-                    <p className="mt-7 text-[30px] font-semibold tracking-[0.06em] text-brand-cream/92">
+                    <p className={`font-semibold tracking-[0.06em] text-brand-cream/92 ${offer ? 'mt-7 text-[30px]' : 'mt-10 text-[34px]'}`}>
                         {dates.map((entry, index) => (
-                            <span key={entry.label}>
-                                {index > 0 && <span className="mx-3 text-brand-gold-deep">·</span>}
+                            <span key={entry.label} className={offer ? '' : 'block'}>
+                                {offer && index > 0 && <span className="mx-3 text-brand-gold-deep">·</span>}
                                 <span className="font-bold text-brand-gold">{entry.label}</span> {entry.text}
                             </span>
                         ))}
                     </p>
                 )}
-                {hours && <p className="mt-2 text-[28px] font-semibold uppercase tracking-[0.14em] text-brand-cream/92">{hours}</p>}
+                {hours && <p className={`font-semibold uppercase tracking-[0.14em] text-brand-cream/92 ${offer ? 'mt-2 text-[28px]' : 'mt-4 text-[32px]'}`}>{hours}</p>}
             </div>
 
             {(dishes.length > 0 || moreDishes.length > 0) && (
