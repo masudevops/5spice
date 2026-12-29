@@ -51,10 +51,8 @@ const OPENING_CELEBRATION = {
     duration: 8,
     eyebrow: 'Soft & Grand Opening',
     headline: 'Celebration',
-    offer: '15%',
-    offerWord: 'OFF',
-    offerNote: 'All menu items',
-    offerWhen: 'Dec 28–31 & Jan 2',
+    // The 15% off block was removed (owners, 2026-12-29): the discount only
+    // ran Dec 28 and Jan 2, and the board isn't date-aware.
     dates: [
         { label: 'Soft Opening', text: 'Dec 28–31' },
         { label: 'Grand Opening', text: 'Sat, Jan 2' },
@@ -66,7 +64,8 @@ const OPENING_CELEBRATION = {
     moreDishIds: ['chotpoti', 'fuchka', 'chola', 'piaju', 'samusa', 'special-chai'],
     // Free items on Dec 28 and Jan 2 only (owners, 2026-12-27).
     banner: { lead: 'Free', items: ['Chai', 'Appetizers', 'Desserts'], note: 'Dec 28 & Jan 2 Only' },
-    finePrint: ['Free Gulab Jamun & Chai', 'Jan 2: Free Firni, plus Free Fuchka after 4 PM'],
+    // The fine-print line (free Gulab Jamun, Chai, Firni, Fuchka) was removed
+    // (owners, 2026-12-29).
     // Google review QR, bottom right (owners, 2026-12-28). The QR image is a
     // static SVG encoding `url` (5Spice Kitchen – Murphy's Google listing);
     // regenerate it if the link changes.
