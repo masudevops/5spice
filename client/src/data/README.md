@@ -51,7 +51,7 @@ live only in `menus/catering.js` (not `shared-items.js`). Each dish has a
   catering team for pricing. `priceNote` is the disclaimer under the menu.
 - `published: false` hides the catering menu page and its links.
 - The catering phone for "Call to Order" is `CATERING_PHONE` in
-  `src/config/site.js` (leave `''` until the official number is confirmed).
+  `src/config/site.js`, currently (972) 244-3787 (Murphy's line).
 
 It's linked from the Catering page only, and never from the restaurant menus
 (and vice versa).

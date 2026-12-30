@@ -15,7 +15,7 @@ These block accurate content. Nothing on the site is invented in the meantime.
 - [x] **Official phone line** (Owners). Murphy's number, (972) 244-3787, added
   2026-12-29 in `client/src/data/locations/murphy.js` (`phone`); call buttons
   and Google's listing data use it automatically. Catering's "Call to Order"
-  (`CATERING_PHONE`) is separate and still empty.
+  (`CATERING_PHONE` in `config/site.js`) uses the same number (owners, 2026-12-29).
 - [ ] **Murphy map coordinates** (Owners/Dev). Exact `lat` / `lng` so Google
   Maps and Search place the address correctly. Same file (`lat`, `lng`).
 - [ ] **Murphy hours** (Owners). Add them when dine-in and take-out open.
