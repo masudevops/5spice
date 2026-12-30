@@ -11,7 +11,7 @@ const DOT_COLORS = ['bg-brand-gold', 'bg-brand-green', 'bg-brand-gold', 'bg-bran
 // right, and the fine print and banner narrow to make room for it. All
 // wording comes from promotions.js.
 const OpeningOffer = ({ slide, logo, location }) => {
-    const { dish, dishes, moreDishes, media, eyebrow, headline, offer, offerWord, offerNote, offerWhen, dates, hours, listTitle, moreTitle, banner, finePrint, review } = slide;
+    const { dish, dishes, moreDishes, media, eyebrow, headline, offer, offerWord, offerNote, offerWhen, dates, hours, listTitle, moreTitle, banner, finePrint, review, dishNotes } = slide;
     const [offerValue, offerUnit] = offer?.match(/^(\d+)(\D*)$/)?.slice(1) ?? [offer, ''];
     return (
         <div className="relative h-full overflow-hidden">
@@ -72,13 +72,16 @@ const OpeningOffer = ({ slide, logo, location }) => {
             </div>
 
             {(dishes.length > 0 || moreDishes.length > 0) && (
-                <div className="absolute right-20 top-[250px] w-[860px] border-t-4 border-brand-gold bg-ink-900/85 px-9 pb-6 pt-6">
+                <div className="absolute right-20 top-[214px] w-[860px] border-t-4 border-brand-gold bg-ink-900/85 px-9 pb-6 pt-6">
                     {listTitle && <p className="mb-2 font-serif text-[40px] italic leading-none text-brand-gold">{listTitle}</p>}
                     <ul>
                         {dishes.map((item) => (
-                            <li key={item.id} className={`flex items-baseline justify-between gap-5 border-l-[6px] py-2 pl-5 ${item.id === dish?.id ? 'border-brand-green' : 'border-transparent'}`}>
-                                <span className="font-serif text-[46px] font-bold leading-tight text-white">{item.name}</span>
-                                <Price price={item.price} className="text-[42px]" />
+                            <li key={item.id} className={`border-l-[6px] py-2 pl-5 ${item.id === dish?.id ? 'border-brand-green' : 'border-transparent'}`}>
+                                <div className="flex items-baseline justify-between gap-5">
+                                    <span className="font-serif text-[46px] font-bold leading-tight text-white">{item.name}</span>
+                                    <Price price={item.price} className="text-[42px]" />
+                                </div>
+                                {dishNotes?.[item.id] && <p className="text-[26px] font-semibold leading-tight text-brand-cream/85">{dishNotes[item.id]}</p>}
                             </li>
                         ))}
                     </ul>

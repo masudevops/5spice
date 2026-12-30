@@ -40,6 +40,8 @@
 //                    dishId is marked and shown as the photo), moreTitle +
 //                    moreDishIds (a second list), banner ({ lead, items, note }),
 //                    finePrint (lines above the banner). Prices from the menu.
+//                    dishNotes ({ dishId: 'line' }): small line under a
+//                    featured dish.
 //                    review ({ url, qr, heading, text, cta }): optional Google
 //                    review QR panel, bottom right.
 //   'weekly-overview', 'weekly-special'   TV 5's weekly specials, built by a
@@ -51,21 +53,25 @@ const OPENING_CELEBRATION = {
     duration: 8,
     eyebrow: 'Soft & Grand Opening',
     headline: 'Celebration',
-    // The 15% off block was removed (owners, 2026-12-29): the discount only
-    // ran Dec 28 and Jan 2, and the board isn't date-aware.
+    // Offers match the owners' social media flyer (2026-12-29): 15% off and
+    // free chai every day through Jan 2; Grand Opening extras on Jan 2.
+    offer: '15%',
+    offerWord: 'OFF',
+    offerNote: 'All menu items',
+    offerWhen: 'Now through Jan 2',
     dates: [
         { label: 'Soft Opening', text: 'Dec 28–31' },
         { label: 'Grand Opening', text: 'Sat, Jan 2' },
     ],
-    hours: 'Open 12 PM – 9 PM',
+    hours: 'Open 12 PM – 9 PM · Closed Jan 1',
     listTitle: 'Opening Specials',
     dishIds: ['beef-tehari', 'mutton-kachchi'],
+    // A short line under a featured dish (as on the owners' flyer).
+    dishNotes: { 'mutton-kachchi': 'Comes with Borhani & Fried Eggs' },
     moreTitle: 'Street Food & Chai',
     moreDishIds: ['chotpoti', 'fuchka', 'chola', 'piaju', 'samusa', 'special-chai'],
-    // Free items on Dec 28 and Jan 2 only (owners, 2026-12-27).
-    banner: { lead: 'Free', items: ['Chai', 'Appetizers', 'Desserts'], note: 'Dec 28 & Jan 2 Only' },
-    // The fine-print line (free Gulab Jamun, Chai, Firni, Fuchka) was removed
-    // (owners, 2026-12-29).
+    banner: { lead: 'Free', items: ['Chai'], note: 'Every day thru Jan 2' },
+    finePrint: ['Grand Opening Sat, Jan 2: Free Tea, Appetizers & Desserts, while supplies last'],
     // Google review QR, bottom right (owners, 2026-12-28). The QR image is a
     // static SVG encoding `url` (5Spice Kitchen – Murphy's Google listing);
     // regenerate it if the link changes.
