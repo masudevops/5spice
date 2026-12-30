@@ -13,7 +13,7 @@ This is the public website for **5Spice**, live at https://5spicemarket.com.
 | Location | Type | Address | Status |
 |---|---|---|---|
 | 5Spice Market & Kitchen – Plano | Halal grocery + restaurant | 245 Shiloh Rd, Plano, TX 75074 | Pre-launch, "Opening Mid 2027" (moved from Early 2027 on 2026-12-25) |
-| 5Spice Kitchen Murphy | Restaurant only | 222 E FM 544, Suite 200, Murphy, TX 75094 | Open: Soft Opening Dec 28–31, Grand Opening Jan 2, 2027 (12 PM – 9 PM, closed Jan 1); dine-in, take-out & catering on; regular hours from Jan 3 to be shared. Phone: to be updated (customers email or message on Facebook meanwhile). Facebook: facebook.com/5SpiceKitchenMurphy |
+| 5Spice Kitchen Murphy | Restaurant only | 222 E FM 544, Suite 200, Murphy, TX 75094 | Open: Soft Opening Dec 28–31, Grand Opening Jan 2, 2027 (12 PM – 9 PM, closed Jan 1); dine-in, take-out & catering on; regular hours from Jan 3 to be shared. Phone: (972) 244-3787 (`phone` in `data/locations/murphy.js`). Facebook: facebook.com/5SpiceKitchenMurphy |
 
 More locations will be added over time, so the site must stay **data-driven**: adding a location means adding data, not writing new pages.
 
