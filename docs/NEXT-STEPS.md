@@ -1,7 +1,8 @@
 # 5Spice website: next steps
 
 Tracking list for upcoming website work. Tick items off as they ship, and add
-new ones at the bottom of the right section. Most recent update: 2026-11-18.
+new ones at the bottom of the right section. Most recent update: 2026-12-30
+(Phase 1 complete, see `docs/PHASE-1.md`).
 
 **Who:** *Owners* = business decision or information needed. *Marketing* =
 Branding & Marketing team. *Dev* = code change (can be done with Claude Code).
@@ -18,8 +19,11 @@ These block accurate content. Nothing on the site is invented in the meantime.
   (`CATERING_PHONE` in `config/site.js`) uses the same number (owners, 2026-12-29).
 - [ ] **Murphy map coordinates** (Owners/Dev). Exact `lat` / `lng` so Google
   Maps and Search place the address correctly. Same file (`lat`, `lng`).
-- [ ] **Murphy hours** (Owners). Add them when dine-in and take-out open.
-  Same file (`hours`).
+- [ ] **Murphy regular hours** (Owners). Murphy is open; regular hours from
+  January 3 are still to come. Same file (`hours`). Until then the site says
+  "Regular hours will be posted here soon. Call us for today's hours, orders,
+  and catering." (the opening-days wording ends by itself at 9 PM CT on
+  Jan 2, see `openingSchedule`).
 - [ ] **Ordering links** (Owners). Toast, Uber Eats, and DoorDash storefront URLs
   for Murphy when they go live. Same file (`orderingLinks`). The "Order from
   Murphy" buttons come back automatically once dine-in or take-out is set to
@@ -66,8 +70,9 @@ These block accurate content. Nothing on the site is invented in the meantime.
   Catering page (`client/src/data/photos.js`). Still wanted:
   - Larger originals of Shahi Morog Pulao, Shorshe Ilish, Chicken Makbus and
     Bhuna Khichuri (the current ones are small, so they show at 600 px only).
-  - Photos for Kala Bhuna, Fuchka, Royal Bengal Chai, the market departments,
-    and the Murphy dining room or storefront.
+  - Photos for Chicken Biriyani (for a TV 7 photo slide), Kala Bhuna, Fuchka,
+    Royal Bengal Chai, the market departments, and the Murphy dining room or
+    storefront. Plano photos once they exist.
   - Format: `.webp`, 4:3, 600 px and about 1200 px wide, under 200 KB, in
     `client/public/images/dishes/`, then one line in `data/photos.js`.
   - Get consent before using photos that show guests.
@@ -161,8 +166,9 @@ Tehari, the rest temporary stock photos, shown live by the owner's decision.
 - [ ] **Plano launch** (Dev, near opening). Switch Plano to `status: 'open'`
   and add hours, ordering links, and the Instacart link, then start weekly deals
   in `client/public/weekly-deals.json`.
-- [ ] **Phase 2: in-house ordering** (Owners/Dev). Pickup and nearby delivery
-  with a minimum order. Ordering links are kept in one place, so they can be
+- [ ] **Phase 2: in-house ordering** (Owners/Dev). Not started: its
+  architecture and scope will be reviewed and approved before any work.
+  Pickup and nearby delivery with a minimum order. Ordering links are kept in one place, so they can be
   swapped later.
 - [ ] **Ask 5Spice with AI** (Owners/Dev, optional). Today the help widget
   (`client/src/components/assistant/`) answers nine set questions from the
@@ -178,6 +184,17 @@ Tehari, the rest temporary stock photos, shown live by the owner's decision.
 ---
 
 ## Done
+
+- [x] **Phase 1 website modernization** (2026-12-30, #49): Dhaka Nights
+  redesign, business-based navigation, Ask 5Spice, security headers,
+  JSON-LD in static HTML, end-to-end tests in CI. Scope, production checks,
+  Lighthouse baseline and open items: `docs/PHASE-1.md`.
+- [x] Opening flyer menu updates (2026-12-30, #48): Chicken Biriyani on TV 7,
+  Kacchi with Borhani only, Chicken/Vegetable Samusa, Gulab Jamun, Fuchka
+  6 pcs.
+- [x] TV 2 / TV 3 (2026-12-30): Desserts moved to TV 2 under Traditional
+  Bharta; TV 3 Street Food runs on above Drinks, so Jhal Muri (previously cut
+  off) shows and the text is larger.
 
 - [x] Hosting moved to Azure Static Web Apps (Free) on 2026-10-24:
   `swa-5spice-web` in `5Spice-Production`, deployed by GitHub Actions, DNS on

@@ -42,7 +42,7 @@ const hideOverflow = (column) => {
 const MenuColumn = ({ sections }) => (
     <div data-column className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         {sections.flatMap((section, index) => [
-            <h2
+            section.title && <h2
                 key={`heading-${section.title}`}
                 data-heading
                 className={`flex items-center gap-5 pb-[0.18em] font-serif text-[0.957em] font-semibold leading-tight text-brand-gold after:h-px after:flex-1 after:bg-brand-gold-deep/45 ${index > 0 ? 'mt-[0.45em]' : ''}`}

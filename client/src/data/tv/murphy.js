@@ -34,22 +34,31 @@ export const murphyTvScreens = {
     },
     2: {
         type: 'menu',
-        title: 'Breakfast & Bhartas',
+        title: 'Breakfast, Bhartas & Desserts',
         columns: [
             [{ category: 'Breakfast' }],
-            [{ category: 'Traditional Bharta' }],
+            // Desserts moved here from TV 3 so neither screen is crowded
+            // (owners, 2026-12-30). Listed by name: Rosh Malai is on the
+            // website menu but not the TVs (owners, 2026-12-27).
+            [
+                { category: 'Traditional Bharta' },
+                { title: 'Desserts', itemIds: ['firni', 'balushahi', 'gulab-jamun'] },
+            ],
         ],
     },
     3: {
         type: 'menu',
-        title: 'Street Food, Desserts & Drinks',
+        title: 'Street Food & Drinks',
+        // Street Food runs on into the right column above Drinks, so both
+        // columns are about the same length: every dish fits (Jhal Muri was
+        // cut off before) and the text is larger. Move the split (9) if the
+        // street food list changes.
         columns: [
-            [{ category: 'Street Food & Snacks' }],
-            // Listed by name so everything fits at a readable size: Rosh Malai
-            // and Mango Lassi are on the website menu but not on this TV
-            // (owners, 2026-12-27). A new dessert or drink needs adding here.
+            [{ category: 'Street Food & Snacks', slice: [0, 9] }],
+            // Listed by name: Mango Lassi is on the website menu but not on
+            // this TV (owners, 2026-12-27). A new drink needs adding here.
             [
-                { title: 'Desserts', itemIds: ['firni', 'balushahi', 'gulab-jamun'] },
+                { category: 'Street Food & Snacks', slice: [9], continued: true },
                 { title: 'Drinks & Beverages', itemIds: ['special-chai', 'borhani', 'soda', 'bottled-soda-large', 'bottled-soda-small', 'water', 'sparkling-water'] },
             ],
         ],

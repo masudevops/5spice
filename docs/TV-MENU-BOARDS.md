@@ -6,8 +6,8 @@ website:
 | TV | Address | Type | Shows |
 |---|---|---|---|
 | TV 1 | https://5spicemarket.com/tv/murphy/1 | Menu | Rice, Biriyani & Curries |
-| TV 2 | https://5spicemarket.com/tv/murphy/2 | Menu | Breakfast & Bhartas |
-| TV 3 | https://5spicemarket.com/tv/murphy/3 | Menu | Street Food, Desserts & Drinks |
+| TV 2 | https://5spicemarket.com/tv/murphy/2 | Menu | Breakfast, Bhartas & Desserts |
+| TV 3 | https://5spicemarket.com/tv/murphy/3 | Menu | Street Food & Drinks |
 | TV 4 | https://5spicemarket.com/tv/murphy/4 | Promo | Signature dishes (photos, videos), with their day |
 | TV 5 | https://5spicemarket.com/tv/murphy/5 | Promo | Weekly & daily specials |
 | TV 6 | https://5spicemarket.com/tv/murphy/6 | Promo | Catering, community, branding |
@@ -47,6 +47,11 @@ are on the website menu) and no photos, so the type can be large.
   Murphy menu (`{ category: 'Biriyani & Rice Dishes', group: 'Chicken' }`), so
   a dish added to the menu appears on its TV automatically. A section can
   instead list dishes (`{ title, itemIds: [...] }`).
+- **A long category can run on into the next column.** Give it a `slice`
+  (`{ category: 'Street Food & Snacks', slice: [0, 9] }`) and put the rest at
+  the top of the other column with `continued: true` (no repeated heading).
+  TV 3 does this so its columns are the same length; move the split if that
+  category's dish count changes.
 - **Restaurant menu only.** Menu TVs read the restaurant menu
   (`client/src/data/menus/murphy.js`), never the catering menu
   (`catering.js`), so catering-only dishes can't appear on them, even when
