@@ -42,6 +42,7 @@
 //                    finePrint (lines above the banner). Prices from the menu.
 //                    dishNotes ({ dishId: 'line' }): small line under a
 //                    featured dish.
+//                    Names show without a "(6 pcs)"-style quantity.
 //                    review ({ url, qr, heading, text, cta }): optional Google
 //                    review QR panel, bottom right.
 //   'weekly-overview', 'weekly-special'   TV 5's weekly specials, built by a
@@ -65,11 +66,17 @@ const OPENING_CELEBRATION = {
     ],
     hours: 'Open 12 PM – 9 PM · Closed Jan 1',
     listTitle: 'Opening Specials',
-    dishIds: ['beef-tehari', 'mutton-kachchi'],
+    // In the order of the owners' flyer (2026-12-30). Chicken Biriyani is
+    // listed without a photo slide until there's a real photo of it.
+    dishIds: ['chicken-biryani', 'mutton-kachchi', 'beef-tehari'],
+    photoDishIds: ['beef-tehari', 'mutton-kachchi'],
     // A short line under a featured dish (as on the owners' flyer).
-    dishNotes: { 'mutton-kachchi': 'Comes with Borhani & Fried Eggs' },
+    dishNotes: {
+        'chicken-biryani': 'New! Added by popular request',
+        'mutton-kachchi': 'Comes with Borhani · While supplies last',
+    },
     moreTitle: 'Street Food & Chai',
-    moreDishIds: ['chotpoti', 'fuchka', 'chola', 'piaju', 'samusa', 'special-chai'],
+    moreDishIds: ['chotpoti', 'fuchka', 'chola', 'piaju', 'chicken-samusa', 'vegetable-samusa', 'special-chai'],
     banner: { lead: 'Free', items: ['Chai'], note: 'Every day thru Jan 2' },
     finePrint: ['Grand Opening Sat, Jan 2: Free Tea, Appetizers & Desserts, while supplies last'],
     // Google review QR, bottom right (owners, 2026-12-28). The QR image is a
@@ -161,6 +168,7 @@ export const PROMO_CAMPAIGNS = {
     // over; TV 7 then plays the signature dishes (its fallback).
     'opening-celebration': {
         enabled: true,
-        slides: OPENING_CELEBRATION.dishIds.map((dishId) => ({ ...OPENING_CELEBRATION, id: `opening-${dishId}`, dishId })),
+        // One slide per photo; the rest of the list shows on every slide.
+        slides: OPENING_CELEBRATION.photoDishIds.map((dishId) => ({ ...OPENING_CELEBRATION, id: `opening-${dishId}`, dishId })),
     },
 };
