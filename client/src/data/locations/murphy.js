@@ -31,10 +31,10 @@ export const murphy = {
         zip: '75094',
         full: '222 E FM 544, Suite 200, Murphy, TX 75094',
     },
-    // To be updated: the owners will share the official number. While empty,
-    // the site shows "Phone: to be updated" and points people to email and
-    // Facebook instead, and every call button stays hidden.
-    phone: '',
+    // Official number from the owners (2026-12-29). It feeds every call
+    // button, the footer, Contact, and the location's JSON-LD `telephone`.
+    // While empty, the site shows "Phone: to be updated" instead.
+    phone: '(972) 244-3787',
     email: 'info@5spicemarket.com',
     // PLACEHOLDER: add real hours, e.g. { day: 'Monday', hours: '11:00 AM – 9:00 PM' }.
     // While empty, the site shows `hoursNote` instead of an hours table.
