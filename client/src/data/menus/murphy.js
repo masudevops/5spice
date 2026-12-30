@@ -17,7 +17,8 @@ export const murphyMenu = {
     itemOverrides: {
         'chicken-roast': { name: 'Bengali Wedding Chicken Roast', aliases: ['royal bengal chicken roast', 'roast'] },
         'beef-kala-bhuna': { name: 'Chatgaiya Beef Kala Bhuna', aliases: ['chittagong', 'chatgaiyya', 'kala bhuna'] },
-        'mutton-kachchi': { name: 'Dhakai Kacchi Biriyani', aliases: ['kachchi', 'kacchi', 'mutton', 'goat'] },
+        // Borhani & fried eggs: owners' opening flyer, 2026-12-29.
+        'mutton-kachchi': { name: 'Dhakai Kacchi Biriyani', description: 'Mutton and rice layered and slow-cooked. Comes with Borhani & Fried Eggs.', aliases: ['kachchi', 'kacchi', 'mutton', 'goat', 'borhani'] },
         'mutton-haji-biryani': { name: 'Old Dhaka Haji Biriyani', aliases: ['haji', 'mutton', 'goat'] },
         'basmati-rice': { name: 'Plain Basmati Rice' },
         'plain-polao': { name: 'Plain Pulao', aliases: ['polao', 'pilaf'] },
