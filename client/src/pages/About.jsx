@@ -1,14 +1,29 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, HandHeart, Leaf, ShieldCheck } from 'lucide-react';
+import { HeritageBand } from '../components/ui';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { PAGE_META } from '../config/pageMeta';
+import { getLocationLabel, getOpenLocations, getUpcomingLocations } from '../data/locations';
 
 const values = [
     { title: 'Halal, always', text: 'Everything we serve and sell is halal, so every family can eat and shop with confidence.', icon: ShieldCheck },
     { title: 'Quality and freshness', text: 'Dishes made with care in our kitchen, and a market built around fresh meat, seafood, and produce.', icon: Leaf },
     { title: 'Community first', text: 'Rooted in Bangladeshi tradition and proud to welcome Pakistani, Indian, Middle Eastern, and all DFW families.', icon: HandHeart },
 ];
+
+// "5Spice Kitchen – Murphy is now open, and 5Spice Market & Kitchen – Plano is
+// opening mid 2027." From the location data, so it updates as locations open.
+const joinNames = (locations) => locations.map(getLocationLabel).join(' and ');
+const locationsLine = () => {
+    const open = getOpenLocations();
+    const upcoming = getUpcomingLocations();
+    const parts = [
+        open.length > 0 && `${joinNames(open)} ${open.length > 1 ? 'are' : 'is'} now open`,
+        ...upcoming.map((location) => `${getLocationLabel(location)} is ${location.openingText.charAt(0).toLowerCase()}${location.openingText.slice(1).replace(/\bMid\b/, 'mid')}`),
+    ].filter(Boolean);
+    return parts.length ? `${parts.join(', and ')}.` : '';
+};
 
 const About = () => {
     useDocumentHead(PAGE_META.about);
@@ -30,11 +45,12 @@ const About = () => {
                             Rooted in Bangladeshi traditions, 5Spice brings authentic flavors, premium halal groceries, and a sense of community to North Texas.
                         </p>
                         <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-white/68">
-                            Our Murphy kitchen is now open, and our Plano market and restaurant are preparing to welcome you in mid 2027.
+                            {locationsLine()}
                         </p>
                     </div>
                 </section>
 
+                <HeritageBand className="relative mt-8" />
                 <section aria-labelledby="our-story-heading" className="relative px-5 pb-16 pt-14 sm:px-8 md:pb-[5.75rem] md:pt-20 lg:px-12">
                     <div className="relative mx-auto max-w-2xl text-center">
                         {/* Five dots, one for each spice in the blend. */}
@@ -45,7 +61,7 @@ const About = () => {
                         </div>
 
                         <h2 id="our-story-heading" className="mt-8">
-                            <span lang="bn" className="block font-bengali text-5xl font-semibold leading-[1.35] text-brand-gold sm:text-6xl md:text-7xl">
+                            <span lang="bn" className="block font-bengali-display text-5xl font-semibold leading-[1.35] text-brand-gold sm:text-6xl md:text-7xl">
                                 পাঁচফোড়ন
                             </span>
                             <span className="mt-3 block font-serif text-2xl font-semibold text-white sm:text-3xl">
@@ -84,6 +100,7 @@ const About = () => {
                         </p>
                     </div>
                 </section>
+                <HeritageBand className="relative" />
             </div>
 
             <section className="px-5 py-20 sm:px-8 lg:px-12">

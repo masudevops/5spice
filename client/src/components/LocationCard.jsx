@@ -1,21 +1,20 @@
+import { createElement } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Navigation, Phone } from 'lucide-react';
-import { getLocationLabel, hasPublicMenu } from '../data/locations';
+import { getLocationLabel, getOfferingLabels, hasPublicMenu } from '../data/locations';
 import { toTelHref } from '../utils/phone';
 
-const TYPE_LABELS = {
-    'market-and-kitchen': 'Market & Kitchen',
-    'kitchen-only': 'Restaurant & Catering',
-};
-
-
-const LocationCard = ({ location }) => {
+// headingLevel: 'h2' on the Locations page, 'h3' under a section heading.
+const LocationCard = ({ location, headingLevel = 'h2' }) => {
     return (
-        <article className="flex flex-col border border-brand-gold-deep/25 bg-ink-800 p-7">
+        <article className="flex flex-col border border-brand-gold-deep/25 bg-ink-800 p-6 sm:p-7">
             <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-brand-green/15 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-green">
-                    {TYPE_LABELS[location.type] ?? location.type}
-                </span>
+                {/* What the location offers: Kitchen, Market, or both. */}
+                {getOfferingLabels(location).map((label) => (
+                    <span key={label} className="border border-brand-gold-deep/40 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-cream/85">
+                        {label}
+                    </span>
+                ))}
                 {location.statusLabel && (
                     <span className={`px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] ${location.status === 'open' ? 'bg-brand-green/15 text-brand-green' : 'bg-brand-gold/15 text-brand-gold'}`}>
                         {location.statusLabel}
@@ -23,7 +22,7 @@ const LocationCard = ({ location }) => {
                 )}
             </div>
 
-            <h2 className="mt-5 font-serif text-3xl font-semibold leading-tight text-white">{getLocationLabel(location)}</h2>
+            {createElement(headingLevel, { className: 'mt-5 font-serif text-2xl font-semibold leading-tight text-white sm:text-3xl' }, getLocationLabel(location))}
             <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-brand-gold/80">{location.cuisineTagline}</p>
 
             {/* Skipped when it would just repeat the badge (e.g. "Opening Soon"). */}
@@ -48,7 +47,7 @@ const LocationCard = ({ location }) => {
                 {location.status === 'open' && location.phone && (
                     <a
                         href={toTelHref(location.phone)}
-                        className="inline-flex items-center gap-2 bg-brand-green px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-ink-900 transition-colors hover:bg-brand-green-light"
+                        className="inline-flex items-center gap-2 border border-brand-gold-deep/35 px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-brand-cream transition-colors hover:border-brand-gold hover:text-white"
                     >
                         <Phone size={15} aria-hidden="true" /> Call
                     </a>
@@ -61,13 +60,13 @@ const LocationCard = ({ location }) => {
                 >
                     <Navigation size={15} /> Directions
                 </a>
-                <Link
-                    to={`/locations/${location.slug}`}
-                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-white/70 transition-colors hover:text-white"
-                >
-                    View Details <ArrowRight size={15} />
-                </Link>
             </div>
+            <Link
+                to={`/locations/${location.slug}`}
+                className="mt-4 inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold uppercase tracking-[0.16em] text-white/70 transition-colors hover:text-white"
+            >
+                View Details <ArrowRight size={15} aria-hidden="true" />
+            </Link>
         </article>
     );
 };

@@ -93,9 +93,11 @@ Details, media rules, Fire TV setup, and a test checklist: `docs/TV-MENU-BOARDS.
 ## Update weekly deals
 
 Edit `client/public/weekly-deals.json` directly — it's fetched by the
-Weekly Deals page at runtime, so no rebuild is required in production. Only
-locations with `flags.hasWeeklyDeals: true` show the Weekly Deals nav link
-and page.
+Weekly Deals page at runtime, so no rebuild is required in production. Weekly Deals
+belong to the Market: only locations with `flags.hasWeeklyDeals: true` show
+the page (`/sales`), linked from the Market page and that location's page
+(not the main navigation or footer). Restaurant specials stay on the
+Kitchen side (weekly specials, TV 5).
 
 Leave `"deals": []` empty while no promotions are running. The page then
 says deals start when the market opens, rather than showing made-up deals.
@@ -111,11 +113,19 @@ When deals are live, add entries like:
 - `status`: `"open"` (operating now, even if only for catering),
   `"coming-soon"` (announced), or `"hidden"`.
 - `services`: `catering`, `dineIn`, `takeOut`, each `'open'` or
-  `'coming-soon'`. "Order from …" buttons and call-to-order prompts only
-  appear once `dineIn` or `takeOut` is `'open'`; until then the main button
-  offers catering.
+  `'coming-soon'`. Call-to-order prompts and the menu's "Order from …"
+  button only appear once `dineIn` or `takeOut` is `'open'`; until then the
+  header button offers catering. The header's "Order Online" goes to
+  `/pickup`, which opens straight on the location when exactly one takes
+  orders and shows a location selector once two or more do.
 - `socialLinks`: optional location-specific pages, e.g. `facebook`.
-- `statusLabel`: short badge text (e.g. "Opening Soon", "Coming Mid 2027").
+- `statusLabel`: short badge text (e.g. "Now Open", "Opening Mid 2027").
+- `openingSchedule` (optional): `{ until, statusLabel, openingText, hoursNote }`
+  for a location's opening days. Until `until` (a timestamp with the Central
+  offset) these replace the everyday values; afterwards the everyday values
+  show by themselves, no redeploy needed. Check either side with `?at=` on
+  any host but 5spicemarket.com, e.g.
+  `/locations/murphy?at=2027-01-03T10:00:00-06:00`.
 - `openingText`: longer line, e.g. "Opening Mid 2027".
 - `hours`: leave `[]` until hours are confirmed; the site shows `hoursNote`
   instead. Never put estimated hours here — they're published to Google.

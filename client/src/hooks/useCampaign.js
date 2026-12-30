@@ -1,16 +1,7 @@
 import { useEffect, useState } from 'react';
-import { getCampaignPhase } from '../utils/campaign';
+import { campaignNow, getCampaignPhase } from '../utils/campaign';
 
-// Previews (anywhere but 5spicemarket.com) can pretend it's another time with
-// ?at=2026-12-31T20:59:50-06:00 to check each campaign phase; the clock keeps
-// running from there. Read once when the site loads.
-const previewOffset = (() => {
-    if (typeof window === 'undefined' || /(^|\.)5spicemarket\.com$/.test(window.location.hostname)) return 0;
-    const at = Date.parse(new URLSearchParams(window.location.search).get('at') ?? '');
-    return Number.isNaN(at) ? 0 : at - Date.now();
-})();
-
-export const campaignNow = () => Date.now() + previewOffset;
+export { campaignNow };
 
 // Checked at least this often, so a sleeping laptop or a long wait (browsers
 // cap timers at ~24 days) still moves on to the next phase on time.

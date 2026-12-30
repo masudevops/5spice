@@ -1,11 +1,22 @@
 import { plano } from './plano.js';
 import { murphy } from './murphy.js';
+import { campaignNow } from '../../utils/campaign.js';
+
+// A location's `openingSchedule` (wording for its opening days) replaces its
+// everyday statusLabel, openingText, and hoursNote until `until`. Read when
+// the site loads, so a visitor sees the everyday wording on their next visit.
+const withOpeningSchedule = (location) => {
+    const { openingSchedule, ...rest } = location;
+    if (!openingSchedule || campaignNow() >= Date.parse(openingSchedule.until)) return rest;
+    const { until: _until, ...wording } = openingSchedule;
+    return { ...rest, ...wording };
+};
 
 // Add a new location by creating a file next to this one (copy plano.js or
 // murphy.js as a starting point) and adding it to this array.
 // Order matters: the first visible location is the site-wide default (location
 // switcher, Order Online, Kitchen), so the operating location goes first.
-export const LOCATIONS = [murphy, plano];
+export const LOCATIONS = [murphy, plano].map(withOpeningSchedule);
 
 export const getAllLocations = () => LOCATIONS;
 
@@ -47,3 +58,22 @@ export const getCateringOpenLocations = () =>
 
 // Customer-facing name, e.g. "5Spice Kitchen – Murphy".
 export const getLocationLabel = (location) => `${location.displayName} – ${location.shortName}`;
+
+// What each location offers drives the navigation and the "where to find"
+// lists, so a new location (kitchen, market, or both) needs only its data.
+export const getKitchenLocations = () => getVisibleLocations().filter((location) => location.flags.hasKitchen);
+
+export const getMarketLocations = () => getVisibleLocations().filter((location) => location.flags.hasMarket);
+
+// Locations whose restaurant menu is public, in LOCATIONS order. The first
+// is where the Menu link and /menu go; with two or more, the menu page shows
+// a location switcher.
+export const getMenuLocations = () => getVisibleLocations().filter(hasPublicMenu);
+
+export const getDefaultMenuLocation = () => getMenuLocations()[0] ?? null;
+
+// "Kitchen", "Market", or both, for badges on location cards.
+export const getOfferingLabels = (location) => [
+    location.flags.hasKitchen && 'Kitchen',
+    location.flags.hasMarket && 'Market',
+].filter(Boolean);

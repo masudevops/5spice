@@ -1,17 +1,22 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Candy, Fish, Instagram, Leaf, MapPin, PackageSearch, Snowflake, ShoppingBasket } from 'lucide-react';
+import { ArrowRight, BadgePercent, CalendarDays, Candy, Fish, Instagram, Leaf, MapPin, PackageSearch, Snowflake, ShoppingBasket } from 'lucide-react';
 import { MARKET_DEPARTMENTS, SOCIAL_LINKS } from '../config/site';
-import { getLocationLabel, getVisibleLocations } from '../data/locations';
+import { getLocationLabel, getMarketLocations } from '../data/locations';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { PAGE_META } from '../config/pageMeta';
 
 const icons = [ShoppingBasket, Fish, Leaf, PackageSearch, Snowflake, Candy];
 
 const Market = () => {
-    // The market content always describes the market location(s), whichever
-    // location is selected in the switcher (Murphy is restaurant-only).
-    const marketLocations = getVisibleLocations().filter((location) => location.flags.hasMarket);
+    // The market content always describes the market location(s) (Murphy is
+    // restaurant-only). Until one opens, the heading names where it's coming.
+    const marketLocations = getMarketLocations();
     const upcomingMarkets = marketLocations.filter((location) => location.status !== 'open');
+    const comingTo = marketLocations.length > 0 && upcomingMarkets.length === marketLocations.length
+        ? `, coming to ${[...new Set(upcomingMarkets.map((location) => location.address.city))].join(' and ')}`
+        : '';
+    // Weekly Deals are part of the Market experience (the /sales page).
+    const hasWeeklyDeals = marketLocations.some((location) => location.flags.hasWeeklyDeals);
 
     useDocumentHead(PAGE_META.market);
 
@@ -20,8 +25,8 @@ const Market = () => {
             <section className="relative overflow-hidden px-5 py-16 sm:px-8 lg:px-12">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(var(--color-forest)/0.18),transparent_34%),linear-gradient(135deg,rgb(var(--color-ink-900)),rgb(var(--color-ink-750)))]" />
                 <div className="relative mx-auto max-w-7xl">
-                    <p className="text-xs font-semibold uppercase tracking-[0.32em] text-brand-gold">Premium Halal Market</p>
-                    <h1 className="mt-5 max-w-4xl font-serif text-5xl font-bold leading-tight text-white md:text-6xl">Everything your family kitchen needs, coming to Plano.</h1>
+                    <p className="text-xs font-semibold uppercase tracking-[0.26em] text-brand-gold">5Spice Market · Premium Halal Market</p>
+                    <h1 className="mt-5 max-w-4xl font-serif text-5xl font-bold leading-tight text-white md:text-6xl">Everything your family kitchen needs{comingTo}.</h1>
                     <p className="mt-5 max-w-2xl text-lg leading-8 text-white/68">
                         Zabiha halal meat, fresh seafood, farm-fresh produce, and specialty groceries, all under one roof.
                     </p>
@@ -35,6 +40,11 @@ const Market = () => {
                             </Link>
                         </div>
                     ))}
+                    {hasWeeklyDeals && (
+                        <Link to="/sales" className="mt-7 inline-flex min-h-11 items-center gap-2 border border-brand-gold-deep/55 px-6 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-brand-cream transition-colors hover:border-brand-gold hover:text-brand-gold">
+                            <BadgePercent size={17} className="text-brand-gold" aria-hidden="true" /> Weekly Deals <ArrowRight size={16} aria-hidden="true" />
+                        </Link>
+                    )}
                 </div>
             </section>
 
@@ -49,7 +59,7 @@ const Market = () => {
                                     <h2 className="font-serif text-3xl font-semibold leading-tight text-white">{department.title}</h2>
                                     <p className="mt-4 leading-7 text-white/62">{department.text}</p>
                                     <div className="mt-6 border-t border-white/10 pt-5">
-                                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold/75">What we'll carry</p>
+                                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold">What we'll carry</p>
                                         <ul className="mt-3 space-y-2 text-sm text-white/60">
                                             {department.items.map((item) => (
                                                 <li key={item} className="flex gap-2">

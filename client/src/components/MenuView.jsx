@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { Search, ShieldCheck, X } from 'lucide-react';
 import { buildSearchIndex, createSearchMatcher } from '../utils/menuSearch';
+import { getDishPhoto } from '../data/photos';
 
 const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
@@ -325,36 +326,50 @@ const MenuView = ({ menu, eyebrow, title, action = null }) => {
                                                     ...(item.available === false ? [{ key: 'unavailable', label: 'Unavailable' }] : []),
                                                 ];
                                                 return (
-                                                    <article key={item.id} className="border-b border-brand-gold-deep/15 py-4">
-                                                        <div className="flex items-baseline gap-3">
-                                                            <DishHeading className="font-serif text-lg font-semibold text-white sm:text-xl">{item.name}</DishHeading>
-                                                            {item.price != null ? (
-                                                                <>
-                                                                    <span aria-hidden="true" className="min-w-6 flex-1 translate-y-[-0.3em] border-b border-dotted border-brand-gold/45" />
-                                                                    <span className="shrink-0 font-semibold text-brand-gold">${item.price.toFixed(2)}</span>
-                                                                </>
-                                                            ) : (
-                                                                anyPrice && <span className="ml-auto shrink-0 text-sm text-brand-cream/45">Price TBD</span>
+                                                    <article key={item.id} className="flex gap-4 border-b border-brand-gold-deep/15 py-4">
+                                                        {/* 5Spice's own photo, when the dish has one (data/photos.js). */}
+                                                        {getDishPhoto(item.id) && (
+                                                            <img
+                                                                src={getDishPhoto(item.id).src}
+                                                                width="64"
+                                                                height="64"
+                                                                alt=""
+                                                                loading="lazy"
+                                                                decoding="async"
+                                                                className="mt-1 h-16 w-16 shrink-0 object-cover"
+                                                            />
+                                                        )}
+                                                        <div className="min-w-0 flex-1">
+                                                            <div className="flex items-baseline gap-3">
+                                                                <DishHeading className="font-serif text-lg font-semibold text-white sm:text-xl">{item.name}</DishHeading>
+                                                                {item.price != null ? (
+                                                                    <>
+                                                                        <span aria-hidden="true" className="min-w-6 flex-1 translate-y-[-0.3em] border-b border-dotted border-brand-gold/45" />
+                                                                        <span className="shrink-0 font-semibold text-brand-gold">${item.price.toFixed(2)}</span>
+                                                                    </>
+                                                                ) : (
+                                                                    anyPrice && <span className="ml-auto shrink-0 text-sm text-brand-cream/45">Price TBD</span>
+                                                                )}
+                                                            </div>
+                                                            {item.description && (
+                                                                <p className="mt-1 text-sm leading-6 text-white/62">{item.description}</p>
+                                                            )}
+                                                            {tags.length > 0 && (
+                                                                <ul className="mt-2 flex flex-wrap gap-2" aria-label="Tags">
+                                                                    {tags.map((tag) => (
+                                                                        <li
+                                                                            key={tag.key}
+                                                                            className={clsx(
+                                                                                'border px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em]',
+                                                                                tag.highlight ? 'border-brand-gold/50 text-brand-gold' : 'border-white/10 text-white/50'
+                                                                            )}
+                                                                        >
+                                                                            {tag.label}
+                                                                        </li>
+                                                                    ))}
+                                                                </ul>
                                                             )}
                                                         </div>
-                                                        {item.description && (
-                                                            <p className="mt-1 text-sm leading-6 text-white/62">{item.description}</p>
-                                                        )}
-                                                        {tags.length > 0 && (
-                                                            <ul className="mt-2 flex flex-wrap gap-2" aria-label="Tags">
-                                                                {tags.map((tag) => (
-                                                                    <li
-                                                                        key={tag.key}
-                                                                        className={clsx(
-                                                                            'border px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em]',
-                                                                            tag.highlight ? 'border-brand-gold/50 text-brand-gold' : 'border-white/10 text-white/50'
-                                                                        )}
-                                                                    >
-                                                                        {tag.label}
-                                                                    </li>
-                                                                ))}
-                                                            </ul>
-                                                        )}
                                                     </article>
                                                 );
                                             })}

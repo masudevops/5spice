@@ -42,6 +42,8 @@ export default {
                 sans: ['Inter', 'Inter Fallback', 'Noto Sans Bengali', 'sans-serif'],
                 serif: ['Playfair Display', 'Playfair Fallback', 'Noto Sans Bengali', 'serif'], // For Headings
                 bengali: ['Noto Sans Bengali', 'sans-serif'],
+                // Large Bengali display words (পাঁচফোড়ন on the story sections).
+                'bengali-display': ['Noto Serif Bengali', 'Noto Sans Bengali', 'serif'],
             }
         },
     },

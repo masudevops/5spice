@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink, HandHeart, Mail, MapPin, Navigation, PackageCheck, Phone, ShoppingBasket, Store, Utensils } from 'lucide-react';
-import { CONTACT, ORDER_PLATFORMS } from '../config/site';
+import { ArrowRight, ExternalLink, HandHeart, MapPin, Navigation, PackageCheck, Phone, ShoppingBasket, Store, Utensils } from 'lucide-react';
+import { ORDER_PLATFORMS } from '../config/site';
 import { useSelectedLocation } from '../hooks/useSelectedLocation';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { PAGE_META } from '../config/pageMeta';
-import { getLocationLabel, takesRestaurantOrders } from '../data/locations';
+import { getLocationLabel, getOrderingLocations, getUpcomingLocations, takesRestaurantOrders } from '../data/locations';
 import LocationSwitcher from '../components/LocationSwitcher';
 import { toTelHref } from '../utils/phone';
 
@@ -17,11 +17,30 @@ const ORDERING_KEY_TO_PLATFORM_NAME = {
 };
 
 const Pickup = () => {
-    const { selectedLocation, selectedSlug, selectLocation, visibleLocations } = useSelectedLocation();
+    const { selectedSlug, selectLocation, visibleLocations } = useSelectedLocation();
+    // Choices come from location data: the locations taking restaurant
+    // orders, or every visible location until one does. With a single
+    // choice the page opens on it (no selector, whatever was picked
+    // elsewhere on the site); with two or more, visitors choose.
+    const orderingLocations = getOrderingLocations();
+    const choices = orderingLocations.length > 0 ? orderingLocations : visibleLocations;
+    const selectedLocation = choices.find((location) => location.slug === selectedSlug) ?? choices[0] ?? null;
+    const showSelector = choices.length > 1;
+    // Kitchens announced but not open yet, named under the heading so their
+    // ordering status isn't lost when they're left out of the selector.
+    const upcomingKitchens = orderingLocations.length > 0
+        ? getUpcomingLocations().filter((location) => location.flags.hasKitchen && location.openingText)
+        : [];
     const platformsByName = Object.fromEntries(ORDER_PLATFORMS.map((platform) => [platform.name, platform]));
     const isOpen = selectedLocation?.status === 'open';
     const takingOrders = takesRestaurantOrders(selectedLocation);
     const cateringNow = selectedLocation?.services?.catering === 'open';
+    // Order questions go to the kitchen taking the order (the general email
+    // is for business inquiries): the selected location, or else the first
+    // ordering location with a phone. No card until one has a number.
+    const orderHelpLocation = (takingOrders && selectedLocation.phone)
+        ? selectedLocation
+        : orderingLocations.find((location) => location.phone) ?? null;
 
     useDocumentHead(PAGE_META.pickup);
 
@@ -61,15 +80,16 @@ const Pickup = () => {
                     <h1 className="mt-5 max-w-4xl font-serif text-5xl font-bold leading-tight text-white md:text-6xl">
                         Order your 5Spice favorites.
                     </h1>
-                    <p className="mt-5 max-w-2xl text-lg leading-8 text-white/68">
-                        Choose a location to see how to order.
-                    </p>
-
-                    {visibleLocations.length > 1 && (
-                        <div className="mt-7 inline-flex flex-wrap items-center gap-3 border border-brand-gold-deep/30 bg-ink-800 px-5 py-4">
-                            <span className="text-sm font-semibold uppercase tracking-[0.14em] text-white/70">Ordering from:</span>
-                            <LocationSwitcher locations={visibleLocations} selectedSlug={selectedSlug} onSelect={selectLocation} />
-                        </div>
+                    {showSelector && (
+                        <>
+                            <p className="mt-5 max-w-2xl text-lg leading-8 text-white/68">
+                                Choose a location to see how to order.
+                            </p>
+                            <div className="mt-7 inline-flex flex-wrap items-center gap-3 border border-brand-gold-deep/30 bg-ink-800 px-5 py-4">
+                                <span className="text-sm font-semibold uppercase tracking-[0.14em] text-white/70">Ordering from:</span>
+                                <LocationSwitcher locations={choices} selectedSlug={selectedLocation?.slug} onSelect={selectLocation} />
+                            </div>
+                        </>
                     )}
                 </div>
             </section>
@@ -127,7 +147,7 @@ const Pickup = () => {
                                             ? (selectedLocation.phone ? 'Prefer to order by phone? Give us a call.' : '')
                                             : (selectedLocation.phone
                                                 ? 'Call to place your order. Online ordering through partner apps is coming soon.'
-                                                : `Online ordering through partner apps is coming soon. Email ${CONTACT.email} with questions in the meantime.`))
+                                                : 'Online ordering through partner apps is coming soon.'))
                                         : `Dine-in and take-out are coming soon to ${selectedLocation.shortName}.${cateringNow ? ' Catering is available for weddings, family celebrations, and corporate events.' : ''}`}
                                 </p>
                                 <div className="mt-5 flex flex-wrap gap-3">
@@ -154,7 +174,13 @@ const Pickup = () => {
                         </div>
                     )}
 
-                    <div className="mt-8 grid gap-5 md:grid-cols-2">
+                    {upcomingKitchens.map((location) => (
+                        <p key={location.slug} className="mt-5 max-w-2xl text-sm leading-7 text-white/58">
+                            {getLocationLabel(location)} · {location.openingText}. Ordering there begins when it opens.
+                        </p>
+                    ))}
+
+                    <div className={`mt-8 grid gap-5 ${orderHelpLocation ? 'md:grid-cols-2' : ''}`}>
                         <Link to="/catering" className="group border border-brand-gold-deep/25 bg-ink-850 p-7 transition-colors hover:border-brand-gold/50">
                             <HandHeart className="mb-4 text-brand-gold" size={28} strokeWidth={1.4} aria-hidden="true" />
                             <h2 className="font-serif text-2xl font-semibold text-white">Ordering for an event?</h2>
@@ -163,14 +189,17 @@ const Pickup = () => {
                                 Explore Catering <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                             </span>
                         </Link>
-                        <a href={`mailto:${CONTACT.email}?subject=5Spice%20Order%20Question`} className="group border border-brand-gold-deep/25 bg-ink-850 p-7 transition-colors hover:border-brand-gold/50">
-                            <Mail className="mb-4 text-brand-gold" size={28} strokeWidth={1.4} aria-hidden="true" />
-                            <h2 className="font-serif text-2xl font-semibold text-white">Questions about an order?</h2>
-                            <p className="mt-3 text-sm leading-7 text-white/58">{CONTACT.email}</p>
-                            <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-gold">
-                                Email Us <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                            </span>
-                        </a>
+                        {orderHelpLocation && (
+                            <a href={toTelHref(orderHelpLocation.phone)} className="group border border-brand-gold-deep/25 bg-ink-850 p-7 transition-colors hover:border-brand-gold/50">
+                                <Phone className="mb-4 text-brand-gold" size={28} strokeWidth={1.4} aria-hidden="true" />
+                                <h2 className="font-serif text-2xl font-semibold text-white">Questions about an order?</h2>
+                                <p className="mt-3 text-sm leading-7 text-white/58">Contact our kitchen directly for assistance.</p>
+                                <p className="mt-1 text-sm font-semibold text-white/80">{orderHelpLocation.phone}</p>
+                                <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-gold">
+                                    Call Us <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                </span>
+                            </a>
+                        )}
                     </div>
                 </div>
             </section>

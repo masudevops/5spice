@@ -60,20 +60,38 @@ These block accurate content. Nothing on the site is invented in the meantime.
   `www.5spicemarket.com` serve the site. Consider redirecting `www` to the root
   domain, which the sitemap already uses.
 - [ ] **Food photos** (Owners provide photos, then Dev). Real photos only, never
-  stock or AI.
-  - Kitchen page: turn the three highlight cards into 3–6 signature dish photos
-    (name plus optional origin tag; no prices until the menu is final).
-  - Catering page: 3–4 tray, buffet, or event photos near the quote button.
-    Check with Marketing first, because the original brief said no photos.
-  - Homepage: optional single row of 3–4 dishes, later.
-  - Format: `.webp`, about 1200 px wide, 4:3, under 200 KB, placed in
-    `client/public/images/dishes/`. Listed in one data file, and each section
-    stays hidden until it has photos.
+  stock or AI. Phase 1 (2026-12-30) uses 5Spice's own photos already in the
+  repo: Kacchi in the homepage hero, five signature dishes on the homepage,
+  Kitchen and Murphy pages, menu thumbnails, and the Tehari trays on the
+  Catering page (`client/src/data/photos.js`). Still wanted:
+  - Larger originals of Shahi Morog Pulao, Shorshe Ilish, Chicken Makbus and
+    Bhuna Khichuri (the current ones are small, so they show at 600 px only).
+  - Photos for Kala Bhuna, Fuchka, Royal Bengal Chai, the market departments,
+    and the Murphy dining room or storefront.
+  - Format: `.webp`, 4:3, 600 px and about 1200 px wide, under 200 KB, in
+    `client/public/images/dishes/`, then one line in `data/photos.js`.
   - Get consent before using photos that show guests.
-- [ ] **Working automated tests** (Dev, needs approval). `npm test` can't run:
-  `@playwright/test` isn't installed and the existing specs in `client/e2e`
-  are out of date. Add the package as a dev dependency and rewrite a small set
-  of tests covering each route, location status, links, and both site modes.
+- [x] **Working automated tests** (2026-12-30). `@playwright/test` added and
+  `client/e2e/site.spec.js` rewritten for the live site; CI runs it before
+  every deploy (see `TESTING.md`). Coming-soon mode isn't covered.
+- [ ] **Full-page pre-rendering** (Dev, future; evaluated 2026-12-30). Today
+  every public page's HTML already carries its own title, description,
+  canonical link and share image, and location pages carry their JSON-LD
+  (written at build time by `vite.config.js`). The page body itself is still
+  rendered by JavaScript; Google handles that, some other crawlers don't.
+  Rendering the body at build time is possible with the current stack
+  (a `vite build --ssr` entry plus `react-dom/static`, no new packages), but
+  it was deferred because it isn't lightweight here:
+  - To avoid a flash of empty page, the client must hydrate (`hydrateRoot`)
+    instead of rendering fresh, and preload the page's lazy chunk first.
+  - Time-based content (the opening countdown, campaign phases, "today's"
+    specials) and the saved location choice differ between build time and
+    visit time, causing hydration mismatches unless each is deferred to the
+    client.
+  - The router and the few `window`/`localStorage` reads need a server-safe
+    path.
+  Revisit if Search Console shows pages indexed without their content, or
+  when moving to a framework with built-in static generation.
 - [ ] **Social share preview** (Dev). Each page now has its own title,
   description, and preview image in shared links (2026-12-03,
   `config/pageMeta.js`). Check them on Facebook (Sharing Debugger) and
@@ -146,6 +164,16 @@ Tehari, the rest temporary stock photos, shown live by the owner's decision.
 - [ ] **Phase 2: in-house ordering** (Owners/Dev). Pickup and nearby delivery
   with a minimum order. Ordering links are kept in one place, so they can be
   swapped later.
+- [ ] **Ask 5Spice with AI** (Owners/Dev, optional). Today the help widget
+  (`client/src/components/assistant/`) answers nine set questions from the
+  site's own data, entirely in the browser, at no cost. To add free-form AI
+  answers later: write a second responder with the same `respond()` shape as
+  `faqResponder.js` that calls a small server endpoint (e.g. an Azure
+  Function holding the API key, never the browser), keep the set answers as
+  the first try and the fallback, and pass the site data as context. The
+  chat window doesn't change. Needs: a model choice and monthly cost cap,
+  the CSP `connect-src` updated for the endpoint, rate limiting, and the
+  window's "Not a live chat" note reworded to say answers are AI-generated.
 
 ---
 

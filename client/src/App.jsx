@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Layout from './components/Layout';
 import { SelectedLocationProvider } from './hooks/useSelectedLocation';
+import { getDefaultMenuLocation } from './data/locations';
 import Landing from './pages/Landing';
 
 // The homepage ships in the main bundle; every other page loads on demand.
@@ -41,6 +42,13 @@ const CateringMenu = lazyPage(() => import('./pages/CateringMenu'));
 const NotFound = lazyPage(() => import('./pages/NotFound'));
 const TvMenu = lazyPage(() => import('./pages/TvMenu'));
 
+// /menu: a short address for printed material and social bios. It goes to
+// the first public menu (Murphy's), which stays the canonical URL.
+const MenuRedirect = () => {
+  const location = getDefaultMenuLocation();
+  return <Navigate to={location ? `/locations/${location.slug}/menu` : '/locations'} replace />;
+};
+
 // Header, footer, and page container for every website page.
 const SiteLayout = () => (
   <Layout>
@@ -63,6 +71,7 @@ function App() {
             <Route path="/market" element={<Market />} />
             <Route path="/kitchen" element={<Kitchen />} />
             <Route path="/cafe" element={<Navigate to="/kitchen" replace />} />
+            <Route path="/menu" element={<MenuRedirect />} />
             <Route path="/sales" element={<Sales />} />
             <Route path="/catering" element={<Catering />} />
             <Route path="/catering/menu" element={<CateringMenu />} />

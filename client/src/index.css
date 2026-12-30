@@ -158,6 +158,30 @@
     }
   }
 
+  /* Bengali heritage band: a nakshi kantha style stitch of gold lattice with
+     alternating green and orange dots (the logo's colors), used under
+     story and catering headings. Decorative only (aria-hidden). */
+  .heritage-band {
+    height: 18px;
+    background:
+      radial-gradient(circle at 9px 9px, rgb(var(--color-green)) 0 3px, transparent 3.5px) 0 0 / 36px 18px,
+      radial-gradient(circle at 27px 9px, rgb(var(--color-orange)) 0 2.5px, transparent 3px) 0 0 / 36px 18px,
+      linear-gradient(45deg, transparent 46%, rgb(var(--color-gold) / 0.7) 46% 54%, transparent 54%) 0 0 / 18px 18px,
+      linear-gradient(-45deg, transparent 46%, rgb(var(--color-gold) / 0.7) 46% 54%, transparent 54%) 0 0 / 18px 18px;
+  }
+
+  /* Small dropdown panels (location switcher) dropping into place. */
+  .animate-drop-in {
+    animation: dropIn 0.16s ease-out;
+  }
+
+  @keyframes dropIn {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
   /* TV promo slides fading in (src/components/tv/PromoBoard.jsx). */
   .tv-fade {
     animation: tvFade 1.2s ease-in-out backwards;
@@ -170,7 +194,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .tv-fade {
+    .tv-fade,
+    .animate-drop-in {
       animation: none;
     }
 

@@ -2,6 +2,7 @@ import React from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ScrollToTop from './ScrollToTop';
+import AskFiveSpice from './assistant/AskFiveSpice';
 import { isComingSoonMode } from '../config/site';
 
 // Moves keyboard focus to the page content. Handled in JS rather than as a
@@ -30,6 +31,8 @@ const Layout = ({ children }) => {
                 {children}
             </main>
             {!isComingSoonMode && <Footer />}
+            {/* Website pages only: the TV menu boards don't use this layout. */}
+            {!isComingSoonMode && <AskFiveSpice />}
         </div>
     );
 };

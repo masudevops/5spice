@@ -56,7 +56,7 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 - Accessible: semantic headings, alt text, sufficient contrast for gold-on-dark, and keyboard-usable controls.
   - Tap targets on phones: at least 44px tall for buttons and nav; small text links get padding or the `.tap-area` utility (bigger hit area, same look).
   - Keep the gold focus ring. Don't remove the "Skip to content" link, the mobile menu's keyboard handling (focus inside, Escape closes), or the scroll fix that keeps focus clear of the sticky header and bottom bar (`Navbar.jsx`).
-  - Respect `prefers-reduced-motion` for new animations (CSS media query, or framer-motion's `MotionConfig reducedMotion="user"`).
+  - Respect `prefers-reduced-motion` for new animations (CSS media query or Tailwind's `motion-reduce:`).
 - Performance: pages other than the homepage load on demand (`React.lazy` in `App.jsx`). The header, footer, and landing logo use `brand-logo-wide.webp`, a resized copy of the official PNG; regenerate it if the logo changes. The Bengali font is trimmed to the letters used in `src/` automatically at build time (`vite.config.js`).
 - Do not restyle existing pages unless the task asks for it.
 
@@ -89,6 +89,7 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 - Deployed on **Azure Static Web Apps (Free plan, Standard later)** since 2026-10-24: resource `swa-5spice-web` in resource group `rg-5spice-web`, subscription `5Spice-Production`. DNS is on Cloudflare (`@` and `www` CNAMEs to the Azure address, DNS only). See `DEPLOYMENT.md` and `infra/README.md`.
 - Deploys: `.github/workflows/azure-static-web-apps.yml` (merging to `main` deploys; PRs get preview URLs). Production site mode is the GitHub repo variable `VITE_APP_SITE_MODE`. Routing fallback and headers: `client/public/staticwebapp.config.json`.
 - Vercel (the old host) was removed on 2026-12-05; Azure is the only host.
+- Security headers (CSP, HSTS, frame-ancestors, Permissions-Policy) are in `client/public/staticwebapp.config.json` (`globalHeaders`). A new third-party script, font, or image host must be added to the CSP there.
 - Keep the app **portable**: avoid Vercel-only services (Vercel KV, Edge Config, Vercel-specific middleware features) unless they are wrapped behind an abstraction and documented.
 - No secrets in the repo. Document every environment variable in `.env.example`.
 - Prefer static generation where possible: it's cheaper, faster, and portable.
@@ -99,13 +100,15 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 
 > **Claude: on your first session, inspect the repo and fill in this section, then keep it current.**
 
-- Framework / version: **React 19.2 + Vite 7** (client-side rendered SPA — no SSR/SSG; the build only copies `index.html` per public page with that page's meta tags for link previews). There is no backend (an unused legacy Express `server/` was removed on 2026-10-23; it's in git history if phase 2 needs a starting point).
+- Framework / version: **React 19.3 + Vite 7** (client-side rendered SPA — no SSR/SSG; the build only copies `index.html` per public page with that page's meta tags for link previews). There is no backend (an unused legacy Express `server/` was removed on 2026-10-23; it's in git history if phase 2 needs a starting point).
 - Language: JavaScript (JSX). No TypeScript (no `.ts`/`.tsx` files; `@types/react` is dev-only tooling).
 - Styling approach: Tailwind CSS 3.4 (utility classes) + brand color tokens as CSS custom properties in `src/index.css` (`--color-gold`, `--color-green`, `--color-ink-900`, …), exposed in `tailwind.config.js` as `brand-*` / `ink-*`. Some hand-written CSS in `index.css`.
 - Package manager: npm, in `client/` (its own `package.json` and lockfile).
 - Dev command: `cd client && npm run dev` (Vite dev server).
 - Build command: `cd client && npm run build` → outputs `client/dist` (static files, deployed as-is).
-- Lint / typecheck / test commands: `cd client && npm run lint` (ESLint flat config, `eslint.config.js`). No typecheck script (plain JS). `cd client && npm test` is meant to run Playwright e2e specs in `client/e2e`, but it's currently broken: `@playwright/test` isn't installed and the specs are stale (see `TESTING.md`).
+- Lint / typecheck / test commands: `cd client && npm run lint` (ESLint flat config, `eslint.config.js`). No typecheck script (plain JS). `cd client && npm run build && npm test` runs the Playwright e2e specs in `client/e2e` against the build (see `TESTING.md`); CI runs them before every deploy.
+- Navigation is by business (2026-12-30): Kitchen · Market · Menu · Catering · Locations · About Us, built from location data (`Navbar.jsx`). Menu goes to the first public menu; `/menu` redirects there. Phones get a bottom action bar (Menu · Directions · Call · Catering) for the first open location.
+- Design (Dhaka Nights, 2026-12-30): shared pieces in `client/src/components/ui/` (`styles.js` for button/heading classes, `index.jsx` for `PageHeader`, `Eyebrow`, `SpiceDots`, `HeritageBand`, `DishImage`). Food photos are 5Spice's own only, listed in `client/src/data/photos.js`; `framer-motion` was removed (CSS animations only).
 - Key folders and what they contain:
   - `client/src/pages/` — one component per route (Landing, Market, Kitchen, Sales, Catering, Pickup, About, Contact, Locations, LocationDetail, LocationMenu, CateringMenu, TvMenu, NotFound).
   - In-store TV screens: `/tv/:slug/:screen` (e.g. `/tv/murphy/1`) render outside the site layout, are unlisted and `noindex`. Murphy: TVs 1–3 text-only menus, TVs 4–7 promo slideshows (TV 7: Soft & Grand Opening celebration, switched off by hand) (campaigns with on/off flags and America/Chicago schedules; TV 5 shows the weekly specials from `data/menus/murphy-specials.js`). Config in `client/src/data/tv/` (screens, promotions, media kept apart from menu data); see `docs/TV-MENU-BOARDS.md`. Never invent promotions, discounts, or prices for them.
