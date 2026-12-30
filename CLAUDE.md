@@ -28,7 +28,7 @@ The site is in a **pre-launch, minimal phase**. Its job right now is to:
 
 **Catering email:** catering requests go to catering@5spicemarket.com.
 
-**Catering menu & ordering:** `/catering/menu` lists catering's own dishes; its tray prices are hidden on the website since 2026-12-27 (owners), `showPrices: false` (`client/src/data/menus/catering.js`, fully separate from the restaurant menu, weekly specials, and TVs; `showPrices: false` hides prices). The website takes no orders or inquiry forms: customers call or email (Call to Order shows once `CATERING_PHONE` is set in `config/site.js`; Email Us; Request a Custom Quote opens a prefilled email). Don't add carts, quantity pickers, calculators, forms, or checkout.
+**Catering menu & ordering:** `/catering/menu` lists catering's own dishes; its tray prices are hidden on the website since 2026-12-27 (owners), `showPrices: false` (`client/src/data/menus/catering.js`, fully separate from the restaurant menu, weekly specials, and TVs; `showPrices: false` hides prices). The website takes no orders or inquiry forms: customers call or email (Call to Order: `CATERING_PHONE` in `config/site.js`, (972) 244-3787; Email Us; Request a Custom Quote opens a prefilled email). Don't add carts, quantity pickers, calculators, forms, or checkout.
 
 ---
 
