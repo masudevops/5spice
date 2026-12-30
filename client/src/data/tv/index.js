@@ -10,7 +10,8 @@ const TV_BY_LOCATION = {
 
 // A TV screen ready to render, or null if it isn't set up. Always has
 // { location, type, title, preview }, plus by type (see tv/murphy.js):
-//   menu      columns: [[{ title, items }]]
+//   menu      columns: [[{ title, items }]] (title null: continues the
+//             list before it, so no heading)
 //   promo     campaigns, fallback: [{ enabled, schedule, slides: [{ ..., dish, dishes, media }] }]
 // Unknown dish ids are skipped so a typo can't break a board. `preview`
 // (layout previews only) includes `sample` campaigns; the live TVs don't.
@@ -35,12 +36,14 @@ export const getTvScreen = (locationSlug, screenNumber, { preview = false } = {}
             if (section.itemIds) return section.itemIds.filter((id) => onMenu.has(id));
             const category = menu?.categories.find((entry) => entry.name === section.category);
             const source = section.group ? category?.groups.find((group) => group.name === section.group) : category;
-            return source?.items.map((item) => item.id) ?? [];
+            const ids = source?.items.map((item) => item.id) ?? [];
+            return section.slice ? ids.slice(...section.slice) : ids;
         };
         return {
             ...base,
             columns: screen.columns.map((sections) => sections.map((section) => ({
-                title: section.title ?? section.group ?? section.category,
+                // A `continued` section carries on the list above it with no heading.
+                title: section.continued ? null : section.title ?? section.group ?? section.category,
                 items: dishes(sectionIds(section)),
             }))),
         };

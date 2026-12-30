@@ -354,6 +354,15 @@ test.describe('TV menu boards', () => {
         });
     }
 
+    test('TV 2 and TV 3 show every dish (nothing cut off)', async ({ page }, testInfo) => {
+        test.skip(isPhone(testInfo), 'TV');
+        await page.goto('/tv/murphy/2');
+        for (const name of ['Shutki Bharta', 'Desserts', 'Gulab Jamun (6 pcs)']) await expect(page.getByText(name, { exact: true })).toBeVisible();
+        await page.goto('/tv/murphy/3');
+        for (const name of ['Fuchka (6 pcs)', 'Shami Kabab', 'Jhal Muri', 'Drinks & Beverages', 'Sparkling Water']) await expect(page.getByText(name, { exact: true })).toBeVisible();
+        await expect(page.getByText('Desserts', { exact: true })).toHaveCount(0);
+    });
+
     test('TV 7 shows the opening offer and the Google review QR', async ({ page }, testInfo) => {
         test.skip(isPhone(testInfo), 'TV');
         // Runs while the celebration is switched on (promotions.js).
