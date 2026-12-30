@@ -10,6 +10,10 @@ const DOT_COLORS = ['bg-brand-gold', 'bg-brand-green', 'bg-brand-gold', 'bg-bran
 // dish makes the photo rotate. An optional Google review QR sits bottom
 // right, and the fine print and banner narrow to make room for it. All
 // wording comes from promotions.js.
+// This board lists dishes without the menu's quantities ("Fuchka (6 pcs)"
+// shows as "Fuchka"), owner's choice (2026-12-30).
+const withoutQuantity = (name) => name.replace(/\s*\(\d+\s*pcs?\)$/i, '');
+
 const OpeningOffer = ({ slide, logo, location }) => {
     const { dish, dishes, moreDishes, media, eyebrow, headline, offer, offerWord, offerNote, offerWhen, dates, hours, listTitle, moreTitle, banner, finePrint, review, dishNotes } = slide;
     const [offerValue, offerUnit] = offer?.match(/^(\d+)(\D*)$/)?.slice(1) ?? [offer, ''];
@@ -72,13 +76,13 @@ const OpeningOffer = ({ slide, logo, location }) => {
             </div>
 
             {(dishes.length > 0 || moreDishes.length > 0) && (
-                <div className="absolute right-20 top-[214px] w-[860px] border-t-4 border-brand-gold bg-ink-900/85 px-9 pb-6 pt-6">
+                <div className="absolute right-20 top-[150px] w-[860px] border-t-4 border-brand-gold bg-ink-900/85 px-9 pb-4 pt-5">
                     {listTitle && <p className="mb-2 font-serif text-[40px] italic leading-none text-brand-gold">{listTitle}</p>}
                     <ul>
                         {dishes.map((item) => (
-                            <li key={item.id} className={`border-l-[6px] py-2 pl-5 ${item.id === dish?.id ? 'border-brand-green' : 'border-transparent'}`}>
+                            <li key={item.id} className={`border-l-[6px] py-1.5 pl-5 ${item.id === dish?.id ? 'border-brand-green' : 'border-transparent'}`}>
                                 <div className="flex items-baseline justify-between gap-5">
-                                    <span className="font-serif text-[46px] font-bold leading-tight text-white">{item.name}</span>
+                                    <span className="font-serif text-[44px] font-bold leading-tight text-white">{withoutQuantity(item.name)}</span>
                                     <Price price={item.price} className="text-[42px]" />
                                 </div>
                                 {dishNotes?.[item.id] && <p className="text-[26px] font-semibold leading-tight text-brand-cream/85">{dishNotes[item.id]}</p>}
@@ -88,13 +92,13 @@ const OpeningOffer = ({ slide, logo, location }) => {
                     {moreDishes.length > 0 && (
                         <>
                             {moreTitle && (
-                                <p className="mb-1 mt-4 border-t border-brand-gold-deep/45 pt-4 text-[24px] font-semibold uppercase tracking-[0.16em] text-brand-cream/80">{moreTitle}</p>
+                                <p className="mb-0 mt-3 border-t border-brand-gold-deep/45 pt-3 text-[24px] font-semibold uppercase tracking-[0.16em] text-brand-cream/80">{moreTitle}</p>
                             )}
                             <ul className="grid grid-cols-2 gap-x-10">
                                 {moreDishes.map((item) => (
-                                    <li key={item.id} className="flex items-baseline justify-between gap-4 py-2">
-                                        <span className="whitespace-nowrap text-[32px] font-semibold text-brand-cream">{item.name}</span>
-                                        <Price price={item.price} className="text-[30px]" />
+                                    <li key={item.id} className="flex items-baseline justify-between gap-4 py-1">
+                                        <span className="whitespace-nowrap text-[30px] font-semibold text-brand-cream">{withoutQuantity(item.name)}</span>
+                                        <Price price={item.price} className="text-[28px]" />
                                     </li>
                                 ))}
                             </ul>

@@ -18,7 +18,7 @@ export const murphyMenu = {
         'chicken-roast': { name: 'Bengali Wedding Chicken Roast', aliases: ['royal bengal chicken roast', 'roast'] },
         'beef-kala-bhuna': { name: 'Chatgaiya Beef Kala Bhuna', aliases: ['chittagong', 'chatgaiyya', 'kala bhuna'] },
         // Borhani & fried eggs: owners' opening flyer, 2026-12-29.
-        'mutton-kachchi': { name: 'Dhakai Kacchi Biriyani', description: 'Mutton and rice layered and slow-cooked. Comes with Borhani & Fried Eggs.', aliases: ['kachchi', 'kacchi', 'mutton', 'goat', 'borhani'] },
+        'mutton-kachchi': { name: 'Dhakai Kacchi Biriyani', description: 'Mutton and rice layered and slow-cooked. Comes with Borhani.', aliases: ['kachchi', 'kacchi', 'mutton', 'goat', 'borhani'] },
         'mutton-haji-biryani': { name: 'Old Dhaka Haji Biriyani', aliases: ['haji', 'mutton', 'goat'] },
         'basmati-rice': { name: 'Plain Basmati Rice' },
         'plain-polao': { name: 'Plain Pulao', aliases: ['polao', 'pilaf'] },
@@ -32,8 +32,8 @@ export const murphyMenu = {
         { name: 'Curries', itemIds: ['chicken-curry', 'beef-curry', 'fish-curry', 'mixed-vegetables', 'dal', 'fish-fry'] },
         { name: 'Breakfast', itemIds: ['paratha-roti', 'dim-bhaji', 'aloo-bhaji', 'mixed-vegetables', 'dal-gosht', 'beef-paya', 'halwa'] },
         { name: 'Traditional Bharta', itemIds: ['aloo-bharta', 'dal-bharta', 'begun-bharta', 'shutki-bharta'] },
-        { name: 'Street Food & Snacks', itemIds: ['fuchka', 'samusa', 'chotpoti', 'mughlai-porota', 'haleem', 'piaju', 'chola', 'chicken-lollipop', 'shami-kabab', 'jhal-muri'] },
-        { name: 'Desserts', itemIds: ['firni', 'rosh-malai', 'balushahi'] },
+        { name: 'Street Food & Snacks', itemIds: ['fuchka', 'chicken-samusa', 'vegetable-samusa', 'chotpoti', 'mughlai-porota', 'haleem', 'piaju', 'chola', 'chicken-lollipop', 'shami-kabab', 'jhal-muri'] },
+        { name: 'Desserts', itemIds: ['firni', 'rosh-malai', 'balushahi', 'gulab-jamun'] },
         { name: 'Drinks & Beverages', itemIds: ['special-chai', 'mango-lassi', 'borhani', 'soda', 'bottled-soda-large', 'bottled-soda-small', 'water', 'sparkling-water'] },
     ],
 };
