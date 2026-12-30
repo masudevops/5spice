@@ -59,6 +59,31 @@ jobs:
           VITE_CF_ANALYTICS_TOKEN: ${{ vars.VITE_CF_ANALYTICS_TOKEN }}
         run: npm run build
 
+      # Fails on high or critical advisories in what ships to visitors
+      # (build tools are checked by `npm audit` locally, not here).
+      - name: Audit dependencies
+        working-directory: client
+        run: npm audit --omit=dev --audit-level=high
+
+      # End-to-end tests (client/e2e) against the build above: every public
+      # page, navigation, locations, menu, catering, and TVs 1–7. A failure
+      # stops the deploy.
+      - name: Install test browser
+        working-directory: client
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        working-directory: client
+        run: npm test
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: client/test-results/
+          retention-days: 7
+
       - name: Deploy
         uses: Azure/static-web-apps-deploy@v1
         with:

@@ -68,10 +68,15 @@ export const useDocumentHead = ({ title, description, path, image, jsonLd, noind
         setMetaTag('property', 'twitter:image', imageUrl);
         setRobotsTag(noindex);
 
+        // The build writes a location's JSON-LD into its HTML (vite.config.js);
+        // drop that copy so a page never carries two, or a stale one after
+        // navigating away.
+        document.head.querySelectorAll('script[data-page-jsonld]').forEach((el) => el.remove());
         let script;
         if (jsonLdString) {
             script = document.createElement('script');
             script.type = 'application/ld+json';
+            script.dataset.pageJsonld = '';
             script.text = jsonLdString;
             document.head.appendChild(script);
         }

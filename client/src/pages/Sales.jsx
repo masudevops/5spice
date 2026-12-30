@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BadgePercent, CalendarDays, Facebook, Instagram, Sparkles } from 'lucide-react';
 import clsx from 'clsx';
 import { SOCIAL_LINKS } from '../config/site';
@@ -34,7 +35,9 @@ const Sales = () => {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(229,57,53,0.14),transparent_34%),linear-gradient(135deg,rgb(var(--color-ink-900)),rgb(var(--color-ink-750)))]" />
                 <div className="relative mx-auto max-w-7xl">
                     <BadgePercent className="mb-5 text-brand-gold" size={34} strokeWidth={1.4} />
-                    <p className="text-xs font-semibold uppercase tracking-[0.32em] text-brand-gold">Weekly Deals</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.26em] text-brand-gold">
+                        <Link to="/market" className="tap-area underline decoration-brand-gold-deep/50 underline-offset-4 hover:text-white">5Spice Market</Link> · Weekly Deals
+                    </p>
                     <h1 className="mt-5 max-w-4xl font-serif text-5xl font-bold leading-tight text-white md:text-6xl">Fresh finds and family favorites every week.</h1>
                     <p className="mt-5 max-w-2xl text-lg leading-8 text-white/68">
                         Weekly grocery deals from {dealLocations.map(getLocationLabel).join(' and ') || '5Spice Market & Kitchen'}.

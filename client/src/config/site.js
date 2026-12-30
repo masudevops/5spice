@@ -174,7 +174,7 @@ export const OFFERINGS = [
     {
         title: 'Premium Halal Market',
         shortTitle: 'Halal Market',
-        text: 'Coming to Plano in mid 2027: Zabiha halal meat, fresh seafood, farm-fresh produce, and specialty groceries under one roof.',
+        text: 'Zabiha halal meat, fresh seafood, farm-fresh produce, and specialty groceries under one roof.',
     },
     {
         title: 'Authentic Bangladeshi Kitchen',

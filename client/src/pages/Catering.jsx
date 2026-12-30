@@ -5,6 +5,8 @@ import { CATERING_EMAIL, PHONE_TO_BE_UPDATED } from '../config/site';
 import { getCateringOpenLocations, getVisibleLocations } from '../data/locations';
 import { getCateringMenu } from '../data/menus';
 import CateringContactButtons from '../components/CateringContactButtons';
+import { HeritageBand } from '../components/ui';
+import { CATERING_PHOTO } from '../data/photos';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { PAGE_META } from '../config/pageMeta';
 import CateringMetrics from '../components/CateringMetrics';
@@ -50,10 +52,21 @@ const Catering = () => {
 
     return (
         <div className="min-h-screen bg-ink-900 text-brand-cream">
-            <section className="relative overflow-hidden px-5 py-16 sm:px-8 lg:px-12">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(var(--color-gold-deep)/0.14),transparent_34%),linear-gradient(135deg,rgb(var(--color-ink-900)),rgb(var(--color-ink-750)))]" />
+            {/* Hero: 5Spice's own catering trays behind a dark gradient. */}
+            <section className="relative isolate overflow-hidden px-5 py-16 sm:px-8 md:py-24 lg:px-12">
+                <img
+                    src={CATERING_PHOTO.src}
+                    srcSet={CATERING_PHOTO.srcSet}
+                    sizes="100vw"
+                    width={CATERING_PHOTO.width}
+                    height={CATERING_PHOTO.height}
+                    alt=""
+                    fetchPriority="high"
+                    className="absolute inset-0 -z-20 h-full w-full object-cover object-right"
+                />
+                <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(var(--color-ink-900)/0.96)_0%,rgb(var(--color-ink-900)/0.85)_50%,rgb(var(--color-ink-900)/0.35)_100%)] max-md:bg-[rgb(var(--color-ink-900)/0.86)]" aria-hidden="true" />
                 <div className="relative mx-auto max-w-7xl">
-                    <p className="text-xs font-semibold uppercase tracking-[0.32em] text-brand-gold">Halal Bangladeshi Catering</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.26em] text-brand-gold">5Spice Catering · Halal Bangladeshi Catering</p>
                     <h1 className="mt-5 max-w-4xl font-serif text-5xl font-bold leading-tight text-white md:text-6xl">Authentic Bangladeshi Flavors, Made for Every Occasion.</h1>
                     <p className="mt-5 max-w-2xl text-lg leading-8 text-white/68">
                         From weddings and family celebrations to corporate lunches and community gatherings, enjoy authentic Bangladeshi and South Asian halal cuisine, freshly prepared with care.
@@ -74,6 +87,7 @@ const Catering = () => {
                     )}
                 </div>
             </section>
+            <HeritageBand className="mb-14" />
 
             <section className="px-5 pb-20 sm:px-8 lg:px-12">
                 <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.95fr_1.05fr]">
@@ -103,6 +117,7 @@ const Catering = () => {
                         <p className="mt-4 leading-7 text-white/62">
                             From intimate family gatherings to grand celebrations, we'll help create a catering menu tailored to your occasion, preferences, and budget. Call or email our catering team to place an order, confirm availability, or request a custom quote.
                         </p>
+                        {cateringMetrics.length > 0 && <CateringMetrics metrics={cateringMetrics} className="mt-6" />}
                         <CateringContactButtons className="mt-7" />
                         {showCateringMenu && (
                             <Link to="/catering/menu" className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold uppercase tracking-[0.16em] text-brand-gold underline decoration-brand-gold-deep/40 underline-offset-4 transition-colors hover:text-white">
@@ -146,7 +161,6 @@ const Catering = () => {
                             <p className="mt-4 leading-7 text-white/62">
                                 We're honored to cater family gatherings, community celebrations, and events across Murphy, Plano, and North Texas.
                             </p>
-                            {cateringMetrics.length > 0 && <CateringMetrics metrics={cateringMetrics} className="mt-7" />}
                         </div>
                         <div className="grid gap-4">
                             {cateringLocations.map((location) => (

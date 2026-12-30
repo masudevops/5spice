@@ -1,40 +1,50 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, HandHeart, ShoppingBasket, Utensils } from 'lucide-react';
+import { ArrowRight, MapPin, Navigation } from 'lucide-react';
 import { OFFERINGS } from '../config/site';
-import CateringStats from './CateringStats';
+import CateringMetrics from './CateringMetrics';
+import LocationCard from './LocationCard';
 import OpeningCountdown from './OpeningCountdown';
-import { anyVisibleLocationHasFlag, getLocationLabel, getOrderingLocations, getUpcomingLocations } from '../data/locations';
+import SignatureDishes from './SignatureDishes';
+import { Eyebrow, HeritageBand, SpiceDots } from './ui';
+import { BTN_GHOST, BTN_PRIMARY, CARD, CONTAINER, H2 } from './ui/styles';
+import {
+    getCateringOpenLocations,
+    getDefaultMenuLocation,
+    getKitchenLocations,
+    getMarketLocations,
+    getOpenLocations,
+    getLocationLabel,
+    getVisibleLocations,
+} from '../data/locations';
+import { hasPublicCateringMenu } from '../data/menus';
+import { CATERING_PHOTO, HERO_PHOTO } from '../data/photos';
+import { getCateringMetrics } from '../utils/cateringStats';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { getHomeMeta } from '../config/pageMeta';
 import { MURPHY_GRAND_OPENING } from '../data/campaigns';
 import { useCampaignPhase } from '../hooks/useCampaign';
 
-// The three things 5Spice does, each linking to its page. Market and Kitchen
-// copy is shared with the coming-soon page (OFFERINGS in config/site.js).
-const buildOfferingCards = () => [
-    anyVisibleLocationHasFlag('hasMarket') && { title: OFFERINGS[0].title, text: OFFERINGS[0].text, href: '/market', cta: 'Explore the Market', icon: ShoppingBasket },
-    { title: OFFERINGS[1].title, text: OFFERINGS[1].text, href: '/kitchen', cta: 'Explore the Kitchen', icon: Utensils },
-    { title: 'Catering', text: 'Weddings, family celebrations, corporate events, and community gatherings.', href: '/catering', cta: 'Explore Catering', icon: HandHeart },
-].filter(Boolean);
-
-// Small gold label above a heading. Tighter letter spacing on phones keeps
-// it on one line.
-const eyebrowClass = 'text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold min-[390px]:tracking-[0.2em] sm:tracking-[0.3em]';
-
-// Five dots, one for each spice in পাঁচফোড়ন (same mark as the About page).
-const SpiceDots = ({ className = '' }) => (
-    <div className={`flex items-center justify-center gap-2.5 ${className}`} aria-hidden="true">
-        {['bg-brand-gold', 'bg-brand-green', 'bg-brand-gold', 'bg-brand-green', 'bg-brand-gold'].map((color, index) => (
-            <span key={index} className={`h-1.5 w-1.5 rounded-full ${color}`} />
-        ))}
-    </div>
-);
+// "Murphy (open)", "Plano (Opening Mid 2027)": where an offering is found.
+const whereList = (locations) => locations.map((location) => (
+    <span key={location.slug} className="whitespace-nowrap">
+        <Link to={`/locations/${location.slug}`} className="font-semibold text-brand-cream underline decoration-brand-gold-deep/40 underline-offset-4 hover:text-white">
+            {location.shortName}
+        </Link>{' '}
+        <span className="text-white/55">({location.status === 'open' ? 'open now' : location.openingText})</span>
+    </span>
+)).reduce((out, item, index) => (index ? [...out, ' · ', item] : [item]), []);
 
 const LaunchLanding = () => {
-    const orderingLocations = getOrderingLocations();
-    const upcomingLocations = getUpcomingLocations();
-    const upcomingMarket = upcomingLocations.find((location) => location.flags.hasMarket);
+    // The parent brand leads; the open location (Murphy) gets the hero's
+    // directions and status line, from its data, so the next open location
+    // takes its place unchanged.
+    const featured = getOpenLocations()[0];
+    const menuLocation = getDefaultMenuLocation();
+    const kitchens = getKitchenLocations();
+    const markets = getMarketLocations();
+    const cateringOpen = getCateringOpenLocations().length > 0;
+    const cateringMetrics = getCateringMetrics();
 
     // Grand Opening band above the hero; null (no band) once the campaign ends.
     const openingPhase = useCampaignPhase(MURPHY_GRAND_OPENING);
@@ -43,104 +53,182 @@ const LaunchLanding = () => {
 
     return (
         <div className="relative overflow-hidden bg-ink-900 text-brand-cream">
-            <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_50%_0%,rgb(var(--color-gold-deep)/0.12),transparent_34%),linear-gradient(135deg,rgb(var(--color-ink-900))_0%,rgb(var(--color-ink-750))_56%,rgb(var(--color-ink-900))_100%)]" />
-            <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.045] bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.75)_1px,transparent_0)] [background-size:22px_22px]" />
-
             {openingPhase && <OpeningCountdown campaign={MURPHY_GRAND_OPENING} phase={openingPhase} />}
 
-
-            <section className="relative z-10 px-5 py-9 sm:px-8 sm:py-12 md:py-16 lg:px-12">
-                {/* Centered while there's no imagery. A food & grocery photo slideshow
-                    can go here later (e.g. behind or below the text). */}
-                <div className="mx-auto max-w-7xl">
-                    <div className="animate-fade-in-up text-center">
-                        <SpiceDots />
-                        <p className={`mt-5 sm:mt-6 ${eyebrowClass}`}>
-                            Authentic Halal Bangladeshi Cuisine<span className="hidden sm:inline"> · Halal Grocery</span>
-                        </p>
-                        <h1 className="mx-auto mt-4 max-w-[68rem] sm:mt-5 text-balance font-serif text-[2.125rem] font-bold leading-[1.02] text-white sm:text-6xl xl:text-7xl">
-                            {/* Phrases kept together so lines don't break inside them. */}
-                            Your Neighborhood Destination for <span className="whitespace-nowrap">Halal Groceries &amp;</span>{' '}
-                            <span className="whitespace-nowrap">Authentic Flavors.</span>
+            {/* Hero: 5Spice's own Kacchi photo behind dark gradients, text left. */}
+            <section className="relative isolate flex min-h-[34rem] items-end overflow-hidden sm:min-h-[38rem] lg:min-h-[40rem]" aria-labelledby="hero-heading">
+                <img
+                    src={HERO_PHOTO.src}
+                    srcSet={HERO_PHOTO.srcSet}
+                    sizes="100vw"
+                    width={HERO_PHOTO.width}
+                    height={HERO_PHOTO.height}
+                    alt={HERO_PHOTO.alt}
+                    fetchPriority="high"
+                    className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]"
+                />
+                <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(var(--color-ink-900)/0.95)_0%,rgb(var(--color-ink-900)/0.8)_42%,rgb(var(--color-ink-900)/0.2)_75%),linear-gradient(0deg,rgb(var(--color-ink-900))_0%,rgb(var(--color-ink-900)/0)_50%)] max-md:bg-[linear-gradient(0deg,rgb(var(--color-ink-900))_8%,rgb(var(--color-ink-900)/0.82)_55%,rgb(var(--color-ink-900)/0.45)_100%)]" aria-hidden="true" />
+                <div className={`${CONTAINER} w-full pb-14 pt-24 sm:pb-16 md:pb-20`}>
+                    <div className="max-w-2xl animate-fade-in-up">
+                        <Eyebrow>5Spice Market &amp; Kitchen</Eyebrow>
+                        <h1 id="hero-heading" className="mt-4 text-balance font-serif text-[2.6rem] font-bold leading-[1.03] text-white sm:text-6xl lg:text-7xl">
+                            Authentic Bangladeshi Cuisine.
                         </h1>
-                        <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-white/70 sm:mt-6 sm:text-lg sm:leading-8">
-                            Bringing premium halal meats, fresh seafood, everyday groceries, and authentic Bangladeshi cuisine with South Asian favorites together under one roof.
+                        <p className="mt-3 font-serif text-2xl font-semibold italic text-brand-gold sm:text-3xl">
+                            The taste of home.
                         </p>
-                        <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:justify-center sm:gap-3">
-                            <Link to="/market" className="bg-brand-green px-7 py-3.5 text-center text-sm font-bold uppercase tracking-[0.14em] text-ink-900 sm:py-4 sm:text-base sm:tracking-[0.16em] transition-colors hover:bg-brand-green-light">
-                                Explore the Market
-                            </Link>
-                            <Link to="/locations" className="border border-brand-gold-deep/50 px-7 py-3.5 text-center text-sm font-bold uppercase tracking-[0.14em] text-brand-cream transition-colors hover:border-brand-gold hover:text-brand-gold sm:py-4 sm:text-base sm:tracking-[0.16em]">
-                                Our Locations
-                            </Link>
+                        <p className="mt-5 max-w-xl text-pretty text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
+                            Experience the rich flavors of Bangladesh, alongside select Indian, Pakistani, and Middle Eastern favorites. Proudly serving 100%&nbsp;Zabiha&nbsp;Halal food in North Texas.
+                        </p>
+                        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                            {menuLocation && (
+                                <Link to={`/locations/${menuLocation.slug}/menu`} className={BTN_PRIMARY}>View the Menu</Link>
+                            )}
+                            {featured?.googleMapsUrl && (
+                                <a href={featured.googleMapsUrl} target="_blank" rel="noreferrer" className={BTN_GHOST}>
+                                    <Navigation size={16} aria-hidden="true" /> Get Directions
+                                </a>
+                            )}
+                            {cateringOpen && <Link to="/catering" className={BTN_GHOST}>Catering</Link>}
                         </div>
-                        {upcomingMarket && (
-                            <p className="mt-6 flex items-center justify-center gap-2 text-sm text-brand-gold/90">
-                                <CalendarDays size={16} className="shrink-0" aria-hidden="true" />
-                                {upcomingMarket.shortName} market · {upcomingMarket.openingText}
+                        {/* The open location's status and address; the opening band
+                            shows them while it's up, so they aren't repeated. */}
+                        {featured && !openingPhase && (
+                            <p className="mt-8 flex items-start gap-2 text-sm leading-6 text-white/78">
+                                <MapPin size={16} className="mt-1 shrink-0 text-brand-gold" aria-hidden="true" />
+                                <span>
+                                    <span className="font-semibold text-brand-green">{featured.statusLabel}</span>
+                                    {' · '}
+                                    <Link to={`/locations/${featured.slug}`} className="font-semibold text-white underline decoration-brand-gold-deep/40 underline-offset-4 hover:text-brand-gold">{getLocationLabel(featured)}</Link>
+                                    {' · '}{featured.address.full}
+                                </span>
                             </p>
                         )}
-                        {orderingLocations.map((location) => (
-                            <p key={location.slug} className="mt-6 text-sm text-white/62">
-                                <Utensils size={16} className="mr-2 inline text-brand-green" aria-hidden="true" />
-                                Craving it now?{' '}
-                                <Link to={`/locations/${location.slug}`} className="font-semibold text-brand-gold underline decoration-brand-gold-deep/40 underline-offset-4 hover:text-white">
-                                    {getLocationLabel(location)}
-                                </Link>{' '}
-                                is now serving.
-                            </p>
-                        ))}
                     </div>
                 </div>
             </section>
 
-            <CateringStats />
-
-            <section className="relative z-10 px-5 py-10 sm:px-8 sm:py-12 lg:px-12" aria-labelledby="offerings-heading">
-                <div className="mx-auto max-w-7xl">
-                    <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
-                        <p className={eyebrowClass}>Five spices. One home.</p>
-                        <h2 id="offerings-heading" className="mt-3 text-balance font-serif text-3xl font-semibold sm:mt-4 sm:text-4xl leading-tight text-white md:text-5xl">
-                            Built for grocery runs, family meals, and community gatherings.
-                        </h2>
-                    </div>
-                    <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
-                        {buildOfferingCards().map((card) => {
-                            const Icon = card.icon;
-                            return (
-                                <Link key={card.href} to={card.href} className="group flex flex-col border border-brand-gold-deep/25 bg-ink-800/86 p-6 transition-colors hover:border-brand-gold/60 sm:p-7">
-                                    <Icon className="mb-4 h-7 w-7 text-brand-gold sm:mb-5 sm:h-[30px] sm:w-[30px]" size={30} strokeWidth={1.35} aria-hidden="true" />
-                                    <h3 className="font-serif text-2xl font-semibold text-white">{card.title}</h3>
-                                    <p className="mt-3 flex-1 text-sm leading-7 text-white/62 sm:mt-4">{card.text}</p>
-                                    <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-gold sm:mt-6">
-                                        {card.cta} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
-                                    </span>
-                                </Link>
-                            );
-                        })}
+            {/* Right after the hero: the two businesses under the parent brand,
+                each with where to find it. */}
+            <section className="pb-16 pt-4 sm:pb-20 md:pb-24" aria-labelledby="offerings-heading">
+                <div className={CONTAINER}>
+                    <Eyebrow>{markets.length ? 'Kitchen & Market' : 'Kitchen'}</Eyebrow>
+                    <h2 id="offerings-heading" className={`mt-3 ${H2}`}>
+                        {markets.length ? 'One family name, two ways to shop and eat.' : 'Five spices. One home.'}
+                    </h2>
+                    <div className={`mt-8 grid gap-5 ${markets.length ? 'md:grid-cols-2' : ''}`}>
+                        <article className={`${CARD} flex flex-col p-7 sm:p-8`}>
+                            <Eyebrow>Kitchen</Eyebrow>
+                            <h3 className="mt-3 font-serif text-2xl font-semibold text-white sm:text-3xl">{OFFERINGS[1].title}</h3>
+                            <p className="mt-3 flex-1 leading-7 text-white/65">{OFFERINGS[1].text}</p>
+                            <p className="mt-5 text-sm leading-7"><span className="text-white/55">Where: </span>{whereList(kitchens)}</p>
+                            <div className="mt-6 flex flex-wrap gap-3">
+                                <Link to="/kitchen" className={BTN_PRIMARY}>Explore the Kitchen</Link>
+                                {menuLocation && <Link to={`/locations/${menuLocation.slug}/menu`} className={BTN_GHOST}>Menu</Link>}
+                            </div>
+                        </article>
+                        {markets.length > 0 && (
+                            <article className={`${CARD} flex flex-col p-7 sm:p-8`}>
+                                <Eyebrow>Market</Eyebrow>
+                                <h3 className="mt-3 font-serif text-2xl font-semibold text-white sm:text-3xl">{OFFERINGS[0].title}</h3>
+                                <p className="mt-3 flex-1 leading-7 text-white/65">{OFFERINGS[0].text}</p>
+                                <p className="mt-5 text-sm leading-7"><span className="text-white/55">Where: </span>{whereList(markets)}</p>
+                                <div className="mt-6 flex flex-wrap gap-3">
+                                    <Link to="/market" className={BTN_GHOST}>Explore the Market</Link>
+                                </div>
+                            </article>
+                        )}
                     </div>
                 </div>
             </section>
 
-            <section className="relative z-10 px-5 pb-12 pt-2 sm:px-8 sm:pb-16 sm:pt-4 lg:px-12" aria-labelledby="story-heading">
-                <div className="mx-auto max-w-7xl border-y border-brand-gold-deep/25 bg-ink-850/80 px-6 py-10 text-center sm:py-12 md:px-10 md:py-14">
+            {menuLocation && (
+                <section className="pb-16 sm:pb-20 md:pb-24" aria-labelledby="signatures-heading">
+                    <div className={CONTAINER}>
+                        <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
+                            <div>
+                                <Eyebrow>Our Signatures</Eyebrow>
+                                <h2 id="signatures-heading" className={`mt-3 ${H2}`}>Dishes worth the drive.</h2>
+                            </div>
+                            <Link to={`/locations/${menuLocation.slug}/menu`} className={BTN_GHOST}>
+                                Full Menu <ArrowRight size={16} aria-hidden="true" />
+                            </Link>
+                        </div>
+                        <SignatureDishes locationSlug={menuLocation.slug} />
+                    </div>
+                </section>
+            )}
+
+            {/* Our story, with the Bengali heritage band and type. */}
+            <section className="border-y border-brand-gold-deep/25 bg-ink-850" aria-labelledby="story-heading">
+                <HeritageBand />
+                <div className={`${CONTAINER} py-16 text-center sm:py-20`}>
                     <div className="mx-auto max-w-2xl">
-                        <p className={eyebrowClass}>Our Story</p>
-                        <h2 id="story-heading" className="mt-4 sm:mt-5">
-                            <span lang="bn" className="block font-bengali text-5xl font-semibold leading-[1.35] text-brand-gold sm:text-6xl">
+                        <Eyebrow>Our Story</Eyebrow>
+                        <h2 id="story-heading" className="mt-4">
+                            <span lang="bn" className="block font-bengali-display text-5xl font-semibold leading-[1.35] text-brand-gold sm:text-7xl">
                                 পাঁচফোড়ন
                             </span>
                             <span className="mt-2 block font-serif text-2xl font-semibold text-white sm:text-3xl">The Aroma of Home</span>
                         </h2>
-                        <SpiceDots className="mt-6 sm:mt-7" />
-                        <p className="mt-6 text-pretty text-base leading-7 text-white/70 sm:mt-7 sm:text-lg sm:leading-8">
+                        <SpiceDots className="mt-6 justify-center" />
+                        <p className="mt-6 text-pretty text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
                             Inspired by <span lang="bn" className="font-bengali text-brand-gold">পাঁচফোড়ন</span>, the traditional five-spice blend of Bengali cooking,
                             5Spice was born from a simple idea: to bring the flavors, warmth, and traditions of home closer to our community.
                         </p>
-                        <p className="mt-4 text-pretty text-sm leading-6 text-white/58 sm:text-base sm:leading-7">{OFFERINGS[2].text}</p>
-                        <Link to="/about" className="mt-7 inline-flex min-h-11 items-center gap-2 border border-brand-gold-deep/50 px-7 py-3.5 text-sm font-bold uppercase tracking-[0.14em] sm:mt-8 sm:py-4 sm:text-base sm:tracking-[0.16em] text-brand-cream transition-colors hover:border-brand-gold hover:text-brand-gold">
-                            Read Our Story <ArrowRight size={17} aria-hidden="true" />
+                        <Link to="/about" className={`mt-8 ${BTN_GHOST}`}>
+                            Read Our Story <ArrowRight size={16} aria-hidden="true" />
                         </Link>
+                    </div>
+                </div>
+                <HeritageBand />
+            </section>
+
+            {cateringOpen && (
+                <section className="py-16 sm:py-20 md:py-24" aria-labelledby="catering-heading">
+                    <div className={`${CONTAINER} grid items-center gap-10 md:grid-cols-[1.1fr_1fr] md:gap-14`}>
+                        <div className="aspect-[4/3] overflow-hidden bg-ink-800">
+                            <img
+                                src={CATERING_PHOTO.src}
+                                srcSet={CATERING_PHOTO.srcSet}
+                                sizes="(min-width: 768px) 50vw, 100vw"
+                                width={CATERING_PHOTO.width}
+                                height={CATERING_PHOTO.height}
+                                alt={CATERING_PHOTO.alt}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-full w-full object-cover"
+                            />
+                        </div>
+                        <div>
+                            <Eyebrow>Catering</Eyebrow>
+                            <h2 id="catering-heading" className={`mt-3 ${H2}`}>Feeding weddings, offices and family gatherings.</h2>
+                            <p className="mt-5 leading-7 text-white/70">
+                                Family trays and party platters for weddings, family celebrations, corporate events, and community gatherings. Tell us the date, headcount and dishes, and our catering team will come back with a quote.
+                            </p>
+                            {cateringMetrics.length > 0 && <CateringMetrics metrics={cateringMetrics} className="mt-7" />}
+                            <div className="mt-7 flex flex-wrap gap-3">
+                                <Link to="/catering" className={BTN_PRIMARY}>Plan Your Event</Link>
+                                {hasPublicCateringMenu() && <Link to="/catering/menu" className={BTN_GHOST}>Catering Menu</Link>}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            <section className="pb-16 sm:pb-20 md:pb-24" aria-labelledby="locations-heading">
+                <div className={CONTAINER}>
+                    <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+                        <div>
+                            <Eyebrow>Locations</Eyebrow>
+                            <h2 id="locations-heading" className={`mt-3 ${H2}`}>Visit 5Spice.</h2>
+                        </div>
+                        <Link to="/locations" className={BTN_GHOST}>All Locations <ArrowRight size={16} aria-hidden="true" /></Link>
+                    </div>
+                    <div className="grid gap-5 md:grid-cols-2">
+                        {getVisibleLocations().map((location) => (
+                            <LocationCard key={location.slug} location={location} headingLevel="h3" />
+                        ))}
                     </div>
                 </div>
             </section>

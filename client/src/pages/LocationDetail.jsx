@@ -13,9 +13,15 @@ import {
     ShoppingBasket,
 } from 'lucide-react';
 import NotFound from './NotFound';
+import SignatureDishes from '../components/SignatureDishes';
+import WeeklySpecialsStrip from '../components/WeeklySpecialsStrip';
+import { Eyebrow } from '../components/ui';
+import { H2 } from '../components/ui/styles';
+import { getSignatureDishes, getWeekAtAGlance } from '../utils/dishes';
+import { buildLocationJsonLd } from '../utils/locationJsonLd';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { locationMeta } from '../config/pageMeta';
-import { getLocationLabel, getVisibleLocationBySlug, hasPublicMenu } from '../data/locations';
+import { getLocationLabel, getOfferingLabels, getVisibleLocationBySlug, hasPublicMenu } from '../data/locations';
 import { summarizeHours } from '../utils/hours';
 import { toTelHref } from '../utils/phone';
 import { CATERING_EMAIL, ORDER_PLATFORMS, PHONE_TO_BE_UPDATED } from '../config/site';
@@ -30,65 +36,7 @@ const ORDERING_KEY_TO_PLATFORM_NAME = {
 const KITCHEN_ORDERING_KEYS = ['toast', 'uberEats', 'doorDash'];
 const MARKET_ORDERING_KEYS = ['instacart'];
 
-const buildJsonLd = (location) => {
-    const address = {
-        '@type': 'PostalAddress',
-        streetAddress: location.address.street,
-        addressLocality: location.address.city,
-        addressRegion: location.address.state,
-        postalCode: location.address.zip,
-        addressCountry: 'US',
-    };
-    const geo = location.lat != null && location.lng != null
-        ? { geo: { '@type': 'GeoCoordinates', latitude: location.lat, longitude: location.lng } }
-        : {};
-    // Only real, confirmed hours (entries containing a time) go into JSON-LD.
-    const openingHoursSpecification = location.hours
-        .filter((entry) => entry.hours && /\d/.test(entry.hours))
-        .map((entry) => ({
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: `https://schema.org/${entry.day}`,
-            description: entry.hours,
-        }));
-
-    const contact = {
-        ...(location.phone ? { telephone: location.phone } : {}),
-        ...(location.email ? { email: location.email } : {}),
-    };
-
-    const restaurant = {
-        '@type': 'Restaurant',
-        name: getLocationLabel(location),
-        description: location.status === 'open' ? location.description : `${location.description} ${location.openingText}.`,
-        servesCuisine: ['Bangladeshi', 'Indian', 'Pakistani', 'Halal'],
-        address,
-        ...geo,
-        ...contact,
-        ...(location.socialLinks ? { sameAs: Object.values(location.socialLinks) } : {}),
-        url: `https://5spicemarket.com/locations/${location.slug}`,
-        ...(hasPublicMenu(location) ? { hasMenu: `https://5spicemarket.com/locations/${location.slug}/menu` } : {}),
-        ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
-    };
-
-    if (!location.flags.hasMarket) {
-        return { '@context': 'https://schema.org', ...restaurant };
-    }
-
-    return {
-        '@context': 'https://schema.org',
-        '@graph': [
-            restaurant,
-            {
-                '@type': 'GroceryStore',
-                name: getLocationLabel(location),
-                address,
-                ...geo,
-                ...contact,
-                url: `https://5spicemarket.com/locations/${location.slug}`,
-            },
-        ],
-    };
-};
+const SERVICE_GRID = { 1: '', 2: 'md:grid-cols-2', 3: 'md:grid-cols-3' };
 
 const LocationDetail = () => {
     const { slug } = useParams();
@@ -96,7 +44,7 @@ const LocationDetail = () => {
 
     useDocumentHead(
         location
-            ? { ...locationMeta(location), jsonLd: buildJsonLd(location) }
+            ? { ...locationMeta(location), jsonLd: buildLocationJsonLd(location) }
             : { title: 'Location Not Found | 5Spice', noindex: true }
     );
 
@@ -114,6 +62,10 @@ const LocationDetail = () => {
             .filter((key) => location.orderingLinks[key])
             .map((key) => ({ key, ...ORDER_PLATFORMS.find((p) => p.name === ORDERING_KEY_TO_PLATFORM_NAME[key]) }))
         : [];
+    // While hours aren't posted, the Hours card says to call, so its call
+    // button carries the number (and the contact list doesn't repeat it).
+    const callFromHours = location.status === 'open' && Boolean(location.phone) && location.hours.length === 0;
+    const serviceCount = ['hasMarket', 'hasWeeklyDeals', 'hasCatering'].filter((flag) => location.flags[flag]).length;
     const hasAnyOrderingLink = kitchenPlatforms.length > 0 || marketPlatforms.length > 0;
 
     return (
@@ -121,7 +73,15 @@ const LocationDetail = () => {
             <section className="relative overflow-hidden px-5 py-16 sm:px-8 lg:px-12">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(var(--color-gold-deep)/0.14),transparent_34%),linear-gradient(135deg,rgb(var(--color-ink-900)),rgb(var(--color-ink-750)))]" />
                 <div className="relative mx-auto max-w-7xl">
-                    <p className="text-xs font-semibold uppercase tracking-[0.32em] text-brand-gold">{location.cuisineTagline}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                        {getOfferingLabels(location).map((label) => (
+                            <span key={label} className="border border-brand-gold-deep/40 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-cream/85">{label}</span>
+                        ))}
+                        {location.statusLabel && (
+                            <span className={`px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] ${location.status === 'open' ? 'bg-brand-green/15 text-brand-green' : 'bg-brand-gold/15 text-brand-gold'}`}>{location.statusLabel}</span>
+                        )}
+                    </div>
+                    <p className="mt-5 text-xs font-semibold uppercase tracking-[0.26em] text-brand-gold">{location.cuisineTagline}</p>
                     <h1 className="mt-5 max-w-4xl font-serif text-5xl font-bold leading-tight text-white md:text-6xl">{getLocationLabel(location)}</h1>
                     {location.status === 'coming-soon' && location.openingText && (
                         <p className="mt-4 text-lg font-semibold text-brand-gold">{location.openingText}</p>
@@ -135,8 +95,13 @@ const LocationDetail = () => {
                             </Link>
                         )}
                         <a href={location.googleMapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border border-brand-gold-deep/45 px-6 py-4 font-bold uppercase tracking-[0.16em] text-brand-gold transition-colors hover:border-brand-gold hover:text-white">
-                            <Navigation size={17} /> Directions
+                            <Navigation size={17} aria-hidden="true" /> Directions
                         </a>
+                        {location.status === 'open' && location.phone && (
+                            <a href={toTelHref(location.phone)} className="inline-flex items-center gap-2 border border-brand-gold-deep/45 px-6 py-4 font-bold uppercase tracking-[0.16em] text-brand-cream transition-colors hover:border-brand-gold hover:text-white">
+                                <Phone size={17} aria-hidden="true" /> Call
+                            </a>
+                        )}
                     </div>
                 </div>
             </section>
@@ -158,7 +123,7 @@ const LocationDetail = () => {
                         ) : (
                             <p className="mt-5 leading-7 text-white/62">{location.hoursNote}</p>
                         )}
-                        {location.status === 'open' && location.phone && location.hours.length === 0 && (
+                        {callFromHours && (
                             <a href={toTelHref(location.phone)} className="mt-5 inline-flex items-center gap-2 bg-brand-green px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-ink-900 transition-colors hover:bg-brand-green-light">
                                 <Phone size={16} aria-hidden="true" /> Call {location.phone}
                             </a>
@@ -174,7 +139,8 @@ const LocationDetail = () => {
                         </a>
 
                         <div className="mt-7 grid gap-3">
-                            {location.phone ? (
+                            {/* The number shows once here, or on the Hours card's call button. */}
+                            {callFromHours ? null : location.phone ? (
                                 <a href={toTelHref(location.phone)} className="flex items-center gap-3 border border-brand-gold-deep/30 px-5 py-3 text-white/78 transition-colors hover:border-brand-gold hover:text-white">
                                     <Phone size={18} className="text-brand-gold" aria-hidden="true" />
                                     {location.phone}
@@ -224,7 +190,8 @@ const LocationDetail = () => {
                     </div>
                 )}
 
-                <div className="mx-auto mt-5 max-w-7xl grid gap-5 md:grid-cols-3">
+                {/* One column per card, so a lone card doesn't leave the row two-thirds empty. */}
+                <div className={`mx-auto mt-5 grid max-w-7xl gap-5 ${SERVICE_GRID[serviceCount] ?? 'md:grid-cols-3'}`}>
                     {location.flags.hasMarket && (
                         <Link to="/market" className="border border-brand-gold-deep/25 bg-ink-850 p-6 transition-colors hover:border-brand-gold/50">
                             <ShoppingBasket className="mb-4 text-brand-gold" size={26} strokeWidth={1.4} />
@@ -247,9 +214,31 @@ const LocationDetail = () => {
                         </Link>
                     )}
                 </div>
+
+                {/* The location's own signature dishes and weekly specials. */}
+                {hasPublicMenu(location) && getSignatureDishes(location.slug).length > 0 && (
+                    <div className="mx-auto mt-16 max-w-7xl">
+                        <Eyebrow>Signatures at {location.shortName}</Eyebrow>
+                        <h2 className={`mb-9 mt-3 ${H2}`}>Dishes worth the drive.</h2>
+                        <SignatureDishes locationSlug={location.slug} />
+                    </div>
+                )}
+                {hasPublicMenu(location) && getWeekAtAGlance(location.slug).length > 0 && (
+                    <div className="mx-auto mt-16 max-w-7xl">
+                        <WeeklySpecials location={location} />
+                    </div>
+                )}
             </section>
         </div>
     );
 };
+
+const WeeklySpecials = ({ location }) => (
+    <>
+        <Eyebrow>Weekly Specials at {location.shortName}</Eyebrow>
+        <h2 className={`mb-8 mt-3 ${H2}`}>A different taste of home, every day.</h2>
+        <WeeklySpecialsStrip locationSlug={location.slug} />
+    </>
+);
 
 export default LocationDetail;

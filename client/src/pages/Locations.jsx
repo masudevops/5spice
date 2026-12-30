@@ -1,5 +1,6 @@
 import { MapPinned } from 'lucide-react';
 import LocationCard from '../components/LocationCard';
+import { PageHeader } from '../components/ui';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { PAGE_META } from '../config/pageMeta';
 import { anyVisibleLocationHasFlag, getVisibleLocations } from '../data/locations';
@@ -12,24 +13,15 @@ const Locations = () => {
 
     return (
         <div className="min-h-screen bg-ink-900 text-brand-cream">
-            <section className="relative overflow-hidden px-5 py-16 sm:px-8 lg:px-12">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(var(--color-gold-deep)/0.14),transparent_34%),linear-gradient(135deg,rgb(var(--color-ink-900)),rgb(var(--color-ink-750)))]" />
-                <div className="relative mx-auto max-w-7xl">
-                    <MapPinned className="mb-5 text-brand-gold" size={34} strokeWidth={1.4} />
-                    <p className="text-xs font-semibold uppercase tracking-[0.32em] text-brand-gold">Our Locations</p>
-                    <h1 className="mt-5 max-w-4xl font-serif text-5xl font-bold leading-tight text-white md:text-6xl">
-                        {hasAnyMarket
-                            ? 'Halal grocery and authentic Bangladeshi cuisine, closer to you.'
-                            : 'Authentic Halal Bangladeshi Cuisine, closer to you.'}
-                    </h1>
-                    <p className="mt-5 max-w-2xl text-lg leading-8 text-white/68">
-                        Authentic halal Bangladeshi cuisine and South Asian favorites
-                        {hasAnyMarket ? ', with a full halal grocery market coming to Plano' : ''}. Find addresses, directions, and contact details below.
-                    </p>
-                </div>
-            </section>
+            <PageHeader
+                eyebrow={<span className="inline-flex items-center gap-2"><MapPinned size={16} aria-hidden="true" /> Our Locations</span>}
+                title={hasAnyMarket
+                    ? 'Halal grocery and authentic Bangladeshi cuisine, closer to you.'
+                    : 'Authentic Halal Bangladeshi Cuisine, closer to you.'}
+                intro={`Authentic halal Bangladeshi cuisine and South Asian favorites${hasAnyMarket ? ', with a full halal grocery market coming to Plano' : ''}. Each location shows what it offers: Kitchen, Market, or both, with addresses, directions, and contact details.`}
+            />
 
-            <section className="px-5 pb-20 sm:px-8 lg:px-12">
+            <section className="px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
                 <div className="mx-auto max-w-7xl">
                     {visibleLocations.length > 0 ? (
                         <div className="grid gap-5 md:grid-cols-2">

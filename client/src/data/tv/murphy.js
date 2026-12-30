@@ -49,7 +49,7 @@ export const murphyTvScreens = {
             // and Mango Lassi are on the website menu but not on this TV
             // (owners, 2026-12-27). A new dessert or drink needs adding here.
             [
-                { title: 'Desserts', itemIds: ['firni', 'balushahi'] },
+                { title: 'Desserts', itemIds: ['firni', 'balushahi', 'gulab-jamun'] },
                 { title: 'Drinks & Beverages', itemIds: ['special-chai', 'borhani', 'soda', 'bottled-soda-large', 'bottled-soda-small', 'water', 'sparkling-water'] },
             ],
         ],

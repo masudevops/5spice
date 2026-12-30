@@ -15,11 +15,11 @@ export const murphy = {
     // .webp is the same artwork with the empty black border trimmed.
     logo: { src: '/brand-logo-kitchen.webp', width: 1083, height: 406, alt: '5Spice Kitchen' },
     status: 'open',
-    // Short badge text, and the longer line used in the location switcher.
-    // Opening schedule from the owners (2026-12-25); regular hours from
-    // January 3 to be shared, then update these, `hours`, and `hoursNote`.
-    statusLabel: 'Grand Opening Jan 2',
-    openingText: 'Soft Opening Dec 28 · Grand Opening Jan 2',
+    // Short badge text, and the longer line used across the site. These are
+    // the everyday values; `openingSchedule` below replaces them until the
+    // Grand Opening ends.
+    statusLabel: 'Now Open',
+    openingText: 'Now Open',
     cuisineTagline: 'Authentic Halal Bangladeshi Cuisine & South Asian Favorites',
     cuisines: ['Bangladeshi', 'Indian', 'Pakistani'],
     halal: true,
@@ -39,7 +39,17 @@ export const murphy = {
     // PLACEHOLDER: add real hours, e.g. { day: 'Monday', hours: '11:00 AM – 9:00 PM' }.
     // While empty, the site shows `hoursNote` instead of an hours table.
     hours: [],
-    hoursNote: 'Soft Opening December 28–31 and Grand Opening Saturday, January 2: 12 PM – 9 PM (closed January 1). Regular hours from January 3 will be announced soon. For catering, email us or message us on Facebook.',
+    hoursNote: 'Regular hours will be posted here soon. Call us for today\'s hours, orders, and catering.',
+    // Opening wording from the owners (2026-12-25). Shown until `until`
+    // (9 PM on Grand Opening day), then the everyday values above take over
+    // by themselves, no redeploy needed. Preview the switch with
+    // ?at=2027-01-02T21:00:00-06:00 anywhere but 5spicemarket.com.
+    openingSchedule: {
+        until: '2027-01-02T21:00:00-06:00',
+        statusLabel: 'Grand Opening Jan 2',
+        openingText: 'Soft Opening Dec 28 · Grand Opening Jan 2',
+        hoursNote: 'Soft Opening December 28–31 and Grand Opening Saturday, January 2: 12 PM – 9 PM (closed January 1). Regular hours from January 3 will be announced soon. Call us for orders and catering.',
+    },
     // Google Business Profile.
     googleMapsUrl: 'https://maps.app.goo.gl/XP23SAEyKX7frkTPA',
     // PLACEHOLDER: confirm exact coordinates for JSON-LD geo data.

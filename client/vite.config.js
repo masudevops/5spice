@@ -55,7 +55,13 @@ const withPageHead = (html, page) => {
     out = setMeta(out, `${prefix}:description`, page.description)
     out = setMeta(out, `${prefix}:image`, image)
   }
-  return out.replace('</head>', `  <link rel="canonical" href="${url}" />\n</head>`)
+  // Structured data in the HTML itself, for crawlers that don't run
+  // JavaScript. `<` is escaped so the JSON can't close the script tag.
+  // useDocumentHead replaces it (same data-page-jsonld marker) after load.
+  const jsonLd = page.jsonLd
+    ? `  <script type="application/ld+json" data-page-jsonld>${JSON.stringify(page.jsonLd).replaceAll('<', '\\u003c')}</script>\n`
+    : ''
+  return out.replace('</head>', `  <link rel="canonical" href="${url}" />\n${jsonLd}</head>`)
 }
 
 // Link previews (iMessage, WhatsApp, Facebook, Slack) don't run JavaScript,
