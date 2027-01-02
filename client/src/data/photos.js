@@ -18,7 +18,8 @@ const photo = (base, widths) => ({
 // Keyed by dish id (menus/shared-items.js), so names and prices always come
 // from the menu.
 export const DISH_PHOTOS = {
-    'beef-tehari': photo('/images/dishes/beef-tehari', [600, 1200]),
+    // Tehari, Fuchka, and Piaju: 5Spice's own photos, 2027-01-01.
+    'beef-tehari': photo('/images/dishes/beef-tehari-2', [600, 840]),
     'mutton-kachchi': photo('/images/dishes/mutton-kachchi', [600, 1200]),
     'chicken-roast': photo('/images/dishes/chicken-roast', [600, 840]),
     'mutton-haji-biryani': photo('/images/dishes/mutton-haji-biryani', [600, 1200]),
@@ -26,6 +27,8 @@ export const DISH_PHOTOS = {
     'shorshe-ilish': photo('/images/dishes/shorshe-ilish', [600]),
     'chicken-makbus': photo('/images/dishes/chicken-makbus', [600]),
     'bhuna-khichuri': photo('/images/dishes/bhuna-khichuri', [600]),
+    fuchka: photo('/images/dishes/fuchka', [600, 1200]),
+    piaju: photo('/images/dishes/piaju', [600, 1200]),
 };
 
 export const getDishPhoto = (dishId) => DISH_PHOTOS[dishId] ?? null;

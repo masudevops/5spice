@@ -23,7 +23,7 @@ import {
     getUpcomingLocations,
     getVisibleLocations,
 } from '../../data/locations';
-import { getMenuByLocationSlug, getWeeklySpecials, getWeeklySpecialsCategory, hasPublicCateringMenu, WEEK_DAYS } from '../../data/menus';
+import { getMenuByLocationSlug, getMenuItem, getWeeklySpecials, getWeeklySpecialsCategory, hasPublicCateringMenu, WEEK_DAYS } from '../../data/menus';
 import { PROMO_CAMPAIGNS } from '../../data/tv/promotions';
 import { campaignNow, getCampaignPhase } from '../../utils/campaign';
 import { getCateringMetrics } from '../../utils/cateringStats';
@@ -58,8 +58,27 @@ const openingOffer = () => {
     // The offer as the TV 7 board shows it (same data, so the two always agree).
     const campaign = PROMO_CAMPAIGNS['opening-celebration'];
     const celebration = campaign?.enabled ? campaign.slides?.[0] : null;
+    const slug = mainLocation()?.slug;
+    const sales = Object.entries(celebration?.salePrices ?? {})
+        .map(([id, price]) => {
+            const item = slug && getMenuItem(id, slug);
+            return item && `${item.name} ${money(price)}${item.price != null ? ` (regular ${money(item.price)})` : ''}`;
+        })
+        .filter(Boolean);
+    // Listed dishes with a note but no offer price, e.g. "Fuchka $6.99, 4 PM – 7 PM".
+    const timed = (celebration?.dishIds ?? [])
+        .filter((id) => celebration.dishNotes?.[id] && celebration.salePrices?.[id] == null)
+        .map((id) => {
+            const item = slug && getMenuItem(id, slug);
+            if (!item) return null;
+            const name = item.name.replace(/\s*\(\d+\s*pcs?\)$/i, '');
+            const price = item.price != null && !celebration.hidePrices?.includes(id) ? ` ${money(item.price)}` : '';
+            return `${name}${price}, ${celebration.dishNotes[id]}`;
+        })
+        .filter(Boolean);
     return [
         celebration?.offer && `Opening celebration at ${MURPHY_GRAND_OPENING.locationName}: ${celebration.offer} off ${celebration.offerNote.toLowerCase()} (${celebration.offerWhen}).`,
+        sales.length > 0 && `${celebration.listTitle ?? 'Specials'}: ${sales.join(', ')}${timed.length ? `; ${timed.join(', ')}` : ''}.`,
         MURPHY_GRAND_OPENING.perk,
     ];
 };

@@ -24,7 +24,8 @@ export const MURPHY_GRAND_OPENING = {
     locationName: '5Spice Kitchen – Murphy',
     highlights: ['Authentic Bangladeshi Cuisine', '100% Zabiha Halal'],
     countdownTo: '2027-01-02T12:00:00-06:00',
-    perk: 'FREE Tea, Appetizers & Desserts on December 28 & January 2, while supplies last!',
+    // Owners' Grand Opening flyer (2027-01-01).
+    perk: 'Grand Opening Sat, Jan 2, 12 PM – 9 PM: FREE Chai, Singara & Firni, while supplies last!',
     address: '222 E FM 544, Suite 200, Murphy, TX 75094',
     directionsUrl: 'https://maps.app.goo.gl/XP23SAEyKX7frkTPA',
     // Homepage search description while the band shows (config/pageMeta.js

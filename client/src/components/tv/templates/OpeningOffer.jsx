@@ -10,12 +10,26 @@ const DOT_COLORS = ['bg-brand-gold', 'bg-brand-green', 'bg-brand-gold', 'bg-bran
 // dish makes the photo rotate. An optional Google review QR sits bottom
 // right, and the fine print and banner narrow to make room for it. All
 // wording comes from promotions.js.
-// This board lists dishes without the menu's quantities ("Fuchka (6 pcs)"
-// shows as "Fuchka"), owner's choice (2026-12-30).
-const withoutQuantity = (name) => name.replace(/\s*\(\d+\s*pcs?\)$/i, '');
+// The menu's quantity shows small beside the name ("Fuchka (6 pcs)" shows as
+// "Fuchka  6 pcs"), owner's choice (2027-01-01).
+const QUANTITY = /\s*\((\d+\s*pcs?)\)$/i;
+const withoutQuantity = (name) => name.replace(QUANTITY, '');
+const quantityOf = (name) => name.match(QUANTITY)?.[1] ?? null;
+const BENGALI = /[\u0980-\u09FF]/;
+
+// Google's "G" in its four colors, beside the review QR.
+const GoogleLogo = ({ className }) => (
+    <svg viewBox="0 0 48 48" className={className} role="img" aria-label="Google">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+    </svg>
+);
 
 const OpeningOffer = ({ slide, logo, location }) => {
-    const { dish, dishes, moreDishes, media, eyebrow, headline, offer, offerWord, offerNote, offerWhen, dates, hours, listTitle, moreTitle, banner, finePrint, review, dishNotes } = slide;
+    const { dish, dishes, moreDishes, media, eyebrow, headline, offer, offerWord, offerNote, offerWhen, dates, hours, listTitle, moreTitle, banner, finePrint, review, dishNotes, salePrices, hidePrices } = slide;
+    const bengaliEyebrow = BENGALI.test(eyebrow ?? '');
     const [offerValue, offerUnit] = offer?.match(/^(\d+)(\D*)$/)?.slice(1) ?? [offer, ''];
     return (
         <div className="relative h-full overflow-hidden">
@@ -25,7 +39,7 @@ const OpeningOffer = ({ slide, logo, location }) => {
             <div
                 className="absolute inset-0"
                 aria-hidden="true"
-                style={{ background: 'linear-gradient(90deg, rgb(var(--color-ink-900) / 0.97) 0%, rgb(var(--color-ink-900) / 0.9) 44%, rgb(var(--color-ink-900) / 0.5) 62%, rgb(var(--color-ink-900) / 0.15) 80%), linear-gradient(0deg, rgb(var(--color-ink-900) / 0.9) 0%, rgb(var(--color-ink-900) / 0) 26%)' }}
+                style={{ background: 'linear-gradient(90deg, rgb(var(--color-ink-900) / 0.96) 0%, rgb(var(--color-ink-900) / 0.88) 44%, rgb(var(--color-ink-900) / 0.38) 62%, rgb(var(--color-ink-900) / 0.04) 80%), linear-gradient(0deg, rgb(var(--color-ink-900) / 0.85) 0%, rgb(var(--color-ink-900) / 0) 24%)' }}
             />
             {/* Double gold frame: the "special edition" mark. */}
             <div className="pointer-events-none absolute inset-[28px] border-2 border-brand-gold/45" aria-hidden="true">
@@ -33,7 +47,7 @@ const OpeningOffer = ({ slide, logo, location }) => {
             </div>
 
             <div className="absolute left-20 right-20 top-16 flex items-center justify-between">
-                <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="mix-blend-lighten h-[84px] w-auto" />
+                <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="mix-blend-lighten h-[100px] w-auto" />
                 {location.halal && (
                     <p className="flex items-center gap-3 bg-ink-900/75 px-5 py-2 text-[28px] font-semibold text-brand-cream/95">
                         <span className="h-3 w-3 rounded-full bg-brand-green" aria-hidden="true" />
@@ -44,7 +58,9 @@ const OpeningOffer = ({ slide, logo, location }) => {
 
             {/* Without an offer block, the heading sits lower and larger to fill the space. */}
             <div className={`absolute left-20 w-[900px] ${offer ? 'top-[196px]' : 'top-[262px]'}`}>
-                {eyebrow && <p className={`font-serif font-semibold italic leading-none text-brand-gold ${offer ? 'text-[64px]' : 'text-[76px]'}`}>{eyebrow}</p>}
+                {eyebrow && (bengaliEyebrow
+                    ? <p lang="bn" className="font-bengali-display text-[84px] font-semibold leading-[1.2] text-brand-gold">{eyebrow}</p>
+                    : <p className={`font-serif font-semibold italic leading-none text-brand-gold ${offer ? 'text-[64px]' : 'text-[76px]'}`}>{eyebrow}</p>)}
                 {headline && <h1 className={`mt-2 font-serif font-bold leading-[1.02] text-white ${offer ? 'text-[96px]' : 'text-[136px]'}`}>{headline}</h1>}
                 <div className="mt-6 flex gap-3" aria-hidden="true">
                     {DOT_COLORS.map((color, index) => <span key={index} className={`h-3 w-3 rounded-full ${color}`} />)}
@@ -82,8 +98,18 @@ const OpeningOffer = ({ slide, logo, location }) => {
                         {dishes.map((item) => (
                             <li key={item.id} className={`border-l-[6px] py-1.5 pl-5 ${item.id === dish?.id ? 'border-brand-green' : 'border-transparent'}`}>
                                 <div className="flex items-baseline justify-between gap-5">
-                                    <span className="font-serif text-[44px] font-bold leading-tight text-white">{withoutQuantity(item.name)}</span>
-                                    <Price price={item.price} className="text-[42px]" />
+                                    <span className="font-serif text-[44px] font-bold leading-tight text-white">
+                                        {withoutQuantity(item.name)}
+                                        {quantityOf(item.name) && <span className="ml-4 font-sans text-[28px] font-semibold text-brand-cream/80">{quantityOf(item.name)}</span>}
+                                    </span>
+                                    {!hidePrices?.includes(item.id) && (salePrices?.[item.id] != null ? (
+                                        <span className="flex shrink-0 items-baseline gap-4">
+                                            <s className="text-[32px] font-semibold text-brand-cream/60 decoration-[3px]">
+                                                <span className="sr-only">was </span>${item.price?.toFixed(2)}
+                                            </s>
+                                            <Price price={salePrices[item.id]} className="text-[50px]" />
+                                        </span>
+                                    ) : <Price price={item.price} className="text-[42px]" />)}
                                 </div>
                                 {dishNotes?.[item.id] && <p className="text-[26px] font-semibold leading-tight text-brand-cream/85">{dishNotes[item.id]}</p>}
                             </li>
@@ -136,11 +162,14 @@ const OpeningOffer = ({ slide, logo, location }) => {
             {review && (
                 <div className="absolute bottom-[58px] right-[58px] flex h-[232px] w-[640px] items-center gap-6 border-t-4 border-brand-gold bg-ink-900/90 py-2 pl-7 pr-2">
                     <div className="flex-1">
-                        <p className="font-serif text-[36px] font-semibold italic leading-tight text-brand-gold">{review.heading}</p>
-                        <p className="mt-2 text-[27px] font-bold leading-tight text-white [text-wrap:balance]">{review.text}</p>
-                        <p className="mt-3 text-[21px] font-bold uppercase tracking-[0.12em] text-brand-cream/90">{review.cta}</p>
+                        <span className="flex h-[64px] w-[64px] items-center justify-center rounded-full bg-white">
+                            <GoogleLogo className="h-[40px] w-[40px]" />
+                        </span>
+                        <p className="mt-4 font-serif text-[38px] font-semibold italic leading-tight text-brand-gold">{review.heading}</p>
+                        <p className="mt-2 text-[28px] font-bold leading-tight text-white [text-wrap:balance]">{review.text}</p>
+                        {review.cta && <p className="mt-3 text-[21px] font-bold uppercase tracking-[0.12em] text-brand-cream/90">{review.cta}</p>}
                     </div>
-                    <img src={review.qr} alt={`QR code: ${review.cta}`} width="212" height="212" className="h-[212px] w-[212px] shrink-0" />
+                    <img src={review.qr} alt={`QR code: ${review.cta ?? review.text}`} width="212" height="212" className="h-[212px] w-[212px] shrink-0" />
                 </div>
             )}
         </div>

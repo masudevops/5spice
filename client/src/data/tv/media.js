@@ -19,7 +19,11 @@
 //   'catering-trays': { type: 'image', src: '/tv-media/catering-trays.webp' },
 export const TV_MEDIA = {
     'chicken-roast': { type: 'image', src: '/tv-media/chicken-roast.jpg' },
-    'beef-tehari': { type: 'image', src: '/tv-media/beef-tehari.jpg' },
+    // New photos 2027-01-01 (Tehari in the pot; Fuchka and Piaju for the
+    // street food slides on TV 4).
+    'beef-tehari': { type: 'image', src: '/tv-media/beef-tehari-2.jpg' },
+    fuchka: { type: 'image', src: '/tv-media/fuchka.jpg' },
+    piaju: { type: 'image', src: '/tv-media/piaju.jpg' },
     // Weekly specials (TV 4, TV 5), photos provided by the IT & Systems lead
     // 2026-12-02. Small originals, so each is prepared as a 1920×1080 frame
     // with the photo on the right fading into the dark background.
@@ -53,7 +57,6 @@ export const STOCK_MEDIA = {
     // TV 4 (signature dishes) and TV 5 (Thursday and Friday specials)
     'mutton-kachchi': stock('mutton-kacchi.jpg'), // wordpress.org/photos/photo/816692d387, Shariful Islam, CC0
     'beef-kala-bhuna': stock('beef-kala-bhuna.jpg'), // unsplash.com/photos/7-TOCB28rms, Daily Slowdown, Unsplash License
-    fuchka: stock('fuchka.jpg'), // pexels.com/photo/34356404, Fahim Shizan, Pexels License
     'special-chai': stock('royal-bengal-chai.jpg'), // wordpress.org/photos/photo/2566aeb20b, ritika000, CC0
     // TV 6 (catering and community)
     'catering-trays': stock('catering-chafing-dishes.jpg'), // pexels.com/photo/18749077, micklatter, Pexels License
