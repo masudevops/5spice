@@ -11,7 +11,7 @@ website:
 | TV 4 | https://5spicemarket.com/tv/murphy/4 | Promo | Signature dishes (photos, videos), with their day |
 | TV 5 | https://5spicemarket.com/tv/murphy/5 | Promo | Weekly & daily specials |
 | TV 6 | https://5spicemarket.com/tv/murphy/6 | Promo | Catering, community, branding |
-| TV 7 | https://5spicemarket.com/tv/murphy/7 | Promo | Soft & Grand Opening celebration, matching the owners' social media flyer (2026-12-29): 15% off and free chai through Jan 2, Grand Opening extras, opening specials, and a Google review QR (bottom right; `review` field, image `public/tv-media/google-review-qr.svg`, regenerate if the review link changes). All text in `OPENING_CELEBRATION` (`promotions.js`); switch off with `enabled: false` on `opening-celebration` (TV 7 then shows the signature dishes) |
+| TV 7 | https://5spicemarket.com/tv/murphy/7 | Promo | Grand Opening day (Sat, Jan 2), matching the owners' flyer (2027-01-01): Grand Opening prices on Tehari and Chicken Biriyani (menu price crossed out), Fuchka 4 PM – 7 PM, free Chai, Singara & Firni, photo slides of Tehari and Fuchka, and a Google review QR (bottom right; `review` field, image `public/tv-media/google-review-qr.svg`, regenerate if the review link changes). All text in `OPENING_CELEBRATION` (`promotions.js`); switch off with `enabled: false` on `opening-celebration` (TV 7 then shows the signature dishes) |
 
 These pages aren't linked from the website, aren't in the sitemap, and tell
 search engines not to list them (`noindex`, plus `Disallow: /tv/` in
@@ -185,7 +185,6 @@ the food right of center and a dark fill on the left under the text.
 | Key (slide) | File | Source | License |
 |---|---|---|---|
 | `beef-kala-bhuna` (TV 4) | `beef-kala-bhuna.jpg` | unsplash.com/photos/7-TOCB28rms (Daily Slowdown) | Unsplash |
-| `fuchka` (TV 4) | `fuchka.jpg` | pexels.com/photo/34356404 (Fahim Shizan) | Pexels |
 | `special-chai` (TV 4 Royal Bengal Chai) | `royal-bengal-chai.jpg` | wordpress.org/photos/photo/2566aeb20b (ritika000) | CC0 |
 | `mutton-kachchi` (TV 4 and TV 5 Friday: Dhakai Kacchi) | `mutton-kacchi.jpg` | wordpress.org/photos/photo/816692d387 (Shariful Islam) | CC0 |
 | `catering-trays` (TV 6) | `catering-chafing-dishes.jpg` | pexels.com/photo/18749077 (micklatter) | Pexels |
@@ -200,8 +199,11 @@ TV 6) carry no model release.
 
 **5Spice's own photos in use** (`TV_MEDIA`, shown everywhere including live
 TVs): `chicken-roast` → `tv-media/chicken-roast.jpg` (TV 4, TV 5
-Wednesday), `beef-tehari` → `tv-media/beef-tehari.jpg` (restaurant
-photos, 2026-11-19, prepared at 1920×1080).
+Wednesday) (restaurant photo, 2026-11-19); `beef-tehari` →
+`tv-media/beef-tehari-2.jpg` (TV 4, TV 7), `fuchka` → `tv-media/fuchka.jpg`
+(TV 4, TV 7), `piaju` → `tv-media/piaju.jpg` (TV 4) (new photos, 2027-01-01).
+All prepared at 1920×1080 with the photo on the right fading into the dark
+background. Fuchka and Piaju show on TV 4 as Street Food Specials.
 
 **Weekly-special photos** (`TV_MEDIA`, provided 2026-12-02): Shorshe
 Ilish (`shorshe-ilish.jpg`, Monday), Chicken Makbus (`chicken-makbus.jpg`,

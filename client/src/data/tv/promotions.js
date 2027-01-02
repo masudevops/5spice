@@ -41,61 +41,53 @@
 //                    moreDishIds (a second list), banner ({ lead, items, note }),
 //                    finePrint (lines above the banner). Prices from the menu.
 //                    dishNotes ({ dishId: 'line' }): small line under a
-//                    featured dish.
+//                    featured dish. salePrices ({ dishId: price }): an
+//                    offer price, with the menu price crossed out beside it.
+//                    hidePrices ([dishId]): listed without a price.
+//                    A Bengali eyebrow shows in the Bengali display font.
 //                    Names show without a "(6 pcs)"-style quantity.
 //                    review ({ url, qr, heading, text, cta }): optional Google
-//                    review QR panel, bottom right.
+//                    review QR panel, bottom right, with the Google logo
+//                    (cta optional).
 //   'weekly-overview', 'weekly-special'   TV 5's weekly specials, built by a
 //                    campaign with `weeklySpecials: true` (see below).
-// TV 7: Soft & Grand Opening celebration (owners, 2026-12-27). Every word on
-// the board is here, so a future occasion is a copy of this with new text.
+// TV 7: Grand Opening day, Saturday January 2 (owners' flyer, 2027-01-01;
+// the soft-opening 15% off and free chai ended). Every word on the board is
+// here, so a future occasion is a copy of this with new text. Switched off by
+// hand (`enabled` below) once the day is over.
 const OPENING_CELEBRATION = {
     template: 'opening-offer',
     duration: 8,
-    eyebrow: 'Soft & Grand Opening',
-    headline: 'Celebration',
-    // Offers match the owners' social media flyer (2026-12-29): 15% off and
-    // free chai every day through Jan 2; Grand Opening extras on Jan 2.
-    offer: '15%',
-    offerWord: 'OFF',
-    offerNote: 'All menu items',
-    offerWhen: 'Now through Jan 2',
-    dates: [
-        { label: 'Soft Opening', text: 'Dec 28–31' },
-        { label: 'Grand Opening', text: 'Sat, Jan 2' },
-    ],
-    hours: 'Open 12 PM – 9 PM · Closed Jan 1',
-    listTitle: 'Opening Specials',
-    // In the order of the owners' flyer (2026-12-30). Chicken Biriyani is
-    // listed without a photo slide until there's a real photo of it.
-    dishIds: ['chicken-biryani', 'mutton-kachchi', 'beef-tehari'],
-    photoDishIds: ['beef-tehari', 'mutton-kachchi'],
-    // A short line under a featured dish (as on the owners' flyer).
-    dishNotes: {
-        'chicken-biryani': 'New! Added by popular request',
-        'mutton-kachchi': 'Comes with Borhani · While supplies last',
-    },
-    moreTitle: 'Street Food & Chai',
-    moreDishIds: ['chotpoti', 'fuchka', 'chola', 'piaju', 'chicken-samusa', 'vegetable-samusa', 'special-chai'],
-    banner: { lead: 'Free', items: ['Chai'], note: 'Every day thru Jan 2' },
-    finePrint: ['Grand Opening Sat, Jan 2: Free Tea, Appetizers & Desserts, while supplies last'],
+    eyebrow: 'শুভ উদ্বোধন',
+    headline: 'Grand Opening',
+    dates: [{ label: 'Saturday,', text: 'January 2' }],
+    hours: '12 PM – 9 PM',
+    listTitle: 'Grand Opening Specials',
+    dishIds: ['beef-tehari', 'chicken-biryani', 'fuchka'],
+    // One photo slide each; Chicken Biriyani gets one once there's a real
+    // photo of it.
+    photoDishIds: ['beef-tehari', 'fuchka'],
+    // Grand Opening prices; the menu price shows crossed out beside them.
+    salePrices: { 'beef-tehari': 11.99, 'chicken-biryani': 9.99 },
+    dishNotes: { fuchka: '4 PM – 7 PM' },
+    banner: { lead: 'Free', items: ['Chai', 'Singara', 'Firni'], note: '12 PM – 9 PM, while supplies last' },
     // Google review QR, bottom right (owners, 2026-12-28). The QR image is a
     // static SVG encoding `url` (5Spice Kitchen – Murphy's Google listing);
     // regenerate it if the link changes.
     review: {
         url: 'https://g.page/r/CbsvjLDKpLSLEBM/review',
         qr: '/tv-media/google-review-qr.svg',
-        heading: 'Enjoyed your experience?',
-        text: 'Share your feedback on Google!',
-        cta: 'Scan to leave a review.',
+        heading: 'Enjoyed your visit?',
+        text: 'Scan to review us on Google.',
     },
 };
 
 export const PROMO_CAMPAIGNS = {
     // TV 4: signature dishes (owner-approved names, 2026-12-02). A dish
     // that's only a weekly special also says when ("Every Friday", or
-    // "Today's Special" on its day). Chicken Roast and Tehari use 5Spice's own
-    // photos; the rest stock photos until real ones.
+    // "Today's Special" on its day). Fuchka and Piaju show as Street Food
+    // Specials (owner, 2027-01-01). Dishes without 5Spice's own photo use
+    // stock photos (media.js) until real ones.
     'signature-dishes': {
         enabled: true,
         slides: [
@@ -105,7 +97,8 @@ export const PROMO_CAMPAIGNS = {
             { id: 'kacchi', template: 'dish-showcase', dishId: 'mutton-kachchi', eyebrow: 'Our Signature', duration: 10 },
             { id: 'haji', template: 'dish-showcase', dishId: 'mutton-haji-biryani', eyebrow: 'Our Signature', duration: 10 },
             { id: 'morog-pulao', template: 'dish-showcase', dishId: 'morog-polao', eyebrow: 'Our Signature', duration: 10 },
-            { id: 'fuchka', template: 'dish-showcase', dishId: 'fuchka', eyebrow: 'Our Signature', duration: 10 },
+            { id: 'fuchka', template: 'dish-showcase', dishId: 'fuchka', eyebrow: 'Street Food Special', duration: 10 },
+            { id: 'piaju', template: 'dish-showcase', dishId: 'piaju', eyebrow: 'Street Food Special', duration: 10 },
             { id: 'chai', template: 'dish-showcase', dishId: 'special-chai', eyebrow: 'Our Signature', duration: 10 },
         ],
     },

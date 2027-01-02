@@ -3,6 +3,9 @@ import { dishAvailability } from '../../../data/tv/weekly';
 import PromoLayout from './PromoLayout';
 
 const DAY_NAMES = Object.fromEntries(WEEK_DAYS.map((day) => [day.key, day.name]));
+// Dish names show without the menu's quantity ("Fuchka (6 pcs)" shows as
+// "Fuchka"), as on TV 7 (owner, 2027-01-01).
+const withoutQuantity = (name) => name.replace(/\s*\(\d+\s*pcs?\)$/i, '');
 
 // Promo template 'dish-showcase': one dish (or story) at a time over its
 // full-screen photo or video, with a short label and the name. Minimal copy:
@@ -11,7 +14,7 @@ const DAY_NAMES = Object.fromEntries(WEEK_DAYS.map((day) => [day.key, day.name])
 const DishShowcase = ({ slide, logo, location, now }) => {
     const { dish, media, eyebrow, tagline, weekly } = slide;
     const availability = weekly && dish ? dishAvailability(weekly.specials, dish.id, now, weekly.regularIds) : null;
-    const title = slide.title ?? dish?.name;
+    const title = slide.title ?? (dish?.name && withoutQuantity(dish.name));
     if (!title) return null;
     return (
         <PromoLayout media={media} logo={logo} location={location}>

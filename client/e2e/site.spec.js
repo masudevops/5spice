@@ -303,15 +303,17 @@ test.describe('Ask 5Spice', () => {
     test('the opening offer is only mentioned while the opening runs', async ({ page }, testInfo) => {
         test.skip(isPhone(testInfo), 'content check, once');
         test.skip(!PROMO_CAMPAIGNS['opening-celebration'].enabled, 'opening celebration switched off');
-        await page.goto('/?at=2026-12-30T12:00:00-06:00');
+        await page.goto('/?at=2027-01-02T13:00:00-06:00');
         await launcher(page).click();
         await panel(page).getByRole('button', { name: 'Any specials or promotions?' }).click();
-        await expect(panel(page).getByRole('log')).toContainText('15% off');
+        await expect(panel(page).getByRole('log')).toContainText('Nawabi Beef Tehari $11.99 (regular $15.99)');
+        await expect(panel(page).getByRole('log')).toContainText('Singara');
+        await expect(panel(page).getByRole('log')).toContainText('Fuchka $6.99, 4 PM – 7 PM');
         await page.goto('/?at=2027-01-03T12:00:00-06:00');
         await launcher(page).click();
         await panel(page).getByRole('button', { name: 'Any specials or promotions?' }).click();
         await expect(panel(page).getByRole('log')).toContainText("Today's special");
-        await expect(panel(page).getByRole('log')).not.toContainText('15% off');
+        await expect(panel(page).getByRole('log')).not.toContainText('$11.99');
     });
 
     test('a page link in an answer navigates and closes the window', async ({ page }) => {
@@ -363,19 +365,21 @@ test.describe('TV menu boards', () => {
         await expect(page.getByText('Desserts', { exact: true })).toHaveCount(0);
     });
 
-    test('TV 7 shows the opening offer and the Google review QR', async ({ page }, testInfo) => {
+    test('TV 7 shows the Grand Opening specials and the Google review QR', async ({ page }, testInfo) => {
         test.skip(isPhone(testInfo), 'TV');
         // Runs while the celebration is switched on (promotions.js).
         test.skip(!PROMO_CAMPAIGNS['opening-celebration'].enabled, 'opening celebration switched off');
         await page.goto('/tv/murphy/7');
-        await expect(page.getByText('15%')).toBeVisible();
-        await expect(page.getByText('Chicken Biriyani', { exact: true })).toBeVisible();
-        await expect(page.getByText('Comes with Borhani · While supplies last')).toBeVisible();
-        // TV 7 lists dishes without the menu's quantities.
-        await expect(page.getByText('Chicken Samusa', { exact: true })).toBeVisible();
-        await expect(page.getByText('Vegetable Samusa', { exact: true })).toBeVisible();
-        await expect(page.getByText('Fuchka', { exact: true })).toBeVisible();
-        await expect(page.locator('body')).not.toContainText('pcs');
+        await expect(page.getByText('শুভ উদ্বোধন')).toBeVisible();
+        await expect(page.getByText('Grand Opening', { exact: true })).toBeVisible();
+        await expect(page.getByText('$11.99')).toBeVisible();
+        await expect(page.getByText('$9.99')).toBeVisible();
+        await expect(page.getByText('4 PM – 7 PM')).toBeVisible();
+        await expect(page.getByText('$6.99')).toBeVisible();
+        await expect(page.getByText('Singara')).toBeVisible();
+        await expect(page.getByText('6 pcs')).toBeVisible();
+        await expect(page.getByText('Scan to review us on Google.')).toBeVisible();
+        await expect(page.locator('body')).not.toContainText('15%');
         await expect(page.locator('img[src="/tv-media/google-review-qr.svg"]')).toBeVisible();
     });
 });
